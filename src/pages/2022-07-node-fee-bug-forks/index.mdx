@@ -1,0 +1,62 @@
+---
+title: "Node 1.35 fee bug and mainnet forks"
+project: "Cardano"
+date: "2022-07-22"
+draft: true
+summary: "Node 1.35.0–1.35.2 ignored script costs when checking fees, so pools running it made blocks the 1.34.1 majority rejected. Short forks followed and those pools lost blocks until they rolled back to 1.34.1."
+affected: "Stake pools on node 1.35"
+figures:
+  Kind: "Network"
+---
+
+import { IncidentHeader, Files, Bounty } from '@theme'
+
+<IncidentHeader>
+
+Node 1.35.0–1.35.2 ignored script costs when checking fees, so pools running it made blocks the 1.34.1 majority rejected. Short forks followed and those pools lost blocks until they rolled back to 1.34.1.
+
+</IncidentHeader>
+
+## Files
+
+<Files />
+
+## Summary
+
+- **What happened:** A ledger bug in a pre-release node split mainnet into short forks
+- **When:** 22 to 28 July 2022
+- **Loss:** None reported
+- **Damage:** not yet measured
+- **Who was affected:** Stake pools on node 1.35.0–1.35.2, which made up to 14.7% of blocks in epoch 352, and their delegators
+- **How it was resolved:** Pools rolled back to 1.34.1; the faulty rule stopped applying with the Vasil hard fork on 22 September 2022; no funds were lost
+
+## How it happened
+
+Checking that a transaction paid enough fee, the 1.35 nodes left out the cost of running its Plutus scripts. Their blocks with an underpaying script transaction were accepted by other 1.35 nodes but rejected by 1.34.1 nodes, and orphaned once the valid chain grew longer. ATADA and PoolTool spotted the pattern.
+
+## Who was affected
+
+Stake pools on node 1.35.0–1.35.2, which made up to 14.7% of blocks in epoch 352, and their delegators.
+
+## Damage
+
+Not yet measured. The figures on this page are as first reported and have not been checked on the chain.
+
+## How it was resolved
+
+Pools rolled back to 1.34.1; the faulty rule stopped applying with the Vasil hard fork on 22 September 2022; no funds were lost.
+
+## Bounty
+
+No bounty is known for this incident.
+
+<Bounty />
+
+## Sources
+
+- [Cardano Incident Catalogue: Node 1.35.x minimum-fee bug, mainnet forks and rollback](https://github.com/ptrdsh/cardano-incident-catalogue/blob/main/CID-202204/README.md)
+
+## Method
+
+**Draft.** Compiled on 2026-12-17 from the public reports under Sources only: nothing on this page has been checked on the
+chain yet, and its figures are as first reported. To research it, see [CONTRIBUTING.md](https://github.com/xray-network/incidents/blob/main/CONTRIBUTING.md).

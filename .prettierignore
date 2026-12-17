@@ -1,0 +1,7 @@
+.wrangler
+node_modules
+build
+.rspress
+src/pages/**/*.html
+src/pages/**/*.json
+src/pages/**/*.mdx

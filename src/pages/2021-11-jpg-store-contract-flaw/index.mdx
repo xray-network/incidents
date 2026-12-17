@@ -1,0 +1,63 @@
+---
+title: "jpg.store marketplace contract flaw"
+project: "jpg.store"
+date: "2021-11-22T23:29:00Z"
+draft: true
+summary: "Two weeks after launch, jpg.store asked everyone to delist their NFTs after Vacuumlabs found an exploitable flaw in its marketplace validator; Adapix and Genesis House were named as exposed too. No loss is known."
+affected: "Sellers with open listings"
+figures:
+  Kind: "Vulnerability"
+---
+
+import { IncidentHeader, Files, Bounty } from '@theme'
+
+<IncidentHeader>
+
+Two weeks after launch, jpg.store asked everyone to delist their NFTs after Vacuumlabs found an exploitable flaw in its marketplace validator; Adapix and Genesis House were named as exposed too. No loss is known.
+
+</IncidentHeader>
+
+## Files
+
+<Files />
+
+## Summary
+
+- **What happened:** A flaw in the NFT marketplace's validator, found before anyone exploited it
+- **When:** 22 to 23 November 2021
+- **Loss:** None reported
+- **Damage:** not yet measured
+- **Who was affected:** Sellers with open listings on jpg.store's first contract, and on Adapix and Genesis House
+- **How it was resolved:** A replacement contract was deployed about 20 hours after the warning and sellers relisted; no loss is known; the promised post-mortem was not published
+
+## How it happened
+
+Later accounts attribute it to double satisfaction: one payment satisfying the checks of several script inputs at once, so a buyer could take more than one listing for the price of one.
+
+## Who was affected
+
+Sellers with open listings on jpg.store's first contract, and on Adapix and Genesis House.
+
+## Damage
+
+Not yet measured. The figures on this page are as first reported and have not been checked on the chain.
+
+## How it was resolved
+
+A replacement contract was deployed about 20 hours after the warning and sellers relisted; no loss is known; the promised post-mortem was not published.
+
+## Bounty
+
+No bounty is known for this incident.
+
+<Bounty />
+
+## Sources
+
+- [jpg.store on X: we recommend that everyone delist](https://x.com/jpgstoreNFT/status/1462935207242260482)
+- [Cardano Incident Catalogue: Marketplace double-satisfaction vulnerability](https://github.com/ptrdsh/cardano-incident-catalogue/blob/main/CID-202101/README.md)
+
+## Method
+
+**Draft.** Compiled on 2026-12-17 from the public reports under Sources only: nothing on this page has been checked on the
+chain yet, and its figures are as first reported. To research it, see [CONTRIBUTING.md](https://github.com/xray-network/incidents/blob/main/CONTRIBUTING.md).

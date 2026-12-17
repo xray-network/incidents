@@ -1,0 +1,28 @@
+{
+  "name": "@xray-network/incidents",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Cardano incident catalog by XRAY/Network, built with Rspress: every security incident in the Cardano ecosystem, each an MDX page with its files, on incidents.xraynetwork.io",
+  "homepage": "https://incidents.xraynetwork.io",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "rspress dev --port 8802",
+    "build": "rspress build",
+    "typecheck": "tsc --noEmit",
+    "preview": "rspress preview",
+    "deploy": "npm run build && wrangler deploy",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@rspress/core": "^2.2.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.72.0"
+  }
+}

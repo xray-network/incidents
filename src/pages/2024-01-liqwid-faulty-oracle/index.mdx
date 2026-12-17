@@ -1,0 +1,66 @@
+---
+title: "Liqwid faulty oracle transaction"
+project: "Liqwid"
+date: "2024-01-10T23:26:00Z"
+draft: true
+summary: "Liqwid wrote wrong DJED and iUSD prices from a CoinGecko feed into its oracle. In the 15 minutes before it paused, 5 positions were liquidated (about 110,000 ADA, $63,000). Most was returned and the rest paid in LQ."
+loss: 110000
+token: "ADA"
+loss_usd: 62300 # 110000 ADA at the time; see Damage
+affected: "5 liquidated positions"
+figures:
+  Kind: "Malfunction"
+---
+
+import { IncidentHeader, Files, Bounty } from '@theme'
+
+<IncidentHeader>
+
+Liqwid wrote wrong DJED and iUSD prices from a CoinGecko feed into its oracle. In the 15 minutes before it paused, 5 positions were liquidated (about 110,000 ADA, $63,000). Most was returned and the rest paid in LQ.
+
+</IncidentHeader>
+
+## Files
+
+<Files />
+
+## Summary
+
+- **What happened:** A lending protocol's oracle took bad prices and liquidated healthy positions
+- **When:** 10 January 2024, 23:26 to about 23:41 UTC
+- **Loss:** About 110,000 ADA of collateral seized (about $63,000), before returns
+- **Damage:** about $62,300 at the time
+- **Who was affected:** Five liquidated borrowers and three positions left in default; all users of the paused markets for over 12 hours
+- **How it was resolved:** 108,066 ADA returned by one liquidator; the rest compensated in LQ from the Safety Pool by governance proposal 37
+
+## How it happened
+
+CoinGecko relayed bad data from the WingRiders exchange, whose backend had run out of memory and lost track of token decimals. Liqwid moved the feeds to Charli3 oracles on 19 January and added price limits.
+
+## Who was affected
+
+Five liquidated borrowers and three positions left in default; all users of the paused markets for over 12 hours.
+
+## Damage
+
+The loss in USD at the time, from the loss as first reported: 110,000 ADA at Binance's ADA/USDT close of $0.566 on 10 January 2024: about $62,300. Not yet checked on the chain.
+
+## How it was resolved
+
+108,066 ADA returned by one liquidator; the rest compensated in LQ from the Safety Pool by governance proposal 37.
+
+## Bounty
+
+No bounty is known for this incident.
+
+<Bounty />
+
+## Sources
+
+- [Liqwid Labs: Faulty oracle transaction incident postmortem](https://liqwidfinance.substack.com/p/faulty-oracle-transaction-incident)
+- [Cardano Incident Catalogue: Liqwid faulty oracle transaction](https://github.com/ptrdsh/cardano-incident-catalogue/blob/main/CID-202401/README.md)
+
+## Method
+
+**Draft.** Compiled on 2026-12-17 from the public reports under Sources only: nothing on this page has been checked on the
+chain yet, and its figures are as first reported. To research it, see [CONTRIBUTING.md](https://github.com/xray-network/incidents/blob/main/CONTRIBUTING.md).

@@ -1,0 +1,67 @@
+---
+title: "Lenfi BTN liquidations"
+project: "Lenfi"
+date: "2024-05-11T23:18:00Z"
+draft: true
+summary: "BTN liquidity left the only pool on Lenfi's list for a pool Lenfi did not track, so Lenfi valued BTN collateral near zero and liquidated 39 loans in three hours. Borrowers lost 310,043 BTN (about $181,000), later compensated."
+loss: 310043
+token: "BTN"
+loss_usd: 181400 # 310043 BTN at the time; see Damage
+affected: "39 loans"
+figures:
+  Kind: "Malfunction"
+---
+
+import { IncidentHeader, Files, Bounty } from '@theme'
+
+<IncidentHeader>
+
+BTN liquidity left the only pool on Lenfi's list for a pool Lenfi did not track, so Lenfi valued BTN collateral near zero and liquidated 39 loans in three hours. Borrowers lost 310,043 BTN (about $181,000), later compensated.
+
+</IncidentHeader>
+
+## Files
+
+<Files />
+
+## Summary
+
+- **What happened:** A lending protocol's collateral valuation collapsed when liquidity moved pools, and loans were liquidated
+- **When:** 11 May 2024, 23:18 UTC, to 12 May, 05:03 UTC
+- **Loss:** 310,043 BTN (about $181,000), by Lenfi's calculation
+- **Damage:** about $181,400 at the time
+- **Who was affected:** Borrowers of 39 BTN-backed loans in Lenfi V2 ADA pools
+- **How it was resolved:** Paid on 13 June 2024 in 255,925 BTN and 28,326 LENFI to 24 addresses, from Butane, the Lenfi team and the DAO treasury
+
+## How it happened
+
+Lenfi valued collateral by what it would fetch in a hand-maintained list of DEX pools. A liquidity provider moved BTN liquidity from Spectrum to a new SundaeSwap V3 pool; the market price did not change, but Lenfi's valuation did.
+
+## Who was affected
+
+Borrowers of 39 BTN-backed loans in Lenfi V2 ADA pools.
+
+## Damage
+
+The loss in USD at the time, from the loss as first reported: 310,043 BTN at Lenfi's compensation rate of 1.337 ADA per BTN and Binance's ADA/USDT close of $0.4377 on 12 May 2024: about $181,400. Not yet checked on the chain.
+
+## How it was resolved
+
+Paid on 13 June 2024 in 255,925 BTN and 28,326 LENFI to 24 addresses, from Butane, the Lenfi team and the DAO treasury.
+
+## Bounty
+
+No bounty is known for this incident.
+
+<Bounty />
+
+## Sources
+
+- [Lenfi: Postmortem report, BTN liquidations incident](https://medium.com/@lenfi/postmortem-report-btn-liquidations-incident-32fb0114529e)
+- [Lenfi governance: Compensate users affected in the BTN incident](https://governance.aada.finance/t/proposal-compensate-users-affected-in-the-btn-liquidity-incident-using-dao-funds/3362)
+- [Cardano Incident Catalogue: Lenfi BTN liquidations incident](https://github.com/ptrdsh/cardano-incident-catalogue/blob/main/CID-202402/README.md)
+
+## Method
+
+**Draft.** Compiled on 2026-12-17 from the public reports under Sources only: nothing on this page has been checked on the
+chain yet, and its figures are as first reported. To research it, see [CONTRIBUTING.md](https://github.com/xray-network/incidents/blob/main/CONTRIBUTING.md).

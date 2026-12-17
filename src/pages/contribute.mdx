@@ -1,0 +1,59 @@
+---
+title: "Contribute"
+description: "Report an incident or contribute research to the Cardano incident catalog."
+---
+
+# Contribute
+
+The catalog is open to everyone. Report an incident it does not cover yet, correct or extend a report, or write one in
+full. Every page lives in the [GitHub repository](https://github.com/xray-network/incidents), and every change goes
+through it.
+
+## Report an incident
+
+[Open an issue](https://github.com/xray-network/incidents/issues/new) with what you know. A full write-up is not
+needed; these are enough to start:
+
+- **The project** and the date, or the period.
+- **What happened**, in a few sentences.
+- **The evidence:** transaction hashes and addresses, as many as you have.
+- **Sources:** the project's own statements, news reports, forum threads.
+
+An incident that is still open, a vulnerability not yet fixed, belongs with the affected project first, in private.
+The catalog records incidents once they are fixed or public.
+
+## Contribute research
+
+Incidents marked Draft in the [catalog](/) are leads from public reports, from 2017 on, not yet checked on the
+chain. To write a report, take one of them on, or add to one, open a pull request:
+
+1. **A new incident** is a folder of its own, `src/pages/YYYY-MM-short-name/`, with its page, `index.mdx`, and any
+   files it offers, such as maps and data. The
+   [README](https://github.com/xray-network/incidents#adding-an-incident) gives the frontmatter and the components.
+2. **A correction or an addition** to an existing incident is an edit of its page: each page links to its source under
+   "Edit on GitHub".
+3. **Describe the method** in the pull request: how the data was read and how each figure was calculated.
+
+Every incident has the same sections at the top, in this order, so that incidents read alike: Files, Summary, How it
+happened, Who was affected, Damage, How it was resolved, Bounty. The incident's own sections follow, and every page ends with
+Sources and Method.
+
+The full guide, [CONTRIBUTING.md](https://github.com/xray-network/incidents/blob/main/CONTRIBUTING.md), covers how
+to research an incident on the chain: identifying the parties by payment key, following the money, valuing the
+damage, and keeping fact and inference apart.
+
+## Standards
+
+- **Every figure is traceable to the chain.** Give the full transaction hash and the address, `addr1…` where one
+  exists, so that anyone can check it in an explorer.
+- **Facts and inference are kept apart.** What the chain shows is stated as fact; what it suggests is marked as such,
+  with its reasoning.
+- **Rates not from the chain are sourced.** A price in USD names its source and its date.
+- **No one is named or accused.** The chain links keys, not people. Reports carry no personal data and no claims about
+  who owns a wallet beyond what the chain and public statements show.
+- **Victims are not exposed.** Their addresses appear only as far as the report needs them.
+
+## Review
+
+XRAY/Network reviews every pull request before it is published, and may ask for evidence or for changes. A report is
+published once its figures check out on the chain. A party named in a report can ask for a correction in an issue.

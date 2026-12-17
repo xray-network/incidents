@@ -1,0 +1,64 @@
+---
+title: "Plomin hard fork DoS vector"
+project: "Cardano"
+date: "2024-12-30"
+draft: true
+summary: "A tester found that votes from constitutional committee credentials without a seat could make nodes unstable once the Plomin hard fork took effect. Every pool and relay had to upgrade to node 10.1.4 before it."
+affected: "Node operators"
+figures:
+  Kind: "Vulnerability"
+---
+
+import { IncidentHeader, Files, Bounty } from '@theme'
+
+<IncidentHeader>
+
+A tester found that votes from constitutional committee credentials without a seat could make nodes unstable once the Plomin hard fork took effect. Every pool and relay had to upgrade to node 10.1.4 before it.
+
+</IncidentHeader>
+
+## Files
+
+<Files />
+
+## Summary
+
+- **What happened:** A denial-of-service vector in the governance rules of the next hard fork, found on the testnet
+- **When:** Late December 2024 to the Plomin hard fork on 29 January 2025
+- **Loss:** None reported
+- **Damage:** not yet measured
+- **Who was affected:** All stake pool and relay operators, who had to upgrade; no end users
+- **How it was resolved:** Node 10.1.4 rejects such votes before they enter the mempool; Plomin was enacted with no incident
+
+## How it happened
+
+Votes cast by constitutional committee credentials not on the elected committee were accepted into the mempool and could destabilise nodes. The ledger was changed to reject them up front.
+
+## Who was affected
+
+All stake pool and relay operators, who had to upgrade; no end users.
+
+## Damage
+
+Not yet measured. The figures on this page are as first reported and have not been checked on the chain.
+
+## How it was resolved
+
+Node 10.1.4 rejects such votes before they enter the mempool; Plomin was enacted with no incident.
+
+## Bounty
+
+No bounty is known for this incident.
+
+<Bounty />
+
+## Sources
+
+- [Intersect: Hotfix 10.1.4, notice for SPOs](https://cardanoupgrades.docs.intersectmbo.org/plomin-upgrade/chang-upgrade-2-readiness/hotfix-10.1.4-notice-for-spos)
+- [cardano-node release 10.1.4](https://github.com/IntersectMBO/cardano-node/releases/tag/10.1.4)
+- [Cardano Incident Catalogue: Plomin hard fork DoS vector](https://github.com/ptrdsh/cardano-incident-catalogue/blob/main/CID-202407/README.md)
+
+## Method
+
+**Draft.** Compiled on 2026-12-17 from the public reports under Sources only: nothing on this page has been checked on the
+chain yet, and its figures are as first reported. To research it, see [CONTRIBUTING.md](https://github.com/xray-network/incidents/blob/main/CONTRIBUTING.md).

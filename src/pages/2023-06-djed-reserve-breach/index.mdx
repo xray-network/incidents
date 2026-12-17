@@ -1,0 +1,63 @@
+---
+title: "Djed reserve ratio breach"
+project: "Djed (COTI)"
+date: "2023-06-10"
+draft: true
+summary: "When ADA fell after the SEC named it a security, Djed's reserve ratio fell below its 400% floor (272% on 10 June 2023). Minting DJED and redeeming SHEN stopped, and DJED traded above $1 on DEXes. Nothing was drained."
+affected: "DJED and SHEN holders"
+figures:
+  Kind: "Project"
+---
+
+import { IncidentHeader, Files, Bounty } from '@theme'
+
+<IncidentHeader>
+
+When ADA fell after the SEC named it a security, Djed's reserve ratio fell below its 400% floor (272% on 10 June 2023). Minting DJED and redeeming SHEN stopped, and DJED traded above $1 on DEXes. Nothing was drained.
+
+</IncidentHeader>
+
+## Files
+
+<Files />
+
+## Summary
+
+- **What happened:** The ADA-backed stablecoin fell below its minimum reserve, and minting and SHEN redemption stopped by design
+- **When:** From 10 June 2023 until late 2023
+- **Loss:** None reported
+- **Damage:** not yet measured
+- **Who was affected:** DJED and SHEN holders, and anyone wanting to mint DJED
+- **How it was resolved:** The ratio recovered as ADA rose, by December 2023 by COTI's monthly figures; COTI said the protocol worked as designed
+
+## How it happened
+
+Djed requires its ADA reserve to be worth at least 400% of the DJED in circulation. Below that, the contract stops new DJED and SHEN redemptions; DJED stayed redeemable for $1 of ADA, while on DEXes it traded at about $1.02 to $1.08.
+
+## Who was affected
+
+DJED and SHEN holders, and anyone wanting to mint DJED.
+
+## Damage
+
+Not yet measured. The figures on this page are as first reported and have not been checked on the chain.
+
+## How it was resolved
+
+The ratio recovered as ADA rose, by December 2023 by COTI's monthly figures; COTI said the protocol worked as designed.
+
+## Bounty
+
+No bounty is known for this incident.
+
+<Bounty />
+
+## Sources
+
+- [COTI: DJED & SHEN, weathering the storms of market volatility](https://medium.com/cotinetwork/djed-shen-weathering-the-storms-of-market-volatility-while-creating-new-opportunities-a5b320241e3b)
+- [Cardano Incident Catalogue: Djed reserve ratio breach and depeg](https://github.com/ptrdsh/cardano-incident-catalogue/blob/main/CID-202302/README.md)
+
+## Method
+
+**Draft.** Compiled on 2026-12-17 from the public reports under Sources only: nothing on this page has been checked on the
+chain yet, and its figures are as first reported. To research it, see [CONTRIBUTING.md](https://github.com/xray-network/incidents/blob/main/CONTRIBUTING.md).

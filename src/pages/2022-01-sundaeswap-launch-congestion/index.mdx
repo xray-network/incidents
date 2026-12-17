@@ -1,0 +1,62 @@
+---
+title: "SundaeSwap launch congestion"
+project: "SundaeSwap"
+date: "2022-01-20"
+draft: true
+summary: "When SundaeSwap, the first DEX on Cardano mainnet, launched, orders stayed pending for hours and days and transactions failed. No loss was reported."
+figures:
+  Kind: "Network"
+---
+
+import { IncidentHeader, Files, Bounty } from '@theme'
+
+<IncidentHeader>
+
+When SundaeSwap, the first DEX on Cardano mainnet, launched, orders stayed pending for hours and days and transactions failed. No loss was reported.
+
+</IncidentHeader>
+
+## Files
+
+<Files />
+
+## Summary
+
+- **What happened:** The first mainnet DEX launch overloaded: orders stuck in a queue and failed transactions
+- **When:** 20 January 2022 and the days after
+- **Loss:** None reported
+- **Damage:** not yet measured
+- **Who was affected:** SundaeSwap users
+- **How it was resolved:** Orders were processed in the order received; no loss reported
+
+## How it happened
+
+Orders went into a queue that the protocol's scoopers processed a few at a time, and Cardano's block parameters were then set conservatively, so demand far outran what could be processed.
+
+## Who was affected
+
+SundaeSwap users.
+
+## Damage
+
+Not yet measured. The figures on this page are as first reported and have not been checked on the chain.
+
+## How it was resolved
+
+Orders were processed in the order received; no loss reported.
+
+## Bounty
+
+No bounty is known for this incident.
+
+<Bounty />
+
+## Sources
+
+- [Cointelegraph: SundaeSwap launches but users report failing transactions](https://cointelegraph.com/news/sundaeswap-launches-on-cardano-but-users-report-failing-transactions)
+- [Sundae Labs: Launch recap](https://sundae.fi/posts/sundaeswap-launch-recap)
+
+## Method
+
+**Draft.** Compiled on 2026-12-17 from the public reports under Sources only: nothing on this page has been checked on the
+chain yet, and its figures are as first reported. To research it, see [CONTRIBUTING.md](https://github.com/xray-network/incidents/blob/main/CONTRIBUTING.md).

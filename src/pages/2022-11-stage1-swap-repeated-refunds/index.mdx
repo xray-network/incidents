@@ -1,0 +1,162 @@
+---
+title: "XRAY Stage 1 swap: repeated refunds"
+project: "XRAY/Network"
+date: "2022-11-18T22:09:32Z"
+state: closed
+status: covered
+summary: "Some accounts sent XRAY, not XRAY v1, to the Stage 1 swap address by mistake. It was refunded, but some refund batches went out two or three times: 33 accounts got 216,622 XRAY more than they sent, net of what was given back. The Stage 1 swap reserve paid it; the Dev & Marketing Fund put back 67,805.048318 of it, what the first, short batch of Nov 28, 2022 paid."
+loss: 216622.046163
+token: "XRAY"
+loss_usd: 2000 # the loss in USD at the time of the incident; see Damage
+affected: "33 accounts"
+figures:
+  Project damage: "~$2,000"
+  Accounts: "33"
+  Transactions: "13"
+  Period: "Nov 18, 2022 – Jan 11, 2023"
+  Covered by: "Stage 1 Fund"
+bounty:
+  amount: 0
+files:
+  - file: "incident.json"
+    description: "The investigation's data, as JSON."
+---
+
+import { IncidentHeader, Files, Popup, Bounty } from '@theme'
+
+<IncidentHeader>
+
+Between November 2022 and January 2023, some accounts sent **XRAY**, not XRAY v1, to the Stage 1 swap address by mistake. It was refunded, but some refund batches went out two or three times: **33 accounts got 216,622.046163 XRAY more than they sent**, net of what was given back. The Stage 1 swap reserve paid it; the Dev & Marketing Fund put back 67,805.048318 of it, what the first, short batch of 28 November 2022 paid.
+
+</IncidentHeader>
+
+## Files
+
+<Files />
+
+## Summary
+
+- **What happened:** some accounts sent XRAY, not XRAY v1, to the Stage 1 swap address by mistake. The refunds that sent it back went out two or three times to some of them
+- **When:** 2022-11-18 to 2023-01-11, in 13 refund transactions
+- **Loss:** 216,622.046163 XRAY refunded too much
+- **Damage:** about $2,000 (6,766 ADA at the XRAY/ADA pool price of each day)
+- **Who was affected:** 33 accounts got more than they sent; the loss fell on the project
+- **How it was resolved:** covered by the Stage 1 Fund (the swap reserve); the Dev & Marketing Fund put back 67,805.048318 XRAY of it
+
+## How it happened
+
+The Stage 1 swap wallet `addr1qxshzse6lcxkqed7wj9gw4xtxp3wqgs5mr5ewxxrj8emgpc6924cwznwmzrhz70uxyvzpj5q74xt9fzaznga7wnjmuwstu5wze` swapped XRAY v1 for the new XRAY. Some accounts sent it the new XRAY instead (policy `86abe45be4d8fb2e8f28e8047d17d0ba5592f2a6c8c452fc88c2c143`, asset name `58524159`, `asset1zwa4chw9xm7xwk7g46ef94qsj28hmnd7qffhgx`). The swap wallet refunded the mistaken XRAY in batches. Some batches went out again to the same accounts:
+
+- **28 November 2022.** Batch `7371fc1c…` (T5) paid 20 accounts exactly 67,805.048318 XRAY: 18 in full, the last two 58.524159 each. Twenty minutes later batch `95aa2b49…` (T6) paid all 20 again in full (86,472).
+- **12 and 22 December 2022.** The same 7 accounts were paid on both days (T8, T9).
+- **31 December 2022, 6 and 11 January 2023.** The same 6 accounts were paid on all three days (T11, T12, T13).
+
+<Popup title="Refund transactions" note="T1–T13, in order. Accounts: how many of the 33 each one paid.">
+
+| | Time | Transaction | Accounts |
+|---|---|---|---:|
+| T1 | 2022-11-18 22:09 UTC | `c966e9f2b30fdaf0c5647a1b464063764fe38d943ecc3d72c02c318c87d92fab` | 1 |
+| T2 | 2022-11-19 19:42 UTC | `b43535c18c2bdfa7e50e502a2ea5a9bed5a769c9369963f57e4b3d9541e2ba4b` | 1 |
+| T3 | 2022-11-20 15:57 UTC | `6ba41b2bb6794ff90c4358a0e5e8c4d7330a3b118d610789cc17b292e853f19a` | 1 |
+| T4 | 2022-11-20 23:11 UTC | `f73462913238be6bb04adcd1681ddd4d68b9c1956ad6c742cd81d913b8b0c9ea` | 1 |
+| T5 | 2022-11-28 07:26 UTC | `7371fc1c1a5b8f0b6572aed55a8ab10f045eccb44eb46de2b815cb674c8fc388` | 20 |
+| T6 | 2022-11-28 07:46 UTC | `95aa2b4972187fe60601f1ef318b9228739fb2c47769b5141cd6839b3b1fba88` | 20 |
+| T7 | 2022-12-11 22:25 UTC | `23a37adc0456baee004e8fd25bbe0bc4352c234b6d8e60c8936dc837eeef19b4` | 1 |
+| T8 | 2022-12-12 09:43 UTC | `b01b0886ca91b4511f37aab6ee56159f218d4100423f7cd7ab23416b3c4f5a95` | 7 |
+| T9 | 2022-12-22 10:21 UTC | `74976b7b3fc90d0827a69ecedf2df7a87cb8c60ed7b6151b7f16adb2267866b1` | 7 |
+| T10 | 2022-12-31 00:34 UTC | `41fa38e5a7dcc4b7bdec1a56799aae69bb8c0d89386c7aac6f3a0ea768e0c42c` | 1 |
+| T11 | 2022-12-31 13:46 UTC | `e3e19404aff00ef36738ac3d49ceed63defb86cf63424b9326a1bca16a4ad077` | 6 |
+| T12 | 2023-01-06 11:38 UTC | `edf7221eb5f5a77b8eea95ad5629e3919021cf2eb9023303cffb8dae9ed8f21a` | 6 |
+| T13 | 2023-01-11 10:00 UTC | `a9bbaeec31ab3f5a22003db3edaf9092582c6cc1c753865a36b4df9335eb4be1` | 6 |
+
+</Popup>
+
+## Who was affected
+
+33 accounts, each refunded in two to four transactions. Together they got 216,622.048318 XRAY more than they sent. Some had sent XRAY twice, so one of their earlier refunds was due; only the repeats count. One account's 0.002155 XRAY was never refunded, so the net loss is 216,622.046163.
+
+<Popup title="Accounts refunded too much" note="Sorted by the amount refunded too much. Refunded to: the address the refunds were paid to. Refunds: the transactions that paid the account (T1–T13).">
+
+| # | Stake address | Refunded to | Sent | Refunded too much | Refunds |
+|---:|---|---|---:|---:|---|
+| 1 | `stake1u8qz4czl93gpjj6nrx79prj7tsastumgxfh6nhlefy9sx8q2zkgw5` | `addr1q9cz6wf4ar4ljrraqlr0q4rw3tmk5ff26tppx3ztpvylnfxq9ts97tzsr994xxdu2z89uhpmqheksvn0480ljjgtqvwqgwejty` | 43,700 | 87,400 | T11, T12, T13 |
+| 2 | `stake1u9sz9ywjtnqmm4pef762vdye6uzczgpngqe3pse52nsq43gx2vg2a` | `addr1q9uvd9m573jh69xwqcqj8z26hek60p8ztsfg58u75xxwpctqy2gayhxphh2rjna55c6fn4c9sysrxspnzrpng48qptzs6lrulh` | 21,460 | 21,460 | T8, T9 |
+| 3 | `stake1uymwgzw7uf5c5p6nc3ukvgzpjzudpn45kc4376nm5j543gs70yusl` | `addr1qycqx9dlrfv8h4t7v8ka53dg3kexlvg6zpns0gwvc2u5s0ekusyaacnf3gr483revcsyry9c6r8tfd3tra48hf9ftz3qznham4` | 10,378 | 10,378 | T5, T6 |
+| 4 | `stake1uymhj8md9yyrwldh9zyptq2ht2xvcgqznnz4rar60dl7f8qp9272g` | `addr1q8qgy6dzwn28hf9f847y4w98wdqhvkkulzy6kgyjt8rym73h0y0k62ggxa7mw2ygzkq4wk5vessq98x9286857mlujwqazgpn6` | 7,975 | 7,975 | T3, T5, T6 |
+| 5 | `stake1u9dvf4zj0fr88axvj2w6ust6hddc8h674sgagrr06t0d54qgn8468` | `addr1qyqynj58a0jwqpv07cfrmwnrcxx4gyqajxmk26mrdka739z6cn29y7jxw06vey5a4eqh4w6ms004atq36sxxl5k7mf2qtj6nlg` | 7,767 | 7,767 | T5, T6 |
+| 6 | `stake1uxnnx7nj67xxu5vlxjq29vne56w3gqjx6n0vmw3ucmkxsdqa29yq0` | `addr1q900lvqmachrh8u4sqtghdhu0vyjksupxpsmu9jyrvavla98xda894uvdege7dyq52e8nf5azspyd4x7ekare3hvdq6q2w4dl7` | 3,344 | 6,688 | T11, T12, T13 |
+| 7 | `stake1u98sa3k0t2nfe0el22rdcqr446f0apj8qq8a4p7syd9fngs0377zy` | `addr1q8szp73fhwpvg28rag4h7f0t0lr9gm5gxxcd6qpum7ku7e60pmrv7k4xnjln755xmsq8tt5jl6rywqq0m2raqg62nx3qwns934` | 2,554 | 5,108 | T11, T12, T13 |
+| 8 | `stake1uytfuxlrhsggw2sg9pt74z88znwcywvk6zscvhf2nxglzggma3pxr` | `addr1q84l43pccar46mcz24pfwcmz0fyc283e6sn43jqeu5jg5fqkncd780qssu4qs2zha2yww9xasgued59psewj4xv37ysszeffcm` | 4,944 | 4,944 | T5, T6 |
+| 9 | `stake1u9sew86d0mzfde2895gqc2y9vheau0a64ywmvmsv9r2xptccvm5ds` | `addr1qyazjfw8xdkupy4ezpcrg3pufk0zgqg2fvyyylx07yjmggrpju056lkyjmj5wtgsps5g2e0nmclm42gakehqc2x5vzhs82zzd9` | 4,760 | 4,760 | T5, T6 |
+| 10 | `stake1ux75fh7dzqutaq38k76wygmh7peqmgyy7gnd5wvv42ptqdcf5dq6v` | `addr1qx8u9hk6m3nxfdwlke2tpurfjzfm2hjf69jln5q05sttnudagn0u6ypch6pz0da5ug3h0urjpksgfu3xmguce25zkqmssjczg3` | 4,533 | 4,533 | T5, T6 |
+| 11 | `stake1u8gfkkx7f6fatv9a8840pkw34thmjd63q8x6t6px6gv5u7gd9eq2v` | `addr1q8wtlc896ewl405x7ht9vgss27du442z0c76jycdhq0fr37sndvdun5n6kct6w027rvar2h0hym4zqwd5h5zd5sefeusukeqsv`, `addr1qyc4djkufcwun0dgcr48ahzup8tq8m5vdvezrh4et257xxksndvdun5n6kct6w027rvar2h0hym4zqwd5h5zd5sefeus8l3nn2` | 2,188 | 4,376 | T10, T11, T12, T13 |
+| 12 | `stake1u9sy5qxcdndhe0ylt78zj3uzkz7vfc2fk3rye337wqswlzc8rl73x` | `addr1q829hdyh6k0y9uvw9h0fu2f5yvq99tnyhfd3fmzynnhjennqfgqdsmxm0j7f7huw99rc9v9ucns5ndzxfnrruupqa79s2y0qar` | 2,164 | 4,328 | T11, T12, T13 |
+| 13 | `stake1u83cp8lkt6ckpn5xzadxrj7pc0t2eyj9mkd5z64jkqql3asd0r309` | `addr1qysyyxey34q7wmnapsl0h4hs92d056tj2gee04ucftpdkslrsz0lvh43vr8gv966v89urs7k4jfythvmg94t9vqplrmqugnvpl` | 2,092 | 4,184 | T11, T12, T13 |
+| 14 | `stake1u8n4344qwg3cn5rp4uqslyf0c6g8yuxtlnyhjwss9mcyjyg6d4ys5` | `addr1q8udnsynpmg97d84g5s2w7nqw466ypjl85eg8uq56d8ydg88trt2qu3r38gxrtcpp7gjl35swfcvhlxf0yapqthsfygs4mzuvv` | 3,449 | 3,449 | T7, T8, T9 |
+| 15 | `stake1u99504e9lvtxnx8a3m9axz8kkttskkgmwfgud3ljauwq7ggakwvwr` | `addr1q83rc5ujqpzhhvayvdffscptzq90vyg6yfrrytw7rau7h7jtgltjt7ckdxv0mrkt6vy0dvkhpdv3kuj3cmrl9mcupussw0zvdr` | 2,887 | 2,887 | T8, T9 |
+| 16 | `stake1ux7cg58jle4ldjvkwsz2c5y27v5594k7hyyvj49rjgzqcsqyveauy` | `addr1q84fjlkgtj8sqxwdc8z5lktx5uxfrdxt5s6vj7ejw4u8uc9as3g09lnt7myevaqy43gg4uefgttdawgge9228ysyp3qqhzdt6z` | 2,803 | 2,803 | T5, T6 |
+| 17 | `stake1u8dn0xf6llcnsunmrgsh8ccp9jluv0gu2vy8s2xd9232hwga724f0` | `addr1q8cr9hn8khf8sn26muzk79jf9l5zn3x5g7hwgawc6kvv83xmx7vn4ll38pe8kx3pw03szt9lcc73c5cg0q5v624z4wusfwqagv` | 2,648 | 2,648 | T1, T5, T6 |
+| 18 | `stake1u8h4sx6lzf2x3pjxd4htdjrhf8x6eyarq3kz5mj55680jjq6va4ff` | `addr1q8zrdtdek33vgq5ph6u2nxvggja9xjy8mv0qjldzky3jtvh0tqd47yj5dzryvmtwkmy8wjwd4jf6xprv9fh9ff5wl9yq4rgrpq` | 2,488 | 2,488 | T4, T5, T6 |
+| 19 | `stake1u8e0zlkvyyvsqlngpparlw3f7w9mu3gq2u5mr68c8tk3c9cwvzm5g` | `addr1q8xm2gyyga38qpq2q2g48kf4qqqzrc4zrscfr07vaja802lj79lvcggeqplxszr687aznuuthezsq4efk850swhdrstsny4mzv` | 2,387 | 2,387 | T8, T9 |
+| 20 | `stake1uy8eujeatrx2fse2n0qkw9p82uw33x8my67p9ufxcuza7asxyrwfz` | `addr1qyqxs7rjrgnf4rkk6uhhhv09l59j95ym66hf3wcs89y2n5s0ne9n6kxv5npj4x7pvu2zw4carzv0kf4uztcjd3c9mamqzd24wt` | 2,337 | 2,337 | T2, T5, T6 |
+| 21 | `stake1u80smwm3n5x89eg9hetqldk7y80hqx8r2grnwj3pcpda2rg506ss4` | `addr1q9dh6wzd88fq5gvzt2va7pcwfgpr76kpdzt987g0tfa85rklpkahr8gvwtjst0jkp7mdugwlwqvwx5s8xa9zrszm65xs4m4s5j` | 2,282 | 2,282 | T8, T9 |
+| 22 | `stake1u8d3lmz5r7fyvspttxruk8wx74tv82mpxlegwzzuxdkrtcg0t3exv` | `addr1qy32j57ckadpa6dkyx9kkhmja0f3t398w6067cc40ynexkxmrlk9g8ujgeqzkkv8evwuda2kcw4kzdljsuy9cvmvxhssjfnjad` | 2,213 | 2,213 | T5, T6 |
+| 23 | `stake1uy5trt95p0dtymdqssnlw2cjuaudmhs8az95q8tnuad2mageqac6t` | `addr1qxczjwptrqtsrv6hl38krmxjqxd3jvgrjn4frt7vv4s7zgegkxktgz76kfk6ppp87u439emcmh0q06ytgqwh8e664h6s6nw5mn` | 2,178 | 2,178 | T8, T9 |
+| 24 | `stake1uxtjp696ve7jf57mnymtaetjtjr5ta20ejfvvlsa4nlq79gtj3f0j` | `addr1qy7exjknelad9d4u599ldjvc0ushy3hnm3wcnucfhxklatvhyr5t5enaynfahxfkhmjhyhy8gh65lnyjcelpmt87pu2s9c3x8w` | 2,174 | 2,174 | T5, T6 |
+| 25 | `stake1u9d825zwzd4tvpp2z09qtu4audfmpfqjfrkxyhew2vyamtchqlk53` | `addr1q9g3ehltg6fstqf4mqlj40qh52qvkpv6tplp42kaphle5kj6w4gyuym2kczz5y72qhetmc6nkzjpyj8vvf0ju5cfmkhshau0sm` | 2,162 | 2,162 | T5, T6 |
+| 26 | `stake1u8py4tg9vj8jpjpg53pk0ytdtpmsa3esrerfcnyz85tkq4qt276tx` | `addr1qx7gfd9w0yu7ve8qgsfp4mcsdydhn7zers05ftteet2632wzf2ks2ey0yryz3fzrv7gk6krhpmrnq8jxn3xgy0ghvp2q95qhcx` | 2,106 | 2,106 | T5, T6 |
+| 27 | `stake1u9jw722yth38sd0m335lx8emhufdev7w26deufvd48dvydq2u560f` | `addr1qxgu3wxrlu5ch36hnkufa78cs032a65ukqgrswessskegznyau55gh0z0q6lhrrf7v0nh0cjmjeuu45mncjcm2w6cg6qnaw4jy` | 2,103 | 2,103 | T5, T6 |
+| 28 | `stake1u8qu7h8rvaqkm8q9s9dk88ljfch2dxtdlrcv5rjugvxqwtg5l7lve` | `addr1qyq7wrp0zz43gqpsppduct8e4hws2nljmff8lm07740l6t7peawwxe6pdkwqtq2mvw0lyn3w56vkm78seg89cscvqukscurwy4` | 2,100 | 2,100 | T5, T6 |
+| 29 | `stake1u90cyh08zcxwx2enyyl6fhrs537uxnh5jpdn4lj32j3ulacdm0ptq` | `addr1qyeyxlh9syw48jvhpgklhj3umar2e0mkalll8ul20w90srjlsfw7w9svuv4nxgfl5nw8pfracd80fyzm8tl9z49relms8jgk3c` | 2,099 | 2,099 | T5, T6 |
+| 30 | `stake1uyapfcq9t4gzcxfg20a6zqh0ngluweawes8gzw25rzjts3g8djcfh` | `addr1q9dz9nz7aflz53zvxtkq2ufqleja7cketsdm2klcwr6x7r36znsq2h2s9svjs5lm5ypwlx3lcan6anqwsyu4gx9yhpzstvaaqs` | 2,098 | 2,098 | T5, T6 |
+| 31 | `stake1uyegmww6rul8wgrx3sgr77raq6ney0wr29e4rw9naujcquq38a7nr` | `addr1q8grctwa0jjdqwt6d3ygy588aevmrh8ura9kpe7fcfhlfxfj3kua58e7wusxdrqs8au86p48jg7ux5tn2xut8me9spcqa7y6fz` | 2,090 | 2,090 | T8, T9 |
+| 32 | `stake1u8lz4d6f76w6fu76ve9n66cfkm72lv2u2yfhuj7ppy64jxgfrnja8` | `addr1qx0jlthmvs9lxuh2n9kkpacfxwjdnjwjt8cgzmnu30789y8792m5na5a5nea5ejt844sndhu47c4c5gn0e9uzzf4tyvs9z6s5g` | 16,222 | 58.524159 | T5, T6 |
+| 33 | `stake1uxckcjhu3hegz7vddlssnfpev02hzgrpmdryquxu8mz4fegf557cg` | `addr1q8tc6u7xqyvk8x8m54u43c6wf473r6fqakdl8c2jnae3zt43d390er0js9uc6mlppxjrjc74wysxrk6xgpcdc0k92njs9hx9yf` | 2,562 | 58.524159 | T5, T6 |
+
+</Popup>
+
+## Damage
+
+**About $2,000.** 216,622.046163 XRAY left the swap reserve for nothing. At the XRAY/ADA pool price on Minswap just before each repeat payment, 28.9–33.4 mADA, it was worth 6,766 ADA; at ADA's price on those days, $0.26–0.32, about $2,000.
+
+<Popup title="Damage by refund transaction" note="The excess each transaction paid, before the 0.002155 XRAY never refunded, at the pool price just before it and ADA's Binance close of the day.">
+
+| | Day | Refunded too much (XRAY) | Pool price (mADA) | ADA | ADA in USD | USD |
+|---|---|---:|---:|---:|---:|---:|
+| T6 | 2022-11-28 | 67,805.048318 | 33.43 | 2,267 | $0.307 | $695 |
+| T9 | 2022-12-22 | 36,733.000000 | 31.15 | 1,144 | $0.257 | $294 |
+| T12 | 2023-01-06 | 56,042.000000 | 28.87 | 1,618 | $0.279 | $451 |
+| T13 | 2023-01-11 | 56,042.000000 | 30.99 | 1,737 | $0.323 | $561 |
+| **Total** | | **216,622.048318** | | **6,766** | | **$2,000** |
+
+</Popup>
+
+- **What it was worth, not what it fetched.** The chain does not show whether the accounts sold the extra XRAY, or for how much. The pool was small, 16,000–76,000 ADA against 0.53M–2.29M XRAY, so selling it all at once would have fetched less.
+- **The Dev & Marketing Fund's 67,805.048318 XRAY moved the loss between the project's funds.** It did not make it smaller.
+- **Only the excess itself is counted.** No public report of the incident was found, and no effect on the XRAY market is measured.
+
+## How it was resolved
+
+The excess was paid from the Stage 1 swap reserve and is counted in what Stage 1 distributed.
+
+- **The Dev & Marketing Fund put back 67,805.048318 XRAY**, what the short batch T5 paid. Eleven minutes after T6, the genesis-split wallet sent exactly that amount to the swap wallet (`74a7d1d84836447e25c606b58d9eb11abbff14fd36c1508ceb6c00aec601d594`, 2022-11-28 07:57 UTC); it was returned, and sent again on 6 December (`b3d440d8f73df7880202a2899da573073f45815f092deeb8fef61de84ffefcd6`, 2022-12-06 09:09 UTC).
+- **The later duplicates were not covered**: the 7 accounts of 12 and 22 December and the 6 of 31 December, 6 and 11 January.
+- **0.002155 XRAY was kept.** One account's 0.002155 XRAY was never refunded; it left the swap reserve with the rest, to the Dev & Marketing Fund.
+
+## Bounty
+
+No bounty is offered for this incident.
+
+<Bounty />
+
+## Sources
+
+- **No public reports found.** A web search for the incident found nothing.
+
+## Method
+
+Compiled from the Cardano chain (Koios, via XRAY/Graph). The damage was added on 2026-12-17.
+
+- **The refunds** are the swap wallet's transactions that sent XRAY back to accounts that had sent XRAY to it. An account's excess is what it got back less what it sent; it falls on its latest refunds, up to what it sent per refund. The data is in `incident.json`. The address each account was refunded to is read from the outputs of the refund transactions; one account was refunded to two addresses.
+- **XRAY prices** come from the reserves of the XRAY/ADA pool on Minswap (pool NFT `0be55d262b29f564998ff81efe21bdc0022621c12f15af08d0f2ddb1.eb2f20da7f2b328ba13653077103999f34cb00f1e41c2646b0e9d66241b24959`): its pool UTxO after every one of its 2,301 transactions from 15 November 2022 to 15 January 2023 (`asset_txs` of the pool NFT, `tx_info` of each). Each repeat payment is valued at the pool's last state before it.
+- **USD** is ADA's daily close on Binance (ADA/USDT); it is not from the chain.

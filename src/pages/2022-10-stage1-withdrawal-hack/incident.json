@@ -1,0 +1,1241 @@
+{
+  "date_from": 1664733834,
+  "date_to": 1665127184,
+  "token": "XRAY v1",
+  "token_policy_id": "ae2a0aa5a24b27d9868c4a73b7c08077ac21baade5eca0fa467a2bbd",
+  "token_asset_name": "58524159",
+  "token_fingerprint": "asset14y0dxsz9s9nd2lefkqvuu7edqlsg5p70r3wyxa",
+  "amount": 5554113,
+  "victims_count": 170,
+  "transactions_count": 39,
+  "attacker_payment_credential": "05799c123d1947573ab793489cb840bd06408b2c63e7c6083c640a96",
+  "attacker_exit_dex": "Minswap",
+  "attacker_exit_contract": "addr1wxn9efv2f6w82hagxqtn62ju4m293tqvw0uhmdl64ch8uwc0h43gt",
+  "attacker_exit_note": "Both collection wallets sent all of it to Minswap swap orders in October 2022; the official v1 → v2 swap was not used.",
+  "attacker_transfers": [
+    {
+      "tx": "85484a97ac2c7e9cb1bdbf97bf8b5e7e5f5869faf213b0787a070c381b73f83b",
+      "time": 1664736571,
+      "to": "stake1u9q03k8lk7229qg4l3kjz5lj94mjmdhxg3kycjcr5k3r2nqc3s0ep",
+      "amount": 415940
+    },
+    {
+      "tx": "8328b9875bc48998bafb8caf8fa3840771ceb732dabf720c62fc8e04c4a2a0ce",
+      "time": 1664774223,
+      "to": "stake1u9q03k8lk7229qg4l3kjz5lj94mjmdhxg3kycjcr5k3r2nqc3s0ep",
+      "amount": 244414
+    },
+    {
+      "tx": "f617360fa5a278c5515e6fbf0973e90964e4d8b3effd58e27e511afd38aa433f",
+      "time": 1664778125,
+      "to": "stake1u9q03k8lk7229qg4l3kjz5lj94mjmdhxg3kycjcr5k3r2nqc3s0ep",
+      "amount": 213266
+    },
+    {
+      "tx": "160bacf4a979af329742dc4c3abd086f178cb92fa9d0976e921672c76f96a0a8",
+      "time": 1664786207,
+      "to": "stake1u9q03k8lk7229qg4l3kjz5lj94mjmdhxg3kycjcr5k3r2nqc3s0ep",
+      "amount": 543295
+    },
+    {
+      "tx": "f4763c7f2383cbf867b41c405450be94adcc0fa58cbae1c3c8139db0564727a5",
+      "time": 1665209484,
+      "to": "stake1u8wfpg2r2a5sslvd6al3pw45mlvalyu3lxgrye6ykrqzvjg925zzd",
+      "amount": 4137198
+    }
+  ],
+  "covered_by_fund": "stage1_fund",
+  "victims": [
+    {
+      "stake_address": "stake1uy99tyd36v7ackvv6gs5fj5arcm3gtxdaxr4kd3h8jnsq4grg5we8",
+      "amount": 177335,
+      "tx": "89bfffa1034dfde57dece4787a44b70f64a441c0e40917738cea636f1175dec8",
+      "time": 1664733834,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49s22kgmr5eam3vce53pgn9f683hzskvm6v8tvmrw098qp2sp5k8n2"
+    },
+    {
+      "stake_address": "stake1uy550mk0mj4qz09vttfnkpv2z5mruy8na24979r2qtveksq5hhnxk",
+      "amount": 238605,
+      "tx": "2160749cde5d8ec625445554c83133034b6e8b6b29b0e9d189c5d1c272db4082",
+      "time": 1664735991,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493fglhvlh92qy72ckkn8vzc59fk8cg08642tu2x5qkendqqyxfuy0"
+    },
+    {
+      "stake_address": "stake1uyxjcc0h9evj3dfkrgtnmt4laxrc3csjht69lf3djjcusaqmfg8ls",
+      "amount": 244414,
+      "tx": "bcc8a2e0fb54a903e005414e77b4d98f824d2e9b12fcc52a7b1c6039cec70e35",
+      "time": 1664773969,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49sd93slwtje9z6nvxsh8khtl6v83r3p9wh5t7nzm993ep6q52l3x9"
+    },
+    {
+      "stake_address": "stake1u83y3gn4s5k56ncgzmh3x97ddnukgjnkn58swl4uh7w7zcgm3g3fc",
+      "amount": 213266,
+      "tx": "57135a4901ad4b60910a7a823534f91c702e27bf8bbb9b80848d0c2a9814cf1c",
+      "time": 1664777599,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hzfz38tpfdf48ss9h0zvtu6m8ev398d8g0qalte0uau9sswpwq25"
+    },
+    {
+      "stake_address": "stake1u82gugx59ayte8vjc937pcstc3nfdkwedhr4rpxueewqyqsz23ywd",
+      "amount": 40726,
+      "tx": "aa2ffa8ab9e65ec6c3f2863351eafd9b343e5b2df95ffaf4d99d6abb46c35e5e",
+      "time": 1664784283,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49k53csdgt6ghjwe9strur3qh3rxjmvajmw82xzdenjuqgpqvnygc0"
+    },
+    {
+      "stake_address": "stake1u908d0yjgaedxqvetpf77enweqa7uxl6glxq5a2vg4s624cu6zxpg",
+      "amount": 57470,
+      "tx": "aa2ffa8ab9e65ec6c3f2863351eafd9b343e5b2df95ffaf4d99d6abb46c35e5e",
+      "time": 1664784283,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49j7w67fy3mj6vqejkznaanxajpmacdl537vpf65c3tp54tswpxth0"
+    },
+    {
+      "stake_address": "stake1uxtu3suhmwe7vxd5scmm5x6h9g08mkeum0ndyuswefs00vcuwxux3",
+      "amount": 51439,
+      "tx": "aa2ffa8ab9e65ec6c3f2863351eafd9b343e5b2df95ffaf4d99d6abb46c35e5e",
+      "time": 1664784283,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq495herpe0kanucvmfp3hhgd4w2s70hdneklx6feqajnq77es2t2600"
+    },
+    {
+      "stake_address": "stake1uyql9cs42ulwwxvzh52rtemw80s54lw2y9p50t8yp3w7pwqkayt35",
+      "amount": 19838,
+      "tx": "aa2ffa8ab9e65ec6c3f2863351eafd9b343e5b2df95ffaf4d99d6abb46c35e5e",
+      "time": 1664784283,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49sp7t3p24e7uuvc90g5xhnkuwlpft7u5g2rg7kwgrzauzuqc2sgqk"
+    },
+    {
+      "stake_address": "stake1u82mjxynggcqvgy32f4g0h0p6mv0eelzrk9wy255mdxn32sfc0xhl",
+      "amount": 48839,
+      "tx": "ae52dd2027adbdea188fd591b9dfe4cf75c4d04ea165ee8ff1f6a1bf39b3a2a3",
+      "time": 1664784645,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49k4hyvfxs3sqcsfz5n2slw7r4kclnn7y8v2ug4ffk6d8z4qs8r4jw"
+    },
+    {
+      "stake_address": "stake1u8k5k6lzuv4zwhxuau370t9w8tq36hkzs52ckcydphmqhmqafyuwd",
+      "amount": 76435,
+      "tx": "ae52dd2027adbdea188fd591b9dfe4cf75c4d04ea165ee8ff1f6a1bf39b3a2a3",
+      "time": 1664784645,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hdfd479ce2yawdemeru7k2uwkpr40v9pg43dsg6r0kp0kqwqn58k"
+    },
+    {
+      "stake_address": "stake1u8utcmketqvze4n0k4smseee2cgpsm3pmlp7t3ay8htwnrce3da27",
+      "amount": 23801,
+      "tx": "ae52dd2027adbdea188fd591b9dfe4cf75c4d04ea165ee8ff1f6a1bf39b3a2a3",
+      "time": 1664784645,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hch3hdjkqc9ntxldtphpnnj4ssrphzrh7ruhr6g0wkax8s2xg0zk"
+    },
+    {
+      "stake_address": "stake1uxe628ww9vckc9lm9kunpcxa0tts68ukwcmnv5z4canekqq47e7ns",
+      "amount": 92566,
+      "tx": "ae52dd2027adbdea188fd591b9dfe4cf75c4d04ea165ee8ff1f6a1bf39b3a2a3",
+      "time": 1664784645,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq494n55wuu2e3dstlktdexrsd67khp50eva3hxeg9t3m8nvqq6rgqzv"
+    },
+    {
+      "stake_address": "stake1uyu00sl6394khvmaglqvge8zu422e9jlspfu5vnxe63nzkgjufz74",
+      "amount": 19163,
+      "tx": "ae52dd2027adbdea188fd591b9dfe4cf75c4d04ea165ee8ff1f6a1bf39b3a2a3",
+      "time": 1664784645,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493c7lpl4zttdweh637qc3jw9e254jt9lqznegexdn4rx9vsda40kl"
+    },
+    {
+      "stake_address": "stake1u9spzsldtksx952l8wvlnzn3tg0nhgrwcns06rmnp0at6kqsqu5tc",
+      "amount": 35460,
+      "tx": "f5ed0fab27fe6636a936307e9dc8f8844feaa621aa8a6a724fdd5822c70b2ed7",
+      "time": 1664784978,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49nqz9p76hdqvtg47wuelx98zksl8wsxa38ql58hxzl6h4vqn7avt5"
+    },
+    {
+      "stake_address": "stake1ux98dcl376efy0t7dmy2sm7juwwyvs2hzskldcc6axa0wlq288pws",
+      "amount": 29333,
+      "tx": "f5ed0fab27fe6636a936307e9dc8f8844feaa621aa8a6a724fdd5822c70b2ed7",
+      "time": 1664784978,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq4952wm3lra4jjg7humkg4pha9cuugeq4w9pd7m3346d67a7q57g802"
+    },
+    {
+      "stake_address": "stake1uyg76defa96patyap83jf8hlfk2x3w0zgcxwt22mdylv4xcfrv450",
+      "amount": 48225,
+      "tx": "f5ed0fab27fe6636a936307e9dc8f8844feaa621aa8a6a724fdd5822c70b2ed7",
+      "time": 1664784978,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49s3a5mjn6t5r6kf6z0ryj007nv5dzu7y3svuk54k6f7e2dsmlws45"
+    },
+    {
+      "stake_address": "stake1u9a7ef5kus8pz8xm3jcf7ydum9m64ygsapezlusyz6jszncy4dfv0",
+      "amount": 87,
+      "tx": "de497aa6b86435e83559428c0848b38a445dbb1f6dabf5ee819ec326ea5987f2",
+      "time": 1665107785,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49nmajnfdeqwzywdhr9snugmekth42g3p6rj9leqg949q98sf6mf88"
+    },
+    {
+      "stake_address": "stake1ux4djw0nvulpxhyfkpa5men3a95t23tg389f9uwxkx56tzcpcf0dh",
+      "amount": 8447,
+      "tx": "de497aa6b86435e83559428c0848b38a445dbb1f6dabf5ee819ec326ea5987f2",
+      "time": 1665107785,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq4942myulxee7zdwgnvrmfhn8r6tgk4zk3zw2jtcudvdf5k9s6claf3"
+    },
+    {
+      "stake_address": "stake1uxevege4gks9wwneeharswp6x3urj05elqyaujhw0yvmenckhskhd",
+      "amount": 31217,
+      "tx": "de497aa6b86435e83559428c0848b38a445dbb1f6dabf5ee819ec326ea5987f2",
+      "time": 1665107785,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq494jej3n23dq2ua8nn068qur5drc8ylfn7qfme9wu7gehn8s68dwzp"
+    },
+    {
+      "stake_address": "stake1uxv4ug5y5ma7k4q0vsfdqawtm05a6pyezxjhkwfkqptsf4gty2v70",
+      "amount": 4817,
+      "tx": "de497aa6b86435e83559428c0848b38a445dbb1f6dabf5ee819ec326ea5987f2",
+      "time": 1665107785,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq495etc3gffhmad2q7eqj6p6uhklfm5zfjyd90vunvqzhqn2sa0r3j2"
+    },
+    {
+      "stake_address": "stake1uy90p0fcehyz353dv9g6tptgv5vcu47j3v27uv8m758vtngq8427t",
+      "amount": 67097,
+      "tx": "de497aa6b86435e83559428c0848b38a445dbb1f6dabf5ee819ec326ea5987f2",
+      "time": 1665107785,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49s27z7n3nwg9rfz6c235kzksege3eta9zc4acc0hagwchxsr29mk5"
+    },
+    {
+      "stake_address": "stake1u8ccsg8dj9u4zmc4n9vzx3uyznfqf7zcy7tlchvhnp8edhcqqa606",
+      "amount": 6505,
+      "tx": "0fc9c59fd0b8b9ab2a24ef612d709344fad5e6a2c8ec172e9ee974d8b8d68102",
+      "time": 1665108121,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49h33qswmyte29h3tx2cydrcg9xjqnu9sfuhl3we0xz0jm0sv4pqd7"
+    },
+    {
+      "stake_address": "stake1u8fwhlmgl7aqmsne9ms544hxezltjl65peaffqygz6ffttqt2rgav",
+      "amount": 2208,
+      "tx": "0fc9c59fd0b8b9ab2a24ef612d709344fad5e6a2c8ec172e9ee974d8b8d68102",
+      "time": 1665108121,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49kja0lk3la6php8jthpfttwdj97h9l4grn6jjqgs95jjkkq0knvah"
+    },
+    {
+      "stake_address": "stake1u9kegpsp8ahrtf2yepm6qnfqx0lyswp2n2ss7hkt4t7344s8z0t3r",
+      "amount": 2799,
+      "tx": "0fc9c59fd0b8b9ab2a24ef612d709344fad5e6a2c8ec172e9ee974d8b8d68102",
+      "time": 1665108121,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49ndjsrqz0mwxkj5fjrh5pxjqvl7fquz4x4ppa0vh2harttq5w3du5"
+    },
+    {
+      "stake_address": "stake1ux7524mefh2luljvpfy9vg8cwzr53zmjm4gxmtlrt3n3lccaehwmx",
+      "amount": 11480,
+      "tx": "0fc9c59fd0b8b9ab2a24ef612d709344fad5e6a2c8ec172e9ee974d8b8d68102",
+      "time": 1665108121,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq494ag4thjnw4lelyczjg2cs0suy8fz9h9h2sdkh7xhr8rl3sezxsv4"
+    },
+    {
+      "stake_address": "stake1u9nhxmvdc5d4sk5xgeqn75wtpac3kt5eutv5v3c0yugtaaqwk3rxg",
+      "amount": 5639,
+      "tx": "940bac0dd6cfa4f605231880a63040d922e452f1b7a3184a5585087b2b5d8f91",
+      "time": 1665108484,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49n8wdkcm3gmtpdgv3jp8agukrm3rvhfnckegers7fcshm6q892uqd"
+    },
+    {
+      "stake_address": "stake1u9t5vhs5tk8daylmwng258vmy4ulqrz8llvxsv8wctu2aas6ttk3c",
+      "amount": 4794,
+      "tx": "940bac0dd6cfa4f605231880a63040d922e452f1b7a3184a5585087b2b5d8f91",
+      "time": 1665108484,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49jhge0pghvwm6flkaxs4gwekfte7qxy0l7cdqcwashc4mmqqgvu8l"
+    },
+    {
+      "stake_address": "stake1uxdah3r87kjkvpv4wp0nt6unrkp02nf9ufyhdxgmev9gstse4w3x4",
+      "amount": 1351,
+      "tx": "940bac0dd6cfa4f605231880a63040d922e452f1b7a3184a5585087b2b5d8f91",
+      "time": 1665108484,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq495mm0zx0ad9vcze2uzlxh4ex8vz74xjtcjfw6v3hjc23qhqgyq0mg"
+    },
+    {
+      "stake_address": "stake1uxq08j00svtpfm3elmgtu35tn9l4lcpcxm6a26cegzsakvgq2tv93",
+      "amount": 66797,
+      "tx": "940bac0dd6cfa4f605231880a63040d922e452f1b7a3184a5585087b2b5d8f91",
+      "time": 1665108484,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq495q70y7lqckznhrnlksherghxtltlsrsdh46443js9pmvcshpanz7"
+    },
+    {
+      "stake_address": "stake1uyclvgf44etsegswfrt0aukd4f83fgsmgfzd7enwp3dkzwsd42jgh",
+      "amount": 12948,
+      "tx": "940bac0dd6cfa4f605231880a63040d922e452f1b7a3184a5585087b2b5d8f91",
+      "time": 1665108484,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49337csnttjhpj3qujxklmevm2j0zj3pksjymanxurzmvyaq565qg0"
+    },
+    {
+      "stake_address": "stake1u8xk50c0sjqull0h0w2lte2ds0duhj8j9vul7702juln3qsfcryu5",
+      "amount": 12423,
+      "tx": "8d270b74cc9ca385739da12968161cd809ebb17cabbe05f662aaebee6384da58",
+      "time": 1665108823,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49kddglslpypel7lw7u47hj5mq7me0y0y2eelau749el8zpqvex739"
+    },
+    {
+      "stake_address": "stake1ux8xmuh3hesjh7runpl8zs6rhdd0yttzxw4lkgllhnl0rqgdah5ra",
+      "amount": 115215,
+      "tx": "8d270b74cc9ca385739da12968161cd809ebb17cabbe05f662aaebee6384da58",
+      "time": 1665108823,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq495wdhe0r0np90u8exr7w9p58w667gkkyvatlv3ll0877xqsla27pt"
+    },
+    {
+      "stake_address": "stake1uyupwzrgh5jnnux4ffqvs28c6g2zwx7a7aq95r4kd33jf9cvntruf",
+      "amount": 14704,
+      "tx": "8d270b74cc9ca385739da12968161cd809ebb17cabbe05f662aaebee6384da58",
+      "time": 1665108823,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493czuyx30f988cd2jjqeq5035s5yudama6qtg8tvmrryjts3ukv7w"
+    },
+    {
+      "stake_address": "stake1uywuyyw62t47r746slstk9ztqjr65vc8063mvk5zyaq6s9s70c34m",
+      "amount": 32643,
+      "tx": "8d270b74cc9ca385739da12968161cd809ebb17cabbe05f662aaebee6384da58",
+      "time": 1665108823,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49sacgga55htu8at4plqhv2ykpy84geswl4rkedgyf6p4qtqn6c577"
+    },
+    {
+      "stake_address": "stake1u84u2z2luvhz7475ed94murndq43ggyrhc988rwyngvpkygalqf7w",
+      "amount": 18985,
+      "tx": "95f734ab9c4f4b71b22515b466d72c3d7ff85e3b13df7c7e4caee5cef9d9b477",
+      "time": 1665109166,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49htc5y4lcew9atafj6tthc8x6ptzssg80s2wwxufxscrvgslu9v9w"
+    },
+    {
+      "stake_address": "stake1u8c4gpwufzvu9sr2qml4ajp5gpaefmd2jnatmk6lq4csfkgn2cxyn",
+      "amount": 13620,
+      "tx": "95f734ab9c4f4b71b22515b466d72c3d7ff85e3b13df7c7e4caee5cef9d9b477",
+      "time": 1665109166,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49h32szacjyectqx5phltmyrgsrmjnk64986hhd47pt3qnvspjc9vj"
+    },
+    {
+      "stake_address": "stake1u8fqp8r2gymcsd6pywwl0udmq36pudtky2l4kjpvjf3ls7gtnjmae",
+      "amount": 69413,
+      "tx": "95f734ab9c4f4b71b22515b466d72c3d7ff85e3b13df7c7e4caee5cef9d9b477",
+      "time": 1665109166,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49kjqzwx5sfh3qm5zgua7lcmkpr5rc6hvg4ltdyzeynrlpusrk8q5x"
+    },
+    {
+      "stake_address": "stake1u9rgg6nptl40jvkkadvh9w4ujvkpny43kkaccecnhac2ujq7w54cz",
+      "amount": 20378,
+      "tx": "95f734ab9c4f4b71b22515b466d72c3d7ff85e3b13df7c7e4caee5cef9d9b477",
+      "time": 1665109166,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49jxs34xzhl2lyedd66ew2ateyevrxftrddm33n380ms4eyqgevqnu"
+    },
+    {
+      "stake_address": "stake1uyfzx9cpv4clkwjv8ef8p2t5kxtznyt9u4em5992g8zj5cgt73ytd",
+      "amount": 15744,
+      "tx": "95f734ab9c4f4b71b22515b466d72c3d7ff85e3b13df7c7e4caee5cef9d9b477",
+      "time": 1665109166,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49sjyvtszet3lvayc0jjwz5hfvvk9xgktetnhg225sw99fssaddhhu"
+    },
+    {
+      "stake_address": "stake1u8f30y4lsrpc7z03g3lr2ksa9jd9gupts4zc9yr0xre393gy4gpgf",
+      "amount": 24476,
+      "tx": "ac24d78d32cbc4e7d806c0d93c176cfbaa490686ca2d4e50a8901f3e0b5da128",
+      "time": 1665109544,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49knz7ftlqxr3uylz3r7x4dp6ty623czhp29s2gx7v8nztzsv2ttpc"
+    },
+    {
+      "stake_address": "stake1u906czf5l4qvv238phuddentc5dmtkxtplyz6wwedqpyrtsx0kwk0",
+      "amount": 11149,
+      "tx": "ac24d78d32cbc4e7d806c0d93c176cfbaa490686ca2d4e50a8901f3e0b5da128",
+      "time": 1665109544,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49jl4synfl2qcc4zwr0c6mnxh3gmkhvvkr7g95uaj6qzgxhqfasnmq"
+    },
+    {
+      "stake_address": "stake1uxfv7v32kaev4pvj5xrxg92md37rjzrqh88wxeqarnj3kegu2h9y5",
+      "amount": 20736,
+      "tx": "ac24d78d32cbc4e7d806c0d93c176cfbaa490686ca2d4e50a8901f3e0b5da128",
+      "time": 1665109544,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq495jeuez4dmje2ze9gvxvs24kmru8yyxpwwwudjp6889rdjskg0udv"
+    },
+    {
+      "stake_address": "stake1uy55kyw4l7nxp8xqlazdtwnnpensyeywhkwuadezyfa0npcucm7e3",
+      "amount": 34877,
+      "tx": "ac24d78d32cbc4e7d806c0d93c176cfbaa490686ca2d4e50a8901f3e0b5da128",
+      "time": 1665109544,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493ffvgatlaxvzwvpl6y6ka8xrn8qfjga0vae6mjygn6lxrsvjtz7f"
+    },
+    {
+      "stake_address": "stake1uycwyyn4vrxgpm0ppjyezcmq9yfwm0vtlulmerkh548m69gkyv98k",
+      "amount": 42456,
+      "tx": "ac24d78d32cbc4e7d806c0d93c176cfbaa490686ca2d4e50a8901f3e0b5da128",
+      "time": 1665109544,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493sugf82cxvsrk7zryfj93kq2gjak7chlelhj8d0f20h52sd6k5t0"
+    },
+    {
+      "stake_address": "stake1u8vdtat2pw4rhewppzml788j7han3det90e2au27a0w2mmqrq53nv",
+      "amount": 19428,
+      "tx": "dadbfb9e41287e34076a4d695df4d20d91494702c3ccf980134cd4a70f95b827",
+      "time": 1665109913,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49kc6h6k5za280juzz9hluw09a0m8zmjk2lj4mc4a67u4hkqc44u3v"
+    },
+    {
+      "stake_address": "stake1ux6w67sa0mzlw0xmmfrmarvj3hmec2rwz0l9ukft3883krqj8kjwa",
+      "amount": 15755,
+      "tx": "dadbfb9e41287e34076a4d695df4d20d91494702c3ccf980134cd4a70f95b827",
+      "time": 1665109913,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq4945a4ap6lk97u7dhkj8h6xe9r0hns5xuyl7tevjhzw0rvxqeqkrdz"
+    },
+    {
+      "stake_address": "stake1uy7r6rthqaj78l2r6w234chg80czhr6de8auhysszts0g5sts3qx2",
+      "amount": 9291,
+      "tx": "dadbfb9e41287e34076a4d695df4d20d91494702c3ccf980134cd4a70f95b827",
+      "time": 1665109913,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493u85xhwpm9u07585u4rt3wswls9w85mj0mewfpqyhq73fqjyzpmx"
+    },
+    {
+      "stake_address": "stake1uyvpjln5tv7fhlgzmf438a2q73r8hl5g3l5pq00sav55vks2y8ckj",
+      "amount": 19099,
+      "tx": "dadbfb9e41287e34076a4d695df4d20d91494702c3ccf980134cd4a70f95b827",
+      "time": 1665109913,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49scr9l8gkeun07s9kntz065pazx00lg3rlgzq7lp6efgedqtywnpe"
+    },
+    {
+      "stake_address": "stake1uyvu5z0syrlghd447y55hsy0kgdp8f8hnwuwn9z9umd673sx9kkk4",
+      "amount": 9167,
+      "tx": "dadbfb9e41287e34076a4d695df4d20d91494702c3ccf980134cd4a70f95b827",
+      "time": 1665109913,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49seegylqg873wmttufff0qglvs6zwj00xacax2ytekm4arq0kmgx9"
+    },
+    {
+      "stake_address": "stake1u83dmdt5amykkzzmhd5fr99a75v38p647yt2tt8g9j2l3gssat9vq",
+      "amount": 22442,
+      "tx": "4b342c40c26fe908aca6759d7c1ab98e02e61a7340ffba60174ade789b79317a",
+      "time": 1665110245,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hzmk6hfmkfdvy9hwmgjx2tmagezwr4tugk5kkwsty4lz3qvl9y7f"
+    },
+    {
+      "stake_address": "stake1u9e2p2nmg5hng2rqwm3cvnqzu89skax05e299a7djkvl8pqlvsa7c",
+      "amount": 20525,
+      "tx": "4b342c40c26fe908aca6759d7c1ab98e02e61a7340ffba60174ade789b79317a",
+      "time": 1665110245,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49nj5z48k3f0xs5xqahrsexq9cwtpd6vlfj52tmum9ve7wzq57v4sa"
+    },
+    {
+      "stake_address": "stake1u9jjwecatj6pvstrvhcd6s0fhn6jgt44jjk4az420y8gv7gzwhrfk",
+      "amount": 12462,
+      "tx": "4b342c40c26fe908aca6759d7c1ab98e02e61a7340ffba60174ade789b79317a",
+      "time": 1665110245,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49n9yan36h95zeqkxe0sm4q7n084yshtt99dt69257gwseusfafmv7"
+    },
+    {
+      "stake_address": "stake1u9p455m5ucrkjr4ygqfvlxjxsygrpqa7yrqjnmv7a9f9qpswvhznk",
+      "amount": 16300,
+      "tx": "4b342c40c26fe908aca6759d7c1ab98e02e61a7340ffba60174ade789b79317a",
+      "time": 1665110245,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49jrtffhfes8dy82gsqje7dydqgsxzpmugxp98kea62j2qrq84dzv2"
+    },
+    {
+      "stake_address": "stake1uy30kuuffnjdjl9eklzyxxhpld6kauge3gkqa945z8kespsnfq49z",
+      "amount": 24118,
+      "tx": "4b342c40c26fe908aca6759d7c1ab98e02e61a7340ffba60174ade789b79317a",
+      "time": 1665110245,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493zldecjn8ym97tnd7ygvdwr7m4dmc3nz3vp6ttgy0dnqrq8m7k7p"
+    },
+    {
+      "stake_address": "stake1u8xap2pgkxxqyzkdnqefxjd4ax8rnfdxg0q2puuwt4tmvwc245q5e",
+      "amount": 37186,
+      "tx": "8bb98752215b08cf178af1683aad818ebeb242cca64324387690fd29d793bb84",
+      "time": 1665110590,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49kd6z5z3vvvqg9vmxpjjdymt6vw8xj6vs7q5recuh2hkcasq6kuzu"
+    },
+    {
+      "stake_address": "stake1uxjd90gacq7nwxesjuynjx0s5wtf3rdgjplntcmqkeccxycslrenq",
+      "amount": 16316,
+      "tx": "8bb98752215b08cf178af1683aad818ebeb242cca64324387690fd29d793bb84",
+      "time": 1665110590,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq494y6273mspaxudnp9cf8yvlpguknzx63yrlxh3kpdn3svfs6n9y6d"
+    },
+    {
+      "stake_address": "stake1uxscdfuha28s7xnta9g7u7u9kl7fz32nfexfcfmgvg3vklg0p65qk",
+      "amount": 27337,
+      "tx": "8bb98752215b08cf178af1683aad818ebeb242cca64324387690fd29d793bb84",
+      "time": 1665110590,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq494ps6ne0650pudxh623aeactdluj9z4xnjvnsnksc3zed7swsf8pl"
+    },
+    {
+      "stake_address": "stake1uxtukehpwaud4h3f7yv4xyms5wu6mtc9dta9jsa04gl7k5cp6rjph",
+      "amount": 24687,
+      "tx": "8bb98752215b08cf178af1683aad818ebeb242cca64324387690fd29d793bb84",
+      "time": 1665110590,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq495hednwzamcmt0znuge2vfhpgae4khs26h6t9p6l23ladfsywg2z0"
+    },
+    {
+      "stake_address": "stake1uypqmurwvjpr7t4f0ukal0zcst3az859m0f32v8v0l73d4cky7ssh",
+      "amount": 11972,
+      "tx": "8bb98752215b08cf178af1683aad818ebeb242cca64324387690fd29d793bb84",
+      "time": 1665110590,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49szphcxueyz8uh2jledm7793qhr6y0gtk7nz5cwcllazmtsp6zt8r"
+    },
+    {
+      "stake_address": "stake1u8dp7pg3vud49l95fy8r0tdrtwuhelg7g906c7encpne0rs6pvkvn",
+      "amount": 26867,
+      "tx": "b1900811828050809d4bdfc41b52b63627a89cac403f9a9b4b9a82c03302102e",
+      "time": 1665110961,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49k6ruz3zecm2t7tgjgwx7k6xkae0n73us2l43an8sr8j78q8d2cxr"
+    },
+    {
+      "stake_address": "stake1u94r4d2fwxa7pycmxwegnu6jeuj7cgl4aaqh3pvk434x43gzvh6jg",
+      "amount": 29715,
+      "tx": "b1900811828050809d4bdfc41b52b63627a89cac403f9a9b4b9a82c03302102e",
+      "time": 1665110961,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49n28265judmuzf3kvaj38e49ne9as3ltm6p0zzedtr2dtzs0euhtp"
+    },
+    {
+      "stake_address": "stake1u9aasraddg3jtz9wf6a4a4nphulj26ajv6xz63la4rmkzsgf8ml4j",
+      "amount": 19220,
+      "tx": "b1900811828050809d4bdfc41b52b63627a89cac403f9a9b4b9a82c03302102e",
+      "time": 1665110961,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49nmmq86663ryky2un4mtmtxr0ely44mye5v94rlm28hv9qsm8dmu4"
+    },
+    {
+      "stake_address": "stake1u9sv9vwnzph33mjah5cwzj9t0328adxn0wx8ja08tfwtcwqj9zrxg",
+      "amount": 11206,
+      "tx": "b1900811828050809d4bdfc41b52b63627a89cac403f9a9b4b9a82c03302102e",
+      "time": 1665110961,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49nqc2caxyr0rrh9m0fsu9y2klz5066dx7uv0967wkjuhsuqtqasux"
+    },
+    {
+      "stake_address": "stake1uyaslw8zxssfqql2seu6aqxefx6l3ravyt3m4j6w06t334gal4j2j",
+      "amount": 13665,
+      "tx": "b1900811828050809d4bdfc41b52b63627a89cac403f9a9b4b9a82c03302102e",
+      "time": 1665110961,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493mp7uwydpqjqp74pne46qdjjd4lz86cghrht95ul5hrr2s60nc8v"
+    },
+    {
+      "stake_address": "stake1u89ze72u9yah07hjx3mqu3mh4j6pn8df56e7h99twxm4d8c0ernkd",
+      "amount": 32602,
+      "tx": "27f0971775be2e9611801a6cd899d9b14b1d986a679cf1d99409f6f7e48e8ea0",
+      "time": 1665111499,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49k29nu4c2fmwla0ydrkperh0t95rxw6nf4naw22kudh260sepv7mq"
+    },
+    {
+      "stake_address": "stake1u8f9pdhqcrr8tnx7u27htwqep277qkxs3rxqlztcy45g54g2ccecz",
+      "amount": 12951,
+      "tx": "27f0971775be2e9611801a6cd899d9b14b1d986a679cf1d99409f6f7e48e8ea0",
+      "time": 1665111499,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49kj2zmwpsxxwhxdac4awkupjz4aupvdpzxvp7yhsftg3f2shzd24j"
+    },
+    {
+      "stake_address": "stake1u926p7u30eh748caapm9lt49rsjgvdkgl9neaessrsaz2hghj5zaz",
+      "amount": 31525,
+      "tx": "27f0971775be2e9611801a6cd899d9b14b1d986a679cf1d99409f6f7e48e8ea0",
+      "time": 1665111499,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49j45raezln0a203m6rkt7h228pyscmv37t8nmnpq8p6y4ws3pj6k5"
+    },
+    {
+      "stake_address": "stake1u92awlmvazd8ahmfm6cczczrq49zq8nl4d6z973fnch6pjcr0zlat",
+      "amount": 10451,
+      "tx": "27f0971775be2e9611801a6cd899d9b14b1d986a679cf1d99409f6f7e48e8ea0",
+      "time": 1665111499,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49j46alke6y60m0knh43s9syxp22yq08l2m5ytazn8305r9s0qpu68"
+    },
+    {
+      "stake_address": "stake1u9uq0xasw98mnr9u9c2ptp0fwsphwwnu0774t35tkyfhfsseqmky2",
+      "amount": 53773,
+      "tx": "39834223e006717269d7093b4ac9cadb3e38102590fecb9814c7b56c4501946b",
+      "time": 1665111875,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49ncq7dmqu20hxxtcts5zkz7jaqrwua8claa2hrghvgnwnpqas9hts"
+    },
+    {
+      "stake_address": "stake1uxcnezch34dqtd3kna2n2auttv4up9jcy0lsg9zm27x8p7cyx94l4",
+      "amount": 30610,
+      "tx": "39834223e006717269d7093b4ac9cadb3e38102590fecb9814c7b56c4501946b",
+      "time": 1665111875,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49438j930r26qkmrd864x4mckketczt9sgllqs29k4uvwras2cmzha"
+    },
+    {
+      "stake_address": "stake1uxv06x2typhwuyvyqf084h8petvgxk4waxctsmwxqyut8qgkvn6yt",
+      "amount": 10743,
+      "tx": "39834223e006717269d7093b4ac9cadb3e38102590fecb9814c7b56c4501946b",
+      "time": 1665111875,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq495cl5v5kgrwacgcgqj70twwrjkcsdd2a6dshpkuvqfckwqse0973j"
+    },
+    {
+      "stake_address": "stake1uxyrzrk86tmf9me48tyx6qenpyqexvc6c9xxk8jm8e37ljs87jj6q",
+      "amount": 14661,
+      "tx": "39834223e006717269d7093b4ac9cadb3e38102590fecb9814c7b56c4501946b",
+      "time": 1665111875,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq495gxy8v05hkjthn2wkgd5pnxzgpjve34s2vdv09k0nral9qlvqhu8"
+    },
+    {
+      "stake_address": "stake1uy59vq3kc8jxg9x5ps2scp583tk9cwj24zhxqg8jt4lyuss2d5094",
+      "amount": 18970,
+      "tx": "39834223e006717269d7093b4ac9cadb3e38102590fecb9814c7b56c4501946b",
+      "time": 1665111875,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493g2cprds0yvs2dgrq4psrg0zhvtsay429wvqs0yht7fepqhskfnd"
+    },
+    {
+      "stake_address": "stake1u8an6kphlswm5ayxn2f24ml0twupjfg8c8dnyef99h6n6nqpxtql0",
+      "amount": 136850,
+      "tx": "9b3d180ea42c8072fd17c18c05519a62d8d209f135472280eb2f6fb8003d1dd5",
+      "time": 1665112225,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hm84vr0lqahf6gdx5j4th77kacryjs0swmxfjj2t0484xq39hqnz"
+    },
+    {
+      "stake_address": "stake1u8s7gx49klf0ylarsca7enxhlwpfl3pr2n8p4nkp4z32epg2c8g9v",
+      "amount": 34247,
+      "tx": "9b3d180ea42c8072fd17c18c05519a62d8d209f135472280eb2f6fb8003d1dd5",
+      "time": 1665112225,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hpusd2td7j7fl68p3manxd07uznlzzx4xwrt8vr29z4jzss6sg49"
+    },
+    {
+      "stake_address": "stake1uya08a38xjgr3gn7lkynr850gm2wldguus5serccaznqlvcawrqcc",
+      "amount": 38544,
+      "tx": "9b3d180ea42c8072fd17c18c05519a62d8d209f135472280eb2f6fb8003d1dd5",
+      "time": 1665112225,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493670mzwdys8z38alvfxx0g73k5a763eepfpj83369xp7esdywd4q"
+    },
+    {
+      "stake_address": "stake1uyhheg3kyenpqnpcwer0u7y7wdzgp5vcgx38ls0wrmzs79gya7393",
+      "amount": 25445,
+      "tx": "9b3d180ea42c8072fd17c18c05519a62d8d209f135472280eb2f6fb8003d1dd5",
+      "time": 1665112225,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49300j3rvfnxzpxrsajxleufuu6ysrgessdz0lq7u8k9pu2s5suhnf"
+    },
+    {
+      "stake_address": "stake1uypn0dlzu2fz3sy6fq5vrevylf02rxusrdspedgymp8hmmswp99jg",
+      "amount": 21122,
+      "tx": "9b3d180ea42c8072fd17c18c05519a62d8d209f135472280eb2f6fb8003d1dd5",
+      "time": 1665112225,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49srx7m79c5j9rqf5jpgc8jcf7j75xdeqxmqrj6sfkz00hhqjcn6w2"
+    },
+    {
+      "stake_address": "stake1u8st48hsuznt0cqrwnj464pyw6qrun6t2ls469nwx8dzwzc8aj70m",
+      "amount": 20694,
+      "tx": "10320061461fdba946c7f6aedc9edf72189ad344f4c48582a4b7ef7da90f6d58",
+      "time": 1665112585,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hqh200pc9xklsqxa89t42zga5q8e85k4lpt5txuvw6yu9sh7zpcc"
+    },
+    {
+      "stake_address": "stake1uxdynd58vl4m22u8js84vmdfn87ujnn90wvumqqns535c3q7pmq2f",
+      "amount": 22580,
+      "tx": "10320061461fdba946c7f6aedc9edf72189ad344f4c48582a4b7ef7da90f6d58",
+      "time": 1665112585,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq4956fxmgweltk54c09q02ek6nx0ae98x27ueekqp8pfrf3zqcpxp7a"
+    },
+    {
+      "stake_address": "stake1uy4tlryh7z8f25z88jt7pwns66wqew4zv07v9p89y2rha2qcvhnn6",
+      "amount": 27276,
+      "tx": "10320061461fdba946c7f6aedc9edf72189ad344f4c48582a4b7ef7da90f6d58",
+      "time": 1665112585,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq4932h7xf0uywj4gyw0yhuza8p45upja2ycluc2zw2g58065qhcys45"
+    },
+    {
+      "stake_address": "stake1uy7dmkwnr3c36tmc3v5d79cwkw80yskfcwhqc6rx9umdx9gf60zqx",
+      "amount": 23747,
+      "tx": "10320061461fdba946c7f6aedc9edf72189ad344f4c48582a4b7ef7da90f6d58",
+      "time": 1665112585,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493umhvax8r3r5hh3zegmutsavuw7fpvnsawp35xvtek6v2ssqqe4r"
+    },
+    {
+      "stake_address": "stake1uystwzx7kxsrrduuuw8tppzljqz7zc0x83l52tjg5g7degsgmal8x",
+      "amount": 24300,
+      "tx": "10320061461fdba946c7f6aedc9edf72189ad344f4c48582a4b7ef7da90f6d58",
+      "time": 1665112585,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493qkuydavdqxxmeecuwkzz9lyq9u9s7v0rlg5hy3g3umj3qaq9jz7"
+    },
+    {
+      "stake_address": "stake1u8x8e4wl9qdwwgtjme8zj8lsjw7anyf7ztk72hkxhhl9vpstf4zcz",
+      "amount": 23287,
+      "tx": "5c4eee0e03cb2599aabde583c98cad93a9f720fe1547e5ce48c0710d451024f7",
+      "time": 1665112957,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49kv0n2a72q6uush9hjw9y0lpyaamxgnuyhdu40vd0072crq37tr9t"
+    },
+    {
+      "stake_address": "stake1uxd0hxp5vdn4euqu9gz5rzyftpew56xmdpdqggeud7ds6mcluzxgx",
+      "amount": 31952,
+      "tx": "5c4eee0e03cb2599aabde583c98cad93a9f720fe1547e5ce48c0710d451024f7",
+      "time": 1665112957,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq4956lwvrgcm8tncpc2s9gxygjkrjaf5dk6z6qs3ncmump4hsqd6tlt"
+    },
+    {
+      "stake_address": "stake1uy0geuzcdr397f49t3hcwszd93sr99gmkeg387fx98dp3cqrzudv8",
+      "amount": 96647,
+      "tx": "5c4eee0e03cb2599aabde583c98cad93a9f720fe1547e5ce48c0710d451024f7",
+      "time": 1665112957,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49s73nc9s68ztun22hr0saqy6trqx223hdj3z0ujv2w6rrsqz74tlk"
+    },
+    {
+      "stake_address": "stake1uy7hqcymgkmkcne2j8nj9ywr0nc54qa0ae33ttwe5vmyluqcmthtm",
+      "amount": 12978,
+      "tx": "5c4eee0e03cb2599aabde583c98cad93a9f720fe1547e5ce48c0710d451024f7",
+      "time": 1665112957,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493awpsfk3dhd38j4y08y2guxl83f2p6lmnrzkkangekflcqx2l56p"
+    },
+    {
+      "stake_address": "stake1uy8lchz30jfhc6n30jkewxej9ql9d5dd402a2jp024a73sgg5z0e4",
+      "amount": 19447,
+      "tx": "5c4eee0e03cb2599aabde583c98cad93a9f720fe1547e5ce48c0710d451024f7",
+      "time": 1665112957,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49s0l3w9zlyn0348zl9djudny2p72mg6m27464yz74tmarqsfpluwv"
+    },
+    {
+      "stake_address": "stake1uxg7e2m9v7e52pz65xja7whhyw82xz04m6vvzv9nffzlhhcdgv85n",
+      "amount": 29426,
+      "tx": "a415736658ce0f1c07a86f098d3cf9e8a6a5b4deca56b77801eba7d7a8ce0c38",
+      "time": 1665113339,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq4953aj4k2eang5z94gd9mua0wguw5vylth5ccyctxjj9l00sqslkxh"
+    },
+    {
+      "stake_address": "stake1uxl8fcwrf29jgcsykcax2x8p8fv0lksc7gm980a2l4gnusck7xjg3",
+      "amount": 10107,
+      "tx": "a415736658ce0f1c07a86f098d3cf9e8a6a5b4deca56b77801eba7d7a8ce0c38",
+      "time": 1665113339,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq4947wnsuxj5ty33qfd36v5vwzwjclldp3u3k2wl64l238epsx4yrv2"
+    },
+    {
+      "stake_address": "stake1uy789pgatnk4has0fa36y3mncxzaf8pfs443q0z2jdaw8tq0s2clx",
+      "amount": 20059,
+      "tx": "a415736658ce0f1c07a86f098d3cf9e8a6a5b4deca56b77801eba7d7a8ce0c38",
+      "time": 1665113339,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493uw2z36h8dt0mq7nmr5frh8sv96jwznpttzq7y4ym6uwkqqxhgvg"
+    },
+    {
+      "stake_address": "stake1uyk234gk7yy7ex9cxmwwpvylppxtcyhaq4wez5l25syxveq6xkr40",
+      "amount": 48970,
+      "tx": "a415736658ce0f1c07a86f098d3cf9e8a6a5b4deca56b77801eba7d7a8ce0c38",
+      "time": 1665113339,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493v4r23dugfajvtsdkuuzcf7zzvhsf06p2aj9f74fqgvejqq3hsz2"
+    },
+    {
+      "stake_address": "stake1uyz8hz5qauaml8yae9gq660dlgdtv2qjwxu57jush93w6wc5e3gaq",
+      "amount": 49860,
+      "tx": "a415736658ce0f1c07a86f098d3cf9e8a6a5b4deca56b77801eba7d7a8ce0c38",
+      "time": 1665113339,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49sy0w9gpmemh7wfmj2sp457m7s6kc5pyudefa9epwtza5asjyw7qd"
+    },
+    {
+      "stake_address": "stake1u8skruuujeuwnjnnuqkylgfqrlk8acgwuscrpr2k6hkjqrgcq086l",
+      "amount": 40334,
+      "tx": "3947c95068085146aa3144fa521ff5e763fc867aba6284a2d9ca308e84562069",
+      "time": 1665113691,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hpv8eee9nca8988cpvf7sjq8lv0mssaepsxzx4d40dyqxsrth605"
+    },
+    {
+      "stake_address": "stake1u9t348ag6sh4z4r08339ek2wyvfcscwg4hstu6fuqxq5pwq0szsux",
+      "amount": 23135,
+      "tx": "3947c95068085146aa3144fa521ff5e763fc867aba6284a2d9ca308e84562069",
+      "time": 1665113691,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49jhr20634p0292x70rztnv5ugcn3psu3t0qhe5ncqvpgzuqksvs0a"
+    },
+    {
+      "stake_address": "stake1uxk2yp9guh8xudxnygkt9vnxkepkzuadrlagpw78fdszsxcf7km00",
+      "amount": 12167,
+      "tx": "3947c95068085146aa3144fa521ff5e763fc867aba6284a2d9ca308e84562069",
+      "time": 1665113691,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq494v5gz23ewwdc6dxg3vk2exddjrv9e668l6szauwjmq9qds4jrxp9"
+    },
+    {
+      "stake_address": "stake1u9a23thjwm6nnxkr6rztdzjff2h5nyqu43yepsxdv89w74s4g2t9n",
+      "amount": 22027,
+      "tx": "51e2cb5689403280dce3090f17b401d46ef83c8b0140396718a0cf48df82c996",
+      "time": 1665122133,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49n64zh0yah48xdv85xyk69yjj40fxgpetzfjrqv6cw2aatquue6ga"
+    },
+    {
+      "stake_address": "stake1u9q842a6suyndjr2e7hurk84gk5k0td8y5efy8v423gaplscxfg76",
+      "amount": 20674,
+      "tx": "51e2cb5689403280dce3090f17b401d46ef83c8b0140396718a0cf48df82c996",
+      "time": 1665122133,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49jq024m4pcfxmyx4na0c8v023dfv7k6wffjjgwe24z36rlqf360kf"
+    },
+    {
+      "stake_address": "stake1u9tsjcvmqat7j33ftx20md37utsyewcprpqr82vr93e7rtq0mllxa",
+      "amount": 31247,
+      "tx": "51e2cb5689403280dce3090f17b401d46ef83c8b0140396718a0cf48df82c996",
+      "time": 1665122133,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49jhp9sekp6ha9rzjkv5lkmrachqfjaszxzqxw5cxtrnuxkqfcmhvz"
+    },
+    {
+      "stake_address": "stake1uyn2luee7esajk7amy0n0kthr8fgzx4rhuyq0j7j3an6tgcfzmwck",
+      "amount": 18805,
+      "tx": "51e2cb5689403280dce3090f17b401d46ef83c8b0140396718a0cf48df82c996",
+      "time": 1665122133,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493x4lennanpm9damkglxlvhwxwjsyd280cgql9a9rm85k3s78pk0v"
+    },
+    {
+      "stake_address": "stake1uyslxw6dkdcxrtpc89nwk7q3knhl380vgs6l7f08h4yhxsce3rp2g",
+      "amount": 10363,
+      "tx": "51e2cb5689403280dce3090f17b401d46ef83c8b0140396718a0cf48df82c996",
+      "time": 1665122133,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493p7va5mvmsvxkrswtxaduprd80lzw7c3p4luj7002fwdpseec4fs"
+    },
+    {
+      "stake_address": "stake1u80jh5k88tecd54wtqtun038zsx5jgmgqt38npv6k2nzayqwkeaj4",
+      "amount": 29419,
+      "tx": "85bbf77065c35bf6bfc2f3af6f7aced0b437a4195993e75d532f552c9a3c7cf6",
+      "time": 1665122499,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49kl90fvwwhnsmf2ukqhexlzw9qdfy3ksqhz0xze4v4x96gqvl2slu"
+    },
+    {
+      "stake_address": "stake1u8c9u57cgzs36u45jnxsqy47rsen64kqp8jzrwn0nm953pgzgy7fl",
+      "amount": 27943,
+      "tx": "85bbf77065c35bf6bfc2f3af6f7aced0b437a4195993e75d532f552c9a3c7cf6",
+      "time": 1665122499,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hstefass9pr4etf9xdqqftu8pn84tvqz0yyxaxl8ktfzzsjjfdk6"
+    },
+    {
+      "stake_address": "stake1u9fem8dk6e9ea822x8vg3x6c3nty7dv3wsm5qvzrd2wl8zgs6xx0g",
+      "amount": 111801,
+      "tx": "85bbf77065c35bf6bfc2f3af6f7aced0b437a4195993e75d532f552c9a3c7cf6",
+      "time": 1665122499,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49jnnkwmd4jtn6w55vwc3zd43rxkfu6ezaphgqcyx65a7wysjy8ajt"
+    },
+    {
+      "stake_address": "stake1u9rac5ytfwu7wx5xjv4lhc9v5pea0mjgl3xata7yx2keg8skfjwkq",
+      "amount": 15656,
+      "tx": "85bbf77065c35bf6bfc2f3af6f7aced0b437a4195993e75d532f552c9a3c7cf6",
+      "time": 1665122499,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49j8m3ggkjaeuudgdyetl0s2egrn6lhy3lzd6hmugv4djs0qac76v2"
+    },
+    {
+      "stake_address": "stake1uylhtsdcuq6flq8c7yypmfpwhhkz09wc9lurldd0jzyqfys3d9l58",
+      "amount": 91690,
+      "tx": "85bbf77065c35bf6bfc2f3af6f7aced0b437a4195993e75d532f552c9a3c7cf6",
+      "time": 1665122499,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493lwhqm3cp5n7q03uggrkjza00vy72astlc8766lyygqjfq8v5wzn"
+    },
+    {
+      "stake_address": "stake1u8a645zkr8lvn8gkjtf6z404ey3lmxma63pzlner50mhh6qkhr522",
+      "amount": 23061,
+      "tx": "2f28807b5ce79269fb7723fdd1062d7c3b3507ce55e0b74ff9620cce9b1766b0",
+      "time": 1665122851,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hm4tg9vx07exw3dykn592ltjfrlkdhm4zz9l8j8glh005q5xje82"
+    },
+    {
+      "stake_address": "stake1u92kv37dnp7hdq4gd0ttcunxengw06hdzk93ns8zz8xv83qdl7vuc",
+      "amount": 32060,
+      "tx": "2f28807b5ce79269fb7723fdd1062d7c3b3507ce55e0b74ff9620cce9b1766b0",
+      "time": 1665122851,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49j4verumxraw6p2s67kh3exdnxsul4w69vtr8qwyywvc0zq8n8mza"
+    },
+    {
+      "stake_address": "stake1u9kt08706evuqmjs6maunkkmcemdjxfad8qfg29gt4x2qqcgvxtjn",
+      "amount": 16707,
+      "tx": "2f28807b5ce79269fb7723fdd1062d7c3b3507ce55e0b74ff9620cce9b1766b0",
+      "time": 1665122851,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49nvk70ul4jecph9p4hme8ddh3nkmyvn66wqjs52sh2v5qps8acxxn"
+    },
+    {
+      "stake_address": "stake1uy9stx8gsppckft5nkmywz6d2z3udgrvvl430yc5x9l40vg36xqxf",
+      "amount": 41563,
+      "tx": "2f28807b5ce79269fb7723fdd1062d7c3b3507ce55e0b74ff9620cce9b1766b0",
+      "time": 1665122851,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49stqkvw3qzr3vjhf8dkgu95659rc6sxceltz7f3gvtl27cscvzzrs"
+    },
+    {
+      "stake_address": "stake1uymgvq40n6df2hrx9c5gp5q77hcjwa0x5kkc9hqruph53wgyzes3f",
+      "amount": 55771,
+      "tx": "2f28807b5ce79269fb7723fdd1062d7c3b3507ce55e0b74ff9620cce9b1766b0",
+      "time": 1665122851,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493kscp2l856j4wxvt3gsrgpaa03ya67dfddstwq8cr0fzus8jm3nz"
+    },
+    {
+      "stake_address": "stake1u86xve4d2pk38m29kgpy4tvp4tq63f345fqm6cg4dd9v2xql4lgpt",
+      "amount": 20493,
+      "tx": "d9dafc3de5a0e6f6287d8b6e2562307af410662e98be1012ec5f32002c82dbd5",
+      "time": 1665123229,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49h5ven265rdz0k5tvszf2kcr2kp4znrtgjph4s32662c5vqf2u3x6"
+    },
+    {
+      "stake_address": "stake1u9j8ywh2crw0c8fygv4mfcdh4cnatgduvnse5wqhlnkmckqm7lygf",
+      "amount": 30166,
+      "tx": "d9dafc3de5a0e6f6287d8b6e2562307af410662e98be1012ec5f32002c82dbd5",
+      "time": 1665123229,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49nywgaw4sxulswjgsetknsm0t386ksmce8pngup0l8dh3vqa3w05u"
+    },
+    {
+      "stake_address": "stake1uxxrzky7p5rcnxdn6vx704dgz5zfqy4f5m8yx7dnue6lskg60v98p",
+      "amount": 42065,
+      "tx": "d9dafc3de5a0e6f6287d8b6e2562307af410662e98be1012ec5f32002c82dbd5",
+      "time": 1665123229,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq495vx9vfurg83xvm85cdul26s9gyjqf2nfkwgdum8en4lpvs9r994v"
+    },
+    {
+      "stake_address": "stake1uy8e9mfunn4pfh6a203zxjmxngu3wt0pet9mjkk8ls3kaugvgzh3q",
+      "amount": 25347,
+      "tx": "d9dafc3de5a0e6f6287d8b6e2562307af410662e98be1012ec5f32002c82dbd5",
+      "time": 1665123229,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49s0jtkne882zn0465lzyd9kdx3ezuk7rjkth9dv0lprdmcss5k2ef"
+    },
+    {
+      "stake_address": "stake1uyq6nqv6er0chcr7r0yc7dranj5x5gt5sdjeg2se5k64lks4qzu8y",
+      "amount": 59765,
+      "tx": "d9dafc3de5a0e6f6287d8b6e2562307af410662e98be1012ec5f32002c82dbd5",
+      "time": 1665123229,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49sp4xqe4jxl30s8ux7f3u68m89gdgshfqm9js4pnfd4tldqcju5mc"
+    },
+    {
+      "stake_address": "stake1u8juvhkerhfffcd2dghgpfrf6sthy5n6tsmww32qvm34shgzcqtgu",
+      "amount": 47238,
+      "tx": "9b9caf5b7680852ea1a81eea8d83616cf8d2b2293575af1e802e03e58664386d",
+      "time": 1665123583,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49h9ce0dj8wjjns6563wszjxn4qhwff85hpkuaz5qehrtpwsaa5c5h"
+    },
+    {
+      "stake_address": "stake1u9d8uguj7htj6mctmgnupe2r86attgplrfm49fykpr8jxcc2545yp",
+      "amount": 19775,
+      "tx": "9b9caf5b7680852ea1a81eea8d83616cf8d2b2293575af1e802e03e58664386d",
+      "time": 1665123583,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49j60c3e9awh94hshk38crj5x046kksr7xnh22jfvzx0yd3sk3zn5j"
+    },
+    {
+      "stake_address": "stake1u9kufkjwjdnnfp2623uq3xs889eepmzt7vmjaqkejylh63qqepkt6",
+      "amount": 38049,
+      "tx": "9b9caf5b7680852ea1a81eea8d83616cf8d2b2293575af1e802e03e58664386d",
+      "time": 1665123583,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49ndcndyaym8xjz454rcpzdqwwtnjrkyhueh96pdnyfl04zq40w8dl"
+    },
+    {
+      "stake_address": "stake1u9p7j0n5mwdvv4c03qdvvlz07whyrg445z885l0q6vqds7qnwu4mr",
+      "amount": 23268,
+      "tx": "9b9caf5b7680852ea1a81eea8d83616cf8d2b2293575af1e802e03e58664386d",
+      "time": 1665123583,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49jrayl8fku6cetslzq6ce7yluawgx3ttgyw0f77p5cqmpuqhadmdh"
+    },
+    {
+      "stake_address": "stake1uxjzmf5vfu4t3y86kyk7rwxtlx9y8kkjp3cg22hfp6l8vpsutqj9u",
+      "amount": 17037,
+      "tx": "9b9caf5b7680852ea1a81eea8d83616cf8d2b2293575af1e802e03e58664386d",
+      "time": 1665123583,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq494y9kngcne2hzg04vfduxuvh7v2g0ddyrrss54wjr47wcrqu4g0pv"
+    },
+    {
+      "stake_address": "stake1u8gpz5va5nwl5etsy8shvp55475mtfgp5pfgtw38dt5yadsw3q3h4",
+      "amount": 15800,
+      "tx": "0c17037d9a1272baa33d53e0308b9af4939abaa23803d90b35f807aac0bea466",
+      "time": 1665123959,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49ksz9gemfxalfjhqg0pwcrfftafkkjsrgzjskazw6hgf6mqmvvkl6"
+    },
+    {
+      "stake_address": "stake1u8tcj89nyxt43vvmjexmakf7lthw30787xtmnlzq8fvfh6cg3syt6",
+      "amount": 13727,
+      "tx": "0c17037d9a1272baa33d53e0308b9af4939abaa23803d90b35f807aac0bea466",
+      "time": 1665123959,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49kh3ywtxgvhtzceh9jdhmvna7hwazlu0uvhh87yqwjcn04sf9ng40"
+    },
+    {
+      "stake_address": "stake1u959hl0d6knqq7yn2lmuj8my2ngraps74plmspgkee89wccv2d2zl",
+      "amount": 37398,
+      "tx": "0c17037d9a1272baa33d53e0308b9af4939abaa23803d90b35f807aac0bea466",
+      "time": 1665123959,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49ngt077m4dxqpufx4lhey0kg4xs86rpa2rlhqz3dnjw2a3sa4d6en"
+    },
+    {
+      "stake_address": "stake1uxppn0w9c5e9nfnqkpt9f30cfwtk6744wqs996x56yw99mgnuunrg",
+      "amount": 16203,
+      "tx": "0c17037d9a1272baa33d53e0308b9af4939abaa23803d90b35f807aac0bea466",
+      "time": 1665123959,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq495zrx7ut3fjtxnxpvzk2nzlsjuhd4at2upq2t5df5gu2tkskmeqq2"
+    },
+    {
+      "stake_address": "stake1uy54gus7ekzm9348zyqr9lfwww6nrclj70ylk4h0ufkz4sg07fn9a",
+      "amount": 16320,
+      "tx": "0c17037d9a1272baa33d53e0308b9af4939abaa23803d90b35f807aac0bea466",
+      "time": 1665123959,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493f23epanv9ktr2wygqxt7juua4x83l9u7fldtwlcnv9tqsd5dujk"
+    },
+    {
+      "stake_address": "stake1u95wyzpdkdqkfkjzz67pnd480vakgwjwklm750nfz8wlftqm88rl6",
+      "amount": 47008,
+      "tx": "273a146e11f12d592cb9038e1d53c1d1a71f6500a583c97cbabebe33bbb200b0",
+      "time": 1665124281,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49ngugyzmv6pvndyy94urxm2w7emvsayadlhaglxjywa7jkq6408p8"
+    },
+    {
+      "stake_address": "stake1u9l3jf3xf5mp4aervstvjfz0q0urgp2ktkzwway8vxqxu3qzmle0l",
+      "amount": 22628,
+      "tx": "273a146e11f12d592cb9038e1d53c1d1a71f6500a583c97cbabebe33bbb200b0",
+      "time": 1665124281,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49nlrynzvnfkrtmjxeqkeyjy7qlcxsz4vhvyua6gwcvqdezqcgrzsk"
+    },
+    {
+      "stake_address": "stake1ux272jdycmu40e49w7v3ryveq30xaqh86ddhx2nm87d06hq4a00sc",
+      "amount": 17829,
+      "tx": "273a146e11f12d592cb9038e1d53c1d1a71f6500a583c97cbabebe33bbb200b0",
+      "time": 1665124281,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq4954u4y6f3he2ln22auezxgejpz7d6pw056mwv48k0u6l4wqf0mfv6"
+    },
+    {
+      "stake_address": "stake1uxmpn7hxayrj2vk6rzzvc3upq53tqwtkp64zr6g4mu2h9ygwlfzm7",
+      "amount": 19184,
+      "tx": "273a146e11f12d592cb9038e1d53c1d1a71f6500a583c97cbabebe33bbb200b0",
+      "time": 1665124281,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq494kr8awd6g8y5ed5xyye3rczpfzkquhvr42y853thc4w2gstm5pva"
+    },
+    {
+      "stake_address": "stake1uxpss72czjagz6vpyqjh7hhhyh4z2luscgvzktu4lpudtyg6gay5h",
+      "amount": 51784,
+      "tx": "273a146e11f12d592cb9038e1d53c1d1a71f6500a583c97cbabebe33bbb200b0",
+      "time": 1665124281,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq495rppu4s996s95czgp90a00wf02y4lepssc9vhet7rc6kgsahyy7z"
+    },
+    {
+      "stake_address": "stake1u8astx64rza2wcansmawtnnym7039knnjjdr079l06l92hcw4f4nt",
+      "amount": 18343,
+      "tx": "1278312e40c4edb797fa9afeb0dbd13b577701f1f39a62d6ec7825c35f3311fd",
+      "time": 1665124653,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hmqkd42x965a3m8ph6uh8xfhulztd889y6xlut7l47240s6m502w"
+    },
+    {
+      "stake_address": "stake1u97fuq93rq5mukgmthjxq9jj82uu6l3aw9wer73287d6hasm2sz52",
+      "amount": 12258,
+      "tx": "1278312e40c4edb797fa9afeb0dbd13b577701f1f39a62d6ec7825c35f3311fd",
+      "time": 1665124653,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49nuncqtzxpfhev3kh0yvqt9yw4ee4lr6u2aj8az50um40mq5ktcct"
+    },
+    {
+      "stake_address": "stake1u9vr5xmp528kjs7az4pj6kzcwyyvr55hceu28z739h4thqcfwn7sp",
+      "amount": 12946,
+      "tx": "1278312e40c4edb797fa9afeb0dbd13b577701f1f39a62d6ec7825c35f3311fd",
+      "time": 1665124653,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49jc8gdkrg50d9pa692r94v9suggc8ff03nc5w9azt02hwps4s8zvx"
+    },
+    {
+      "stake_address": "stake1uy25ma5ftn5ukr9qlvexqqz22n7qc8xwpwhfker4rq27zfc9mqrw5",
+      "amount": 13158,
+      "tx": "1278312e40c4edb797fa9afeb0dbd13b577701f1f39a62d6ec7825c35f3311fd",
+      "time": 1665124653,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49s4fhmgjh8fevx2p7ejvqqy548upswvuzawndj82xq4uynssj9f98"
+    },
+    {
+      "stake_address": "stake1uy6p6z6nad8n46vhw6r7gvw4rvgxt2y4f2xgmeq3u4cvj2cm4tztt",
+      "amount": 45761,
+      "tx": "1278312e40c4edb797fa9afeb0dbd13b577701f1f39a62d6ec7825c35f3311fd",
+      "time": 1665124653,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq4935r59486608t5ewa58usca2xcsvk5f2j5v3hjpretsey4szh7hyc"
+    },
+    {
+      "stake_address": "stake1u85gzq6x8r87zq3aru7ydf8g43jgatsfnxt3a7wa7ul7j5c8zd4ep",
+      "amount": 26430,
+      "tx": "a44dc67c0647e5253f888cc8bae87241e402f1d4af3574993e07e66051e6608b",
+      "time": 1665125012,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hgsyp5vwx0uypr68eug6jw3try36hqnxvhrmuamaela9fss32xe9"
+    },
+    {
+      "stake_address": "stake1u8stkrsewsdtp7sf95r4zfegpe74rk33pkwp4t3jpc2dqds8tre6q",
+      "amount": 12530,
+      "tx": "a44dc67c0647e5253f888cc8bae87241e402f1d4af3574993e07e66051e6608b",
+      "time": 1665125012,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hqhv8pjaq6kraqjtg82ynjsrna28drzrvur2hryrs56qmqd2vq56"
+    },
+    {
+      "stake_address": "stake1uxd2u4c3yyy7dht66xegyq8xfr9e5hc3ztncfsmah4ehu3s4h6r2c",
+      "amount": 11277,
+      "tx": "a44dc67c0647e5253f888cc8bae87241e402f1d4af3574993e07e66051e6608b",
+      "time": 1665125012,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49564et3zggfumwh45djsgqwvjxtnf03zyh8snphm0tn0erqvzexpl"
+    },
+    {
+      "stake_address": "stake1uxvpcqetz4zycqaqv7mw0flf0dg4hxggmn9zwfu5tlye3kg79k3tn",
+      "amount": 26218,
+      "tx": "a44dc67c0647e5253f888cc8bae87241e402f1d4af3574993e07e66051e6608b",
+      "time": 1665125012,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq495crspjk92yfsp6qeaku7n7j763twvs3hx2yunegh7fnrvsj2xgpc"
+    },
+    {
+      "stake_address": "stake1u8eza6fvapvk0f00q6d2ltyg0638g3dn5ysvkfltx9z758qkm8swq",
+      "amount": 21326,
+      "tx": "ce301e535ef6c133c20a4a5f904c6c4023bfb13aa7412d9a76f133e795b0edab",
+      "time": 1665125393,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hj9m5je6zev7j77p5647kgsl4zw3zm8gfqevn7kv29agwq7a0xkx"
+    },
+    {
+      "stake_address": "stake1u8hxlwjrxukju7jrce34zdhhydp52fx8m36mndwpx5agg5g2sj5ap",
+      "amount": 10918,
+      "tx": "ce301e535ef6c133c20a4a5f904c6c4023bfb13aa7412d9a76f133e795b0edab",
+      "time": 1665125393,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hwd7ayxded9eay83nr2ym0wg6rg5jv0hr4hx6uzdf6s3gs27xsqj"
+    },
+    {
+      "stake_address": "stake1ux5xdp0y8evah9as8zu95rw6rrzqlg7gavyetgj7m4mhhfg57w0hv",
+      "amount": 13981,
+      "tx": "ce301e535ef6c133c20a4a5f904c6c4023bfb13aa7412d9a76f133e795b0edab",
+      "time": 1665125393,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq494gv6z7g0jemwtmqw9ctgxa5xxyp73u36cfjk39ahth0wjshp3m56"
+    },
+    {
+      "stake_address": "stake1uymswdyj5eqj5dd9htcg0z956sehepq864tkg5m9n49twtghs4zky",
+      "amount": 29705,
+      "tx": "ce301e535ef6c133c20a4a5f904c6c4023bfb13aa7412d9a76f133e795b0edab",
+      "time": 1665125393,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493hqu6f9fjp9g66twhss7ytf4pn0jzq042hv3fkt822kuksz5apa5"
+    },
+    {
+      "stake_address": "stake1uypsfzyavxpq9mym8hfrzrr6zdxk7dsg9w5d88xlvcgumlqt0vjjg",
+      "amount": 64699,
+      "tx": "ce301e535ef6c133c20a4a5f904c6c4023bfb13aa7412d9a76f133e795b0edab",
+      "time": 1665125393,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49srqjyf6cvzqtkfk0wjxyx85y6ddumqs2ag6wwd7es3eh7qe5wm5w"
+    },
+    {
+      "stake_address": "stake1u8jwrw0vgvwhmesdncaxfeyh66p44d926jusrrrgly3vtxqes5keh",
+      "amount": 43180,
+      "tx": "a10d5eab4fd3268fb12afeaab020bb8cdd97d6834a8881b89554db29ea721334",
+      "time": 1665125732,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hyuxu7csca0hnqm836vnjf045rt262449eqxxx37fzckvqe92k79"
+    },
+    {
+      "stake_address": "stake1u96uyhrjeuz4za8dfg53k26y0587nsl5hlf7w9gmkwyd8sgckzmcy",
+      "amount": 39968,
+      "tx": "a10d5eab4fd3268fb12afeaab020bb8cdd97d6834a8881b89554db29ea721334",
+      "time": 1665125732,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49n4cfw89nc9296w6j3frv45glg0a8plf07nuu23hvug60qste7dfm"
+    },
+    {
+      "stake_address": "stake1u9j67cgasgp5z89da8gt6kprsk4rlqx9vfyrwkvj2saas5q5lrnad",
+      "amount": 27089,
+      "tx": "a10d5eab4fd3268fb12afeaab020bb8cdd97d6834a8881b89554db29ea721334",
+      "time": 1665125732,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49n94as3mqsrgyw2m6wsh4vz8pd287qv2cjgxavey4pmmpgqsqmuzp"
+    },
+    {
+      "stake_address": "stake1uxkqqs4y9qnfjctg7ept85x6k7zuy7d39gpfgvy4mn7cemq6cdfwk",
+      "amount": 59282,
+      "tx": "a10d5eab4fd3268fb12afeaab020bb8cdd97d6834a8881b89554db29ea721334",
+      "time": 1665125732,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq494vqpp2g2pxn9sk3ajzk0gd4du9cfumz2szjscfth8a3nkq670fjf"
+    },
+    {
+      "stake_address": "stake1uytqylfj7e5nx9ftyavl20clrz6fl8y6gz89t2ygdv2yumq964th8",
+      "amount": 59602,
+      "tx": "a10d5eab4fd3268fb12afeaab020bb8cdd97d6834a8881b89554db29ea721334",
+      "time": 1665125732,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49skqf7n9anfxv2jkf6e75l37x95n7wf5syw2k5gs6c5fekq29ld4j"
+    },
+    {
+      "stake_address": "stake1u8pcj9emg207n856fhx6jtuxf8d0nw7xc96ckag6k0fr2gsygneu9",
+      "amount": 29052,
+      "tx": "d433e97979a115a9a40ac47d59823564756d048cae59e8e1857502cc89048629",
+      "time": 1665126082,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49kr3ytnks5lax0f5nwd4yhcvjw6lxaudst43d634v7jx53q2zsekk"
+    },
+    {
+      "stake_address": "stake1u9s6xqsd2gmpsp9zmghwhltsehe36sa3j03cl3a2exm4qpqy05kgv",
+      "amount": 25755,
+      "tx": "d433e97979a115a9a40ac47d59823564756d048cae59e8e1857502cc89048629",
+      "time": 1665126082,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49np5vpq653krqz29k3wa07hpn0nr4pmrylr3lr64jdh2qzqx3ugnu"
+    },
+    {
+      "stake_address": "stake1u9xenmtp3lgseqze3l72j6akps3yjfvw5fd502m9u4cywhspu8rgg",
+      "amount": 19317,
+      "tx": "d433e97979a115a9a40ac47d59823564756d048cae59e8e1857502cc89048629",
+      "time": 1665126082,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49jdn8kkrr73pjq9nrlu494mvrpzfyjcagjmg74ktetsga0q3t9r98"
+    },
+    {
+      "stake_address": "stake1uydnafq96pvxxgf324mjgxtz62z02f7py246jfdmgpa2p4cc8meep",
+      "amount": 29823,
+      "tx": "d433e97979a115a9a40ac47d59823564756d048cae59e8e1857502cc89048629",
+      "time": 1665126082,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49sm86jqt5zcvvsnz4thysvk955y75nuzg4t4yjmksr65rtsg3wvjl"
+    },
+    {
+      "stake_address": "stake1uyevpca6zzmjaewyrxa0zhtlqjyyrs87t4vy4qds7w7dlsgmpz95x",
+      "amount": 10338,
+      "tx": "d433e97979a115a9a40ac47d59823564756d048cae59e8e1857502cc89048629",
+      "time": 1665126082,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493jcr3m5y9h9mjugxd679wh7pygg8q0uh2cf2qmpuaumlqsu5ke0w"
+    },
+    {
+      "stake_address": "stake1u8n2h6p5kpwte9vaejsm6skg3hl03drsql2cqmx8pc6t0dsla9u4p",
+      "amount": 17925,
+      "tx": "340f5ac1a14f9ecb04f84d99d5f62229f3bfdf1ebb500de29efdd06b65dc0cc2",
+      "time": 1665126439,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hx405rfvzuhj2emn9ph4pv3r07lz68qp74spkvwr35k7mq5cf6at"
+    },
+    {
+      "stake_address": "stake1u8sgp2ena4tmeyyqwna6t4eng6h2spwfxru42fx6erpyqmgckacev",
+      "amount": 12061,
+      "tx": "340f5ac1a14f9ecb04f84d99d5f62229f3bfdf1ebb500de29efdd06b65dc0cc2",
+      "time": 1665126439,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hqsz4n8m2hhjggqa8m5htnx34w4qzujv8e25jd4jxzgpkshf8p9t"
+    },
+    {
+      "stake_address": "stake1u9m6fu4sy7y2je49aysetllt34ryrkxxgevz64kqn9f4ges3gmk3y",
+      "amount": 11537,
+      "tx": "340f5ac1a14f9ecb04f84d99d5f62229f3bfdf1ebb500de29efdd06b65dc0cc2",
+      "time": 1665126439,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49nh5netqfug49n2t6fpjhl7hr2xg8vvv3jc94tvpx2n23nq7mutcp"
+    },
+    {
+      "stake_address": "stake1u9sav0txd79k50lqvmn0dglh36sk0azcphfg8q5tqhth89q9pent7",
+      "amount": 21148,
+      "tx": "340f5ac1a14f9ecb04f84d99d5f62229f3bfdf1ebb500de29efdd06b65dc0cc2",
+      "time": 1665126439,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49np6c7kvmutdgl7qehx763l0r4pvl69srwjswpgkpwhww2qv4j5zz"
+    },
+    {
+      "stake_address": "stake1uyqqsx2nc6zjujxtw0dtmm8v9fhcadx88jly8kqem63jgdcay4mv5",
+      "amount": 10222,
+      "tx": "340f5ac1a14f9ecb04f84d99d5f62229f3bfdf1ebb500de29efdd06b65dc0cc2",
+      "time": 1665126439,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49sqpqv483599eyvku76hhkwc2n0366vw097g0vpnh4rysmse0w238"
+    },
+    {
+      "stake_address": "stake1u8qfty40ef5zrtw63c88lzgck9z4njy3e2fd5f3medk2dlghe7fx5",
+      "amount": 19073,
+      "tx": "d00361a114b059a81f373d9041b5ef98be55febb6e0eedb1844fff1e24ff87bb",
+      "time": 1665126823,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49kqjkf2ljngyxka4rsw07y33v29t8yfrj5jmgnrhjmv5m7s9g2ds6"
+    },
+    {
+      "stake_address": "stake1u9y8k200mj5whv5yzv5xvj4rf9gm7ee77ep4y5n0t57vgwqjp0yw7",
+      "amount": 17643,
+      "tx": "d00361a114b059a81f373d9041b5ef98be55febb6e0eedb1844fff1e24ff87bb",
+      "time": 1665126823,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49jg0v57lh9gaweggyegve92xj23hannaajr2ffx7hfucsuqt9eqrh"
+    },
+    {
+      "stake_address": "stake1uxanaxcaekju2vd09tsqdyylqkkv9cf63gqzx0x7mnwv2msezrrm7",
+      "amount": 10946,
+      "tx": "d00361a114b059a81f373d9041b5ef98be55febb6e0eedb1844fff1e24ff87bb",
+      "time": 1665126823,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq494m86d3mnd9c5c672hqq6gf7pdvctsn4zsqyv7dahxuc4hqj70p32"
+    },
+    {
+      "stake_address": "stake1uxw4amr05cltq5dl4q405mptk7wp89hhqk8y2n0al82xdrqv3atye",
+      "amount": 15366,
+      "tx": "d00361a114b059a81f373d9041b5ef98be55febb6e0eedb1844fff1e24ff87bb",
+      "time": 1665126823,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq495atmkxlf37kpgml2p2lfkzhduuzwt0wpvwg4xlm7w5v6xqd9f3yf"
+    },
+    {
+      "stake_address": "stake1uyd4cc45hhnj03mex7n9jhg7uz3ufuudpd354l09qfhf9eqv5h0yr",
+      "amount": 10534,
+      "tx": "d00361a114b059a81f373d9041b5ef98be55febb6e0eedb1844fff1e24ff87bb",
+      "time": 1665126823,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49smt33tf008ylrhjdaxt9w3ac9rcnec6zmrft772qnwjtjqa45v9x"
+    },
+    {
+      "stake_address": "stake1u8s043ej8reenza6c94rf4jx2juf9c868d0kjm768ss07tqt5kvlz",
+      "amount": 41615,
+      "tx": "ac5046cd9b17cd5481dde6c93b0739f0159113f2aed2962c8216fd51b6275a48",
+      "time": 1665127184,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hqltrnyw8nnx9m4st2xntyv49cjts05w6ld9ha50pqlukqgpvdtd"
+    },
+    {
+      "stake_address": "stake1uyfxdlyq7ym2yzj98uthmuew6prxdf96493p236v9g352zct6lg57",
+      "amount": 14581,
+      "tx": "ac5046cd9b17cd5481dde6c93b0739f0159113f2aed2962c8216fd51b6275a48",
+      "time": 1665127184,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49sjvm7gpufk5g9y20ch0heja5zxv6jt42tzz4r5c23rg59swss6z6"
+    },
+    {
+      "stake_address": "stake1uyj8ewkdzxhr45t597jxy6vxukn6aup7yzsq4kp4lxjp54ck85csx",
+      "amount": 16172,
+      "tx": "ac5046cd9b17cd5481dde6c93b0739f0159113f2aed2962c8216fd51b6275a48",
+      "time": 1665127184,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493y0jav6ydw8tghgtayvf5cded84mcrug9qptvrt7dyrftstrkmzz"
+    },
+    {
+      "stake_address": "stake1uys6uhax0ramv9mjwkq3vh7kcsdg4ck2vyaa3t2kdr9t0ggf0v2nk",
+      "amount": 26667,
+      "tx": "ac5046cd9b17cd5481dde6c93b0739f0159113f2aed2962c8216fd51b6275a48",
+      "time": 1665127184,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493p4e06v78mkcthyavpze0ad3q63t3v5cfmmzk4v6x2k7ssk5ynux"
+    },
+    {
+      "stake_address": "stake1uyun49u00gca9ld3azxd4z8r6pa0ufn8pmy6ap7p6l7du7qywjyxw",
+      "amount": 29658,
+      "tx": "ac5046cd9b17cd5481dde6c93b0739f0159113f2aed2962c8216fd51b6275a48",
+      "time": 1665127184,
+      "attacker_address": "addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493e82tc77336t7mr6yvm2yw85r6lcnxwrkf46rur4lumeuq07782l"
+    }
+  ],
+  "cover_note": "Covered at the genesis split: the Stage 1 drop re-paid each victim the amount stolen, and the Stage 1 swap reserve backs the stolen XRAY v1 like all XRAY v1 in circulation. The Stage 1 allocation (58.62% of the supply) was larger than its published share (56.56%), out of the Dev & Marketing Fund's (18%, 15.94% at the genesis split)."
+}

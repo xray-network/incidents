@@ -1,0 +1,63 @@
+---
+title: "Chain split by a malformed delegation"
+project: "Cardano"
+date: "2025-11-21T08:00:00Z"
+draft: true
+summary: "A malformed delegation certificate hit a 2022 deserialization bug: newer nodes accepted it and older ones did not, splitting the chain until nodes 10.5.2 and 10.5.3. Exchanges paused and ADA fell up to 16%."
+figures:
+  Kind: "Network"
+---
+
+import { IncidentHeader, Files, Bounty } from '@theme'
+
+<IncidentHeader>
+
+A malformed delegation certificate hit a 2022 deserialization bug: newer nodes accepted it and older ones did not, splitting the chain until nodes 10.5.2 and 10.5.3. Exchanges paused and ADA fell up to 16%.
+
+</IncidentHeader>
+
+## Files
+
+<Files />
+
+## Summary
+
+- **What happened:** One transaction split the chain in two
+- **When:** 21 November 2025, from about 08:00 UTC
+- **Loss:** None reported
+- **Damage:** not yet measured
+- **Who was affected:** Exchanges, which paused deposits, and ADA holders through the price fall
+- **How it was resolved:** Patched nodes rejoined the valid chain; the sender, a former stake pool operator, was reported to the FBI
+
+## How it happened
+
+The certificate exercised a bug in the hash handling of delegation certificates, introduced in 2022: newer nodes built blocks on it, older ones rejected it. A Preview testnet incident the day before had shown the bug.
+
+## Who was affected
+
+Exchanges, which paused deposits, and ADA holders through the price fall.
+
+## Damage
+
+Not yet measured. The figures on this page are as first reported and have not been checked on the chain.
+
+## How it was resolved
+
+Patched nodes rejoined the valid chain; the sender, a former stake pool operator, was reported to the FBI.
+
+## Bounty
+
+No bounty is known for this incident.
+
+<Bounty />
+
+## Sources
+
+- [The Block: Hoskinson involves FBI after the chain split](https://www.theblock.co/post/380056/hoskinson-involves-fbi-after-developers-careless-experiment-splits-cardano-blockchain)
+- [Decrypt: Cardano disrupted by a poisoned transaction](https://decrypt.co/349694/cardano-network-disrupted-poisoned-transaction-attack)
+- [Bitfinex: What happened with the Cardano exploit](https://blog.bitfinex.com/education/what-actually-happened-with-the-cardano-exploit/)
+
+## Method
+
+**Draft.** Compiled on 2026-12-17 from the public reports under Sources only: nothing on this page has been checked on the
+chain yet, and its figures are as first reported. To research it, see [CONTRIBUTING.md](https://github.com/xray-network/incidents/blob/main/CONTRIBUTING.md).

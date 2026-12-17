@@ -1,0 +1,62 @@
+---
+title: "DDoS attempt on staked ADA"
+project: "Cardano"
+date: "2024-06-25"
+draft: true
+summary: "From block 10,487,530, transactions running 194 scripts each tried to overload the network and take staked ADA. The attack failed: developers deregistered the attacker's stake credentials and took back part of its funds."
+figures:
+  Kind: "Network"
+---
+
+import { IncidentHeader, Files, Bounty } from '@theme'
+
+<IncidentHeader>
+
+From block 10,487,530, transactions running 194 scripts each tried to overload the network and take staked ADA. The attack failed: developers deregistered the attacker's stake credentials and took back part of its funds.
+
+</IncidentHeader>
+
+## Files
+
+<Files />
+
+## Summary
+
+- **What happened:** A failed attempt to overload the network with script-heavy transactions and take staked ADA
+- **When:** 24 to 25 June 2024
+- **Loss:** None reported
+- **Damage:** not yet measured
+- **Who was affected:** No user funds were lost
+- **How it was resolved:** Mitigated within hours; a node update followed
+
+## How it happened
+
+Each transaction executed 194 scripts labelled REWARD for about 0.9 ADA. Developers deregistered the stake credentials the attack relied on, which cost the attacker more ADA to restart and returned part of its deposits to the network.
+
+## Who was affected
+
+No user funds were lost.
+
+## Damage
+
+Not yet measured. The figures on this page are as first reported and have not been checked on the chain.
+
+## How it was resolved
+
+Mitigated within hours; a node update followed.
+
+## Bounty
+
+No bounty is known for this incident.
+
+<Bounty />
+
+## Sources
+
+- [CoinDesk: Cardano unfazed by failed DDoS attack](https://coindesk.com/tech/2024/06/26/cardano-unfazed-by-failed-ddos-attack-targeting-staked-ada)
+- [CryptoSlate: Cardano outsmarts DDoS attacker](https://cryptoslate.com/cardano-outsmarts-ddos-attacker-who-ends-up-funding-network-improvements/)
+
+## Method
+
+**Draft.** Compiled on 2026-12-17 from the public reports under Sources only: nothing on this page has been checked on the
+chain yet, and its figures are as first reported. To research it, see [CONTRIBUTING.md](https://github.com/xray-network/incidents/blob/main/CONTRIBUTING.md).

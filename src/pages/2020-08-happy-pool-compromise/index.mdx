@@ -1,0 +1,67 @@
+---
+title: "HAPPY stake pool host compromise"
+project: "HAPPY stake pool"
+date: "2020-08-06T09:41:00Z"
+draft: true
+summary: "The operator of the HAPPY stake pool exposed the Docker daemon on the block-producing host to the internet; an attacker took the pool's keys and moved the 1,000,064 ADA pledge (about $142,000). The pool retired two days later."
+loss: 1000064
+token: "ADA"
+loss_usd: 144400 # 1000064 ADA at the time; see Damage
+affected: "One pool operator"
+figures:
+  Kind: "Hack"
+---
+
+import { IncidentHeader, Files, Bounty } from '@theme'
+
+<IncidentHeader>
+
+The operator of the HAPPY stake pool exposed the Docker daemon on the block-producing host to the internet; an attacker took the pool's keys and moved the 1,000,064 ADA pledge (about $142,000). The pool retired two days later.
+
+</IncidentHeader>
+
+## Files
+
+<Files />
+
+## Summary
+
+- **What happened:** A stake pool's block producer was taken over and its owner's pledge was stolen
+- **When:** 6 August 2020
+- **Loss:** 1,000,064 ADA (about $142,000)
+- **Damage:** about $144,400 at the time
+- **Who was affected:** The pool's sole owner; its 143 delegators did not lose ADA but got no rewards
+- **How it was resolved:** Not recovered; the funds left the attacker's first address on 10 August 2020 and the pool retired on 8 August
+
+## How it happened
+
+The operator found a malicious Docker image, zbrtgwlxz:latest, on the host and put the compromise down to the exposed Docker socket. A transaction signed with the pool's cold key and the owner's payment and stake keys moved the pledge to the attacker.
+
+## Who was affected
+
+The pool's sole owner; its 143 delegators did not lose ADA but got no rewards.
+
+## Damage
+
+The loss in USD at the time, from the loss as first reported: 1,000,064 ADA at Binance's ADA/USDT close of $0.1444 on 6 August 2020: about $144,400. Not yet checked on the chain.
+
+## How it was resolved
+
+Not recovered; the funds left the attacker's first address on 10 August 2020 and the pool retired on 8 August.
+
+## Bounty
+
+No bounty is known for this incident.
+
+<Bounty />
+
+## Sources
+
+- [Cardano Forum: SPOs, do not repeat my mistakes](https://forum.cardano.org/t/spos-do-not-repeat-my-mistakes-keep-your-core-node-safe/37766)
+- [Cardanoscan: the transaction that took the pledge](https://cardanoscan.io/transaction/ef8ac1c667084018315cd080001a3d62d513afa51f1bcf1847684760afac2747)
+- [Cardano Incident Catalogue: HAPPY stake pool host compromise](https://github.com/ptrdsh/cardano-incident-catalogue/blob/main/CID-202001/README.md)
+
+## Method
+
+**Draft.** Compiled on 2026-12-17 from the public reports under Sources only: nothing on this page has been checked on the
+chain yet, and its figures are as first reported. To research it, see [CONTRIBUTING.md](https://github.com/xray-network/incidents/blob/main/CONTRIBUTING.md).

@@ -1,0 +1,800 @@
+---
+title: "XRAY Stage 1 withdrawal hack"
+project: "XRAY/Network"
+date: "2022-10-02T18:03:54Z"
+state: active
+status: [covered, restitution-due]
+summary: "Stage 1 withdrawals of 170 participants were paid to addresses that joined each participant's stake key with an attacker's payment key. The victims were made whole by the final Stage 1 drop; the stolen XRAY v1, sold on Minswap, stayed backed by the Stage 1 swap reserve. The loss was covered at the genesis split, out of the Stage 1 allocation."
+loss: 5554113
+token: "XRAY v1"
+loss_usd: 186800 # the loss in USD at the time of the incident; see Damage
+affected: "170 victims"
+figures:
+  Project damage: "~$187,000"
+  Victims: "170"
+  Transactions: "39"
+  Period: "Oct 2, 2022 – Oct 7, 2022"
+  Covered by: "Stage 1 Fund"
+bounty:
+  amount: 10000
+  token: "ADA"
+  for: "Paid for information or research that leads to restitution of the stolen funds."
+  offered_by: "XRAY/Network"
+  date: "2022-10-15"
+  source: "https://u.today/cardanos-raystake-will-hunt-down-recent-attacker-unless-he-returns-stolen-funds-details"
+  contacts:
+    - name: "Email"
+      handle: "hello@xray.app"
+      url: "mailto:hello@xray.app"
+    - name: "X"
+      handle: "@xray_network"
+      url: "https://x.com/xray_network"
+    - name: "Telegram"
+      handle: "@xray_community"
+      url: "https://t.me/xray_community"
+    - name: "Discord"
+      handle: "XRAY/Network"
+      url: "https://discord.gg/WhZmm46APN"
+    - name: "Medium"
+      handle: "@xray-network"
+      url: "https://xray-network.medium.com"
+    - name: "YouTube"
+      handle: "@xray-network"
+      url: "https://www.youtube.com/@xray-network"
+agreement:
+  return:
+    amount: 396972.97
+    token: "ADA"
+    what: "The ADA the attacker received from selling the stolen XRAY v1 on Minswap."
+  if_returned: "XRAY/Network drops all legal action: it ends its investigation and withdraws every claim it has filed in court."
+  otherwise:
+    amount: 186800
+    currency: "USD"
+    basis: "the direct loss: 5,554,113 XRAY v1 at the pre-hack price, 444,735 ADA at $0.42"
+  to: "addr1q94mwrt7pujdptep4fhgd7ztfkgehech5pu0gux2rkukq4sjd8vtzajketlmvml9ff8aha6q82w9js9nlqvtm7d4rhms6ntrax"
+files:
+  - file: "fund-flow-map.html"
+    title: "Fund flow map"
+    description: "Where the stolen XRAY v1 and its ADA went."
+  - file: "funder-origin-map.html"
+    title: "Funder origin map"
+    description: "The funder's ADA, traced back to its source."
+  - file: "incident.json"
+    description: "The investigation's data, as JSON."
+---
+
+import { IncidentHeader, Files, Popup, Bounty } from '@theme'
+
+<IncidentHeader>
+
+Between 2 and 7 October 2022, a **Franken address attack** hit Stage 1: the withdrawals of 170 participants were paid to addresses that joined each participant's stake key with an attacker's payment key, so they looked like the participant's own but only the attacker could spend from them. **5,554,113 XRAY (the old XRAY v1 token) was stolen.** The victims were made whole by the final Stage 1 drop, so the loss fell on the project, not on them: the stolen XRAY v1, sold on Minswap, stayed backed by the Stage 1 swap reserve, and the loss was covered at the genesis split, out of the Stage 1 allocation.
+
+</IncidentHeader>
+
+## Files
+
+<Files />
+
+## Summary
+
+- **What happened:** a Franken address attack. The Stage 1 withdrawals of 170 participants were paid to addresses that carried each participant's stake key but the attacker's payment key, so only the attacker could spend them
+- **When:** 2022-10-02 18:03 UTC to 2022-10-07 07:19 UTC, in 39 transactions of the Stage 1 payout wallet
+- **Loss:** 5,554,113 XRAY v1, 28.2% of the victims' Stage 1 earnings
+- **Damage:** about $187,000 directly; with the panic after the theft was made public, up to $1.72M of market value by 30 October
+- **Who was affected:** 170 Stage 1 participants, all made whole; the loss fell on the project
+- **How it was resolved:** covered by the Stage 1 Fund. Restitution is still due: the attacker has returned nothing, and 285,220 ADA of the proceeds is still unmoved on their wallets
+- **Where it went:** sold on Minswap for 396,973 ADA (412,257 ADA with 112 XDIAMOND sold on SundaeSwap). The wallet that paid for the attack had run the same trick on HOSKY rewards the month before
+
+## How it happened
+
+A Cardano base address joins a **payment key** (who can spend) and a **stake key** (who stakes). Withdrawals were matched to participants by stake key, and the attacker received them at addresses built from *their own* payment key and *each victim's* stake key. On chain such an address carries the victim's stake key, but only the attacker can spend from it.
+
+Across all 21,062 withdrawal payouts of the Stage 1 payout wallet before the November 2022 migration, this is the only payment key ever paired with more than one stake key: it was paired with 170.
+
+The attacker's 170 addresses were paid by 39 transactions of the Stage 1 payout wallet, between 2 and 7 October 2022. Most of it, 4,137,198 XRAY to 154 victims, went on the last day.
+
+The attacker moved the tokens to two collection wallets, the first 46 minutes after the first theft, and sold them all on Minswap (see Following the money).
+
+<Popup title="Payout transactions used">
+
+| Time | Transaction | Victims | XRAY |
+|---|---|---:|---:|
+| 2022-10-02 18:03 UTC | `89bfffa1034dfde57dece4787a44b70f64a441c0e40917738cea636f1175dec8` | 1 | 177,335 |
+| 2022-10-02 18:39 UTC | `2160749cde5d8ec625445554c83133034b6e8b6b29b0e9d189c5d1c272db4082` | 1 | 238,605 |
+| 2022-10-03 05:12 UTC | `bcc8a2e0fb54a903e005414e77b4d98f824d2e9b12fcc52a7b1c6039cec70e35` | 1 | 244,414 |
+| 2022-10-03 06:13 UTC | `57135a4901ad4b60910a7a823534f91c702e27bf8bbb9b80848d0c2a9814cf1c` | 1 | 213,266 |
+| 2022-10-03 08:04 UTC | `aa2ffa8ab9e65ec6c3f2863351eafd9b343e5b2df95ffaf4d99d6abb46c35e5e` | 4 | 169,473 |
+| 2022-10-03 08:10 UTC | `ae52dd2027adbdea188fd591b9dfe4cf75c4d04ea165ee8ff1f6a1bf39b3a2a3` | 5 | 260,804 |
+| 2022-10-03 08:16 UTC | `f5ed0fab27fe6636a936307e9dc8f8844feaa621aa8a6a724fdd5822c70b2ed7` | 3 | 113,018 |
+| 2022-10-07 01:56 UTC | `de497aa6b86435e83559428c0848b38a445dbb1f6dabf5ee819ec326ea5987f2` | 5 | 111,665 |
+| 2022-10-07 02:02 UTC | `0fc9c59fd0b8b9ab2a24ef612d709344fad5e6a2c8ec172e9ee974d8b8d68102` | 4 | 22,992 |
+| 2022-10-07 02:08 UTC | `940bac0dd6cfa4f605231880a63040d922e452f1b7a3184a5585087b2b5d8f91` | 5 | 91,529 |
+| 2022-10-07 02:13 UTC | `8d270b74cc9ca385739da12968161cd809ebb17cabbe05f662aaebee6384da58` | 4 | 174,985 |
+| 2022-10-07 02:19 UTC | `95f734ab9c4f4b71b22515b466d72c3d7ff85e3b13df7c7e4caee5cef9d9b477` | 5 | 138,140 |
+| 2022-10-07 02:25 UTC | `ac24d78d32cbc4e7d806c0d93c176cfbaa490686ca2d4e50a8901f3e0b5da128` | 5 | 133,694 |
+| 2022-10-07 02:31 UTC | `dadbfb9e41287e34076a4d695df4d20d91494702c3ccf980134cd4a70f95b827` | 5 | 72,740 |
+| 2022-10-07 02:37 UTC | `4b342c40c26fe908aca6759d7c1ab98e02e61a7340ffba60174ade789b79317a` | 5 | 95,847 |
+| 2022-10-07 02:43 UTC | `8bb98752215b08cf178af1683aad818ebeb242cca64324387690fd29d793bb84` | 5 | 117,498 |
+| 2022-10-07 02:49 UTC | `b1900811828050809d4bdfc41b52b63627a89cac403f9a9b4b9a82c03302102e` | 5 | 100,673 |
+| 2022-10-07 02:58 UTC | `27f0971775be2e9611801a6cd899d9b14b1d986a679cf1d99409f6f7e48e8ea0` | 4 | 87,529 |
+| 2022-10-07 03:04 UTC | `39834223e006717269d7093b4ac9cadb3e38102590fecb9814c7b56c4501946b` | 5 | 128,757 |
+| 2022-10-07 03:10 UTC | `9b3d180ea42c8072fd17c18c05519a62d8d209f135472280eb2f6fb8003d1dd5` | 5 | 256,208 |
+| 2022-10-07 03:16 UTC | `10320061461fdba946c7f6aedc9edf72189ad344f4c48582a4b7ef7da90f6d58` | 5 | 118,597 |
+| 2022-10-07 03:22 UTC | `5c4eee0e03cb2599aabde583c98cad93a9f720fe1547e5ce48c0710d451024f7` | 5 | 184,311 |
+| 2022-10-07 03:28 UTC | `a415736658ce0f1c07a86f098d3cf9e8a6a5b4deca56b77801eba7d7a8ce0c38` | 5 | 158,422 |
+| 2022-10-07 03:34 UTC | `3947c95068085146aa3144fa521ff5e763fc867aba6284a2d9ca308e84562069` | 3 | 75,636 |
+| 2022-10-07 05:55 UTC | `51e2cb5689403280dce3090f17b401d46ef83c8b0140396718a0cf48df82c996` | 5 | 103,116 |
+| 2022-10-07 06:01 UTC | `85bbf77065c35bf6bfc2f3af6f7aced0b437a4195993e75d532f552c9a3c7cf6` | 5 | 276,509 |
+| 2022-10-07 06:07 UTC | `2f28807b5ce79269fb7723fdd1062d7c3b3507ce55e0b74ff9620cce9b1766b0` | 5 | 169,162 |
+| 2022-10-07 06:13 UTC | `d9dafc3de5a0e6f6287d8b6e2562307af410662e98be1012ec5f32002c82dbd5` | 5 | 177,836 |
+| 2022-10-07 06:19 UTC | `9b9caf5b7680852ea1a81eea8d83616cf8d2b2293575af1e802e03e58664386d` | 5 | 145,367 |
+| 2022-10-07 06:25 UTC | `0c17037d9a1272baa33d53e0308b9af4939abaa23803d90b35f807aac0bea466` | 5 | 99,448 |
+| 2022-10-07 06:31 UTC | `273a146e11f12d592cb9038e1d53c1d1a71f6500a583c97cbabebe33bbb200b0` | 5 | 158,433 |
+| 2022-10-07 06:37 UTC | `1278312e40c4edb797fa9afeb0dbd13b577701f1f39a62d6ec7825c35f3311fd` | 5 | 102,466 |
+| 2022-10-07 06:43 UTC | `a44dc67c0647e5253f888cc8bae87241e402f1d4af3574993e07e66051e6608b` | 4 | 76,455 |
+| 2022-10-07 06:49 UTC | `ce301e535ef6c133c20a4a5f904c6c4023bfb13aa7412d9a76f133e795b0edab` | 5 | 140,629 |
+| 2022-10-07 06:55 UTC | `a10d5eab4fd3268fb12afeaab020bb8cdd97d6834a8881b89554db29ea721334` | 5 | 229,121 |
+| 2022-10-07 07:01 UTC | `d433e97979a115a9a40ac47d59823564756d048cae59e8e1857502cc89048629` | 5 | 114,285 |
+| 2022-10-07 07:07 UTC | `340f5ac1a14f9ecb04f84d99d5f62229f3bfdf1ebb500de29efdd06b65dc0cc2` | 5 | 72,893 |
+| 2022-10-07 07:13 UTC | `d00361a114b059a81f373d9041b5ef98be55febb6e0eedb1844fff1e24ff87bb` | 5 | 73,562 |
+| 2022-10-07 07:19 UTC | `ac5046cd9b17cd5481dde6c93b0739f0159113f2aed2962c8216fd51b6275a48` | 5 | 128,693 |
+
+</Popup>
+
+<Popup title="Stolen by day">
+
+| Day | Payouts | XRAY |
+|---|---:|---:|
+| 2022-10-02 | 2 | 415,940 |
+| 2022-10-03 | 14 | 1,000,975 |
+| 2022-10-07 | 154 | 4,137,198 |
+
+</Popup>
+
+## Who was affected
+
+170 Stage 1 participants. The attacker took 28.2% of their Stage 1 earnings in all: a median of 77.5% per victim, at most 96.1%. Most lost between 10,000 and 99,999 XRAY v1; seven lost 100,000 or more. None of them lost anything in the end: see How it was resolved.
+
+The HOSKY claims of September 2022 had victims of their own: 19 stake keys whose rewards the funder took (see The HOSKY rehearsal, under Following the money).
+
+<Popup title="Victims" note="Sorted by amount stolen. Own address: where the final drop was paid, the victim's own. Own withdrawals: those paid to the victim's own addresses; received is own withdrawals plus the drop. Attacker address used: the attacker's payment key on the victim's stake key.">
+
+| # | Stake address | Own address | Earned | Own withdrawals | Stolen | Stolen % | Dropped | Received | Attacker address used | Transaction |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---|---|
+| 1 | `stake1uyxjcc0h9evj3dfkrgtnmt4laxrc3csjht69lf3djjcusaqmfg8ls` | `addr1q9eraewg2m6yrwq4tqnur04u6htjlahx0ceq0c6xhl82wgsd93slwtje9z6nvxsh8khtl6v83r3p9wh5t7nzm993ep6qprp630` | 323,202 | 0 | 244,414 | 75.6% | 323,202 | 323,202 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49sd93slwtje9z6nvxsh8khtl6v83r3p9wh5t7nzm993ep6q52l3x9` | `bcc8a2e0fb54a903e005414e77b4d98f824d2e9b12fcc52a7b1c6039cec70e35` |
+| 2 | `stake1uy550mk0mj4qz09vttfnkpv2z5mruy8na24979r2qtveksq5hhnxk` | `addr1q8ks5l2ve7t3mxzm4prepfv7kz9sq5gsxy2j7nad4ztzpkffglhvlh92qy72ckkn8vzc59fk8cg08642tu2x5qkendqqjlc4f8` | 265,640 | 0 | 238,605 | 89.8% | 265,640 | 265,640 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493fglhvlh92qy72ckkn8vzc59fk8cg08642tu2x5qkendqqyxfuy0` | `2160749cde5d8ec625445554c83133034b6e8b6b29b0e9d189c5d1c272db4082` |
+| 3 | `stake1u83y3gn4s5k56ncgzmh3x97ddnukgjnkn58swl4uh7w7zcgm3g3fc` | `addr1q93ll0cj5fcsuz5p8kf77s2lymh0rmtm8rcnhcn447as5alzfz38tpfdf48ss9h0zvtu6m8ev398d8g0qalte0uau9sswpuuet` | 222,597 | 0 | 213,266 | 95.8% | 222,597 | 222,597 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hzfz38tpfdf48ss9h0zvtu6m8ev398d8g0qalte0uau9sswpwq25` | `57135a4901ad4b60910a7a823534f91c702e27bf8bbb9b80848d0c2a9814cf1c` |
+| 4 | `stake1uy99tyd36v7ackvv6gs5fj5arcm3gtxdaxr4kd3h8jnsq4grg5we8` | `addr1q8ljdj394g98q9n4p2zp0sldys0rw84nyz4ttmwu56t4kfs22kgmr5eam3vce53pgn9f683hzskvm6v8tvmrw098qp2skwv3hk` | 228,719 | 0 | 177,335 | 77.5% | 228,719 | 228,719 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49s22kgmr5eam3vce53pgn9f683hzskvm6v8tvmrw098qp2sp5k8n2` | `89bfffa1034dfde57dece4787a44b70f64a441c0e40917738cea636f1175dec8` |
+| 5 | `stake1u8an6kphlswm5ayxn2f24ml0twupjfg8c8dnyef99h6n6nqpxtql0` | `addr1q9hjkd4qnmjqjz5xd8203jvzjqr3m5k64a2elksfjhc8sjlm84vr0lqahf6gdx5j4th77kacryjs0swmxfjj2t0484xqj3xufz` | 142,413 | 0 | 136,850 | 96.1% | 142,413 | 142,413 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hm84vr0lqahf6gdx5j4th77kacryjs0swmxfjj2t0484xq39hqnz` | `9b3d180ea42c8072fd17c18c05519a62d8d209f135472280eb2f6fb8003d1dd5` |
+| 6 | `stake1ux8xmuh3hesjh7runpl8zs6rhdd0yttzxw4lkgllhnl0rqgdah5ra` | `addr1q9z50n8mas8dk0tlfv73lfeywmz86dyvqanxh5p5z5lwetywdhe0r0np90u8exr7w9p58w667gkkyvatlv3ll0877xqsc3zq08` | 127,949 | 0 | 115,215 | 90.0% | 127,949 | 127,949 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq495wdhe0r0np90u8exr7w9p58w667gkkyvatlv3ll0877xqsla27pt` | `8d270b74cc9ca385739da12968161cd809ebb17cabbe05f662aaebee6384da58` |
+| 7 | `stake1u9fem8dk6e9ea822x8vg3x6c3nty7dv3wsm5qvzrd2wl8zgs6xx0g` | `addr1q9rn35ge9pf2hug227l734l2nk3nk5k2ff7zzld2h4g8xwjnnkwmd4jtn6w55vwc3zd43rxkfu6ezaphgqcyx65a7wyslvdj29` | 123,784 | 0 | 111,801 | 90.3% | 123,784 | 123,784 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49jnnkwmd4jtn6w55vwc3zd43rxkfu6ezaphgqcyx65a7wysjy8ajt` | `85bbf77065c35bf6bfc2f3af6f7aced0b437a4195993e75d532f552c9a3c7cf6` |
+| 8 | `stake1uy0geuzcdr397f49t3hcwszd93sr99gmkeg387fx98dp3cqrzudv8` | `addr1q83uas29mhvmetjvks0ggkl6lgjevgtgnj7k67rn7zx5fks73nc9s68ztun22hr0saqy6trqx223hdj3z0ujv2w6rrsqtgeg4m` | 100,680 | 0 | 96,647 | 96.0% | 100,680 | 100,680 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49s73nc9s68ztun22hr0saqy6trqx223hdj3z0ujv2w6rrsqz74tlk` | `5c4eee0e03cb2599aabde583c98cad93a9f720fe1547e5ce48c0710d451024f7` |
+| 9 | `stake1uxe628ww9vckc9lm9kunpcxa0tts68ukwcmnv5z4canekqq47e7ns` | `addr1qy43fgs0ra89anx40l4rktyhawyrz2vfwtwhnzzg6gf0a44n55wuu2e3dstlktdexrsd67khp50eva3hxeg9t3m8nvqqyp6p96` | 97,547 | 0 | 92,566 | 94.9% | 97,547 | 97,547 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq494n55wuu2e3dstlktdexrsd67khp50eva3hxeg9t3m8nvqq6rgqzv` | `ae52dd2027adbdea188fd591b9dfe4cf75c4d04ea165ee8ff1f6a1bf39b3a2a3` |
+| 10 | `stake1uylhtsdcuq6flq8c7yypmfpwhhkz09wc9lurldd0jzyqfys3d9l58` | `addr1q98kx5cvj76lr9gsws5pztjrnfjlmav2etdnmxfxw08s8h3lwhqm3cp5n7q03uggrkjza00vy72astlc8766lyygqjfqwzfvzl` | 103,485 | 0 | 91,690 | 88.6% | 103,485 | 103,485 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493lwhqm3cp5n7q03uggrkjza00vy72astlc8766lyygqjfq8v5wzn` | `85bbf77065c35bf6bfc2f3af6f7aced0b437a4195993e75d532f552c9a3c7cf6` |
+| 11 | `stake1u8k5k6lzuv4zwhxuau370t9w8tq36hkzs52ckcydphmqhmqafyuwd` | `addr1q8nty8x268rlmxf2w7sm3hxc3p6cl6u55lf482wax4geag0dfd479ce2yawdemeru7k2uwkpr40v9pg43dsg6r0kp0kqdqlsv6` | 82,494 | 0 | 76,435 | 92.7% | 82,494 | 82,494 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hdfd479ce2yawdemeru7k2uwkpr40v9pg43dsg6r0kp0kqwqn58k` | `ae52dd2027adbdea188fd591b9dfe4cf75c4d04ea165ee8ff1f6a1bf39b3a2a3` |
+| 12 | `stake1u8fqp8r2gymcsd6pywwl0udmq36pudtky2l4kjpvjf3ls7gtnjmae` | `addr1qydy89d5ymuc7rk2etqc72q300udlamfkpnhm52shv9zffxjqzwx5sfh3qm5zgua7lcmkpr5rc6hvg4ltdyzeynrlpuszp4wcj` | 79,062 | 0 | 69,413 | 87.8% | 79,062 | 79,062 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49kjqzwx5sfh3qm5zgua7lcmkpr5rc6hvg4ltdyzeynrlpusrk8q5x` | `95f734ab9c4f4b71b22515b466d72c3d7ff85e3b13df7c7e4caee5cef9d9b477` |
+| 13 | `stake1uy90p0fcehyz353dv9g6tptgv5vcu47j3v27uv8m758vtngq8427t` | `addr1qytnq4rrn882f99pz7gla24ynjwk6j7l6mnhku3k5v887lg27z7n3nwg9rfz6c235kzksege3eta9zc4acc0hagwchxs5yhcx0` | 790,872 | 356,273 | 67,097 | 8.5% | 434,578 | 790,851 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49s27z7n3nwg9rfz6c235kzksege3eta9zc4acc0hagwchxsr29mk5` | `de497aa6b86435e83559428c0848b38a445dbb1f6dabf5ee819ec326ea5987f2` |
+| 14 | `stake1uxq08j00svtpfm3elmgtu35tn9l4lcpcxm6a26cegzsakvgq2tv93` | `addr1qxw0xv5zatqj8c3d45amn3t499cnjgkumj24jasl0a8ru3uq70y7lqckznhrnlksherghxtltlsrsdh46443js9pmvcswqwe59` | 80,409 | 0 | 66,797 | 83.1% | 80,409 | 80,409 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq495q70y7lqckznhrnlksherghxtltlsrsdh46443js9pmvcshpanz7` | `940bac0dd6cfa4f605231880a63040d922e452f1b7a3184a5585087b2b5d8f91` |
+| 15 | `stake1uypsfzyavxpq9mym8hfrzrr6zdxk7dsg9w5d88xlvcgumlqt0vjjg` | `addr1qyzqdkep4gggtl7m50r0c2ap2r7cfqarrcfu7pj0vwvswvqrqjyf6cvzqtkfk0wjxyx85y6ddumqs2ag6wwd7es3eh7q7q82nr` | 72,938 | 0 | 64,699 | 88.7% | 72,938 | 72,938 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49srqjyf6cvzqtkfk0wjxyx85y6ddumqs2ag6wwd7es3eh7qe5wm5w` | `ce301e535ef6c133c20a4a5f904c6c4023bfb13aa7412d9a76f133e795b0edab` |
+| 16 | `stake1uyq6nqv6er0chcr7r0yc7dranj5x5gt5sdjeg2se5k64lks4qzu8y` | `addr1q9zrt6a6935vfheq6mmewzcafksy06y5jqq5dhzuxsug72qp4xqe4jxl30s8ux7f3u68m89gdgshfqm9js4pnfd4tldq4h0nzs` | 66,585 | 0 | 59,765 | 89.8% | 66,585 | 66,585 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49sp4xqe4jxl30s8ux7f3u68m89gdgshfqm9js4pnfd4tldqcju5mc` | `d9dafc3de5a0e6f6287d8b6e2562307af410662e98be1012ec5f32002c82dbd5` |
+| 17 | `stake1uytqylfj7e5nx9ftyavl20clrz6fl8y6gz89t2ygdv2yumq964th8` | `addr1q9fyf7uy2hauht7yw5xryeucfjhyqnkq7c3mt39hetpf76gkqf7n9anfxv2jkf6e75l37x95n7wf5syw2k5gs6c5fekqsxarm6` | 67,689 | 0 | 59,602 | 88.1% | 67,689 | 67,689 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49skqf7n9anfxv2jkf6e75l37x95n7wf5syw2k5gs6c5fekq29ld4j` | `a10d5eab4fd3268fb12afeaab020bb8cdd97d6834a8881b89554db29ea721334` |
+| 18 | `stake1uxkqqs4y9qnfjctg7ept85x6k7zuy7d39gpfgvy4mn7cemq6cdfwk` | `addr1q9jcd8u800xpr0czk9kag7j32fdc77rlsu9gdgqtku8gdwdvqpp2g2pxn9sk3ajzk0gd4du9cfumz2szjscfth8a3nkqepwtxa` | 67,336 | 0 | 59,282 | 88.0% | 67,336 | 67,336 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq494vqpp2g2pxn9sk3ajzk0gd4du9cfumz2szjscfth8a3nkq670fjf` | `a10d5eab4fd3268fb12afeaab020bb8cdd97d6834a8881b89554db29ea721334` |
+| 19 | `stake1u908d0yjgaedxqvetpf77enweqa7uxl6glxq5a2vg4s624cu6zxpg` | `addr1qy8megd6z5dsuqjsaastg9pqg240kegqkxkntd8x9uxzrv67w67fy3mj6vqejkznaanxajpmacdl537vpf65c3tp54tsaalxtx` | 65,624 | 2,036 | 57,470 | 87.6% | 63,588 | 65,624 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49j7w67fy3mj6vqejkznaanxajpmacdl537vpf65c3tp54tswpxth0` | `aa2ffa8ab9e65ec6c3f2863351eafd9b343e5b2df95ffaf4d99d6abb46c35e5e` |
+| 20 | `stake1uymgvq40n6df2hrx9c5gp5q77hcjwa0x5kkc9hqruph53wgyzes3f` | `addr1qx0asm9yz2z2jj6kfvhueu5e4n6khhgdknv6rrrdrer2kqfkscp2l856j4wxvt3gsrgpaa03ya67dfddstwq8cr0fzusv4kv53` | 63,330 | 0 | 55,771 | 88.1% | 63,330 | 63,330 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493kscp2l856j4wxvt3gsrgpaa03ya67dfddstwq8cr0fzus8jm3nz` | `2f28807b5ce79269fb7723fdd1062d7c3b3507ce55e0b74ff9620cce9b1766b0` |
+| 21 | `stake1u9uq0xasw98mnr9u9c2ptp0fwsphwwnu0774t35tkyfhfsseqmky2` | `addr1q96tr9ussay2ghe89fdzmswlnkpwyzzpx6c2fsuadsqk9stcq7dmqu20hxxtcts5zkz7jaqrwua8claa2hrghvgnwnpq6yeqe4` | 60,776 | 0 | 53,773 | 88.5% | 60,776 | 60,776 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49ncq7dmqu20hxxtcts5zkz7jaqrwua8claa2hrghvgnwnpqas9hts` | `39834223e006717269d7093b4ac9cadb3e38102590fecb9814c7b56c4501946b` |
+| 22 | `stake1uxpss72czjagz6vpyqjh7hhhyh4z2luscgvzktu4lpudtyg6gay5h` | `addr1q8x75n6zqp7fun00v3jpjz5lndmqm8sq3kz5xag7kwmjt4yrppu4s996s95czgp90a00wf02y4lepssc9vhet7rc6kgs5ecak6` | 55,347 | 0 | 51,784 | 93.6% | 55,347 | 55,347 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq495rppu4s996s95czgp90a00wf02y4lepssc9vhet7rc6kgsahyy7z` | `273a146e11f12d592cb9038e1d53c1d1a71f6500a583c97cbabebe33bbb200b0` |
+| 23 | `stake1uxtu3suhmwe7vxd5scmm5x6h9g08mkeum0ndyuswefs00vcuwxux3` | `addr1qyehes8taywxwlfjk3fh32n33ta5dee36gx7mjn7w8atx45herpe0kanucvmfp3hhgd4w2s70hdneklx6feqajnq77esvc6g75` | 58,756 | 0 | 51,439 | 87.5% | 58,756 | 58,756 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq495herpe0kanucvmfp3hhgd4w2s70hdneklx6feqajnq77es2t2600` | `aa2ffa8ab9e65ec6c3f2863351eafd9b343e5b2df95ffaf4d99d6abb46c35e5e` |
+| 24 | `stake1uyz8hz5qauaml8yae9gq660dlgdtv2qjwxu57jush93w6wc5e3gaq` | `addr1q9jxx8wrgynuea4285ru354eaahtwy7flcl7exx4h0yvdhqy0w9gpmemh7wfmj2sp457m7s6kc5pyudefa9epwtza5as9lh6jc` | 53,407 | 0 | 49,860 | 93.4% | 53,407 | 53,407 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49sy0w9gpmemh7wfmj2sp457m7s6kc5pyudefa9epwtza5asjyw7qd` | `a415736658ce0f1c07a86f098d3cf9e8a6a5b4deca56b77801eba7d7a8ce0c38` |
+| 25 | `stake1uyk234gk7yy7ex9cxmwwpvylppxtcyhaq4wez5l25syxveq6xkr40` | `addr1q98fcgd7ex5vdc3r8m6yjferm68czs63knnx429pqmlwctfv4r23dugfajvtsdkuuzcf7zzvhsf06p2aj9f74fqgvejqfzwttk` | 52,720 | 0 | 48,970 | 92.9% | 52,720 | 52,720 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493v4r23dugfajvtsdkuuzcf7zzvhsf06p2aj9f74fqgvejqq3hsz2` | `a415736658ce0f1c07a86f098d3cf9e8a6a5b4deca56b77801eba7d7a8ce0c38` |
+| 26 | `stake1u82mjxynggcqvgy32f4g0h0p6mv0eelzrk9wy255mdxn32sfc0xhl` | `addr1qy3vghcffz6642l4raplsaeznahp88jxjlzl3gqq53v6caw4hyvfxs3sqcsfz5n2slw7r4kclnn7y8v2ug4ffk6d8z4q23j880` | 57,285 | 0 | 48,839 | 85.3% | 57,285 | 57,285 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49k4hyvfxs3sqcsfz5n2slw7r4kclnn7y8v2ug4ffk6d8z4qs8r4jw` | `ae52dd2027adbdea188fd591b9dfe4cf75c4d04ea165ee8ff1f6a1bf39b3a2a3` |
+| 27 | `stake1uyg76defa96patyap83jf8hlfk2x3w0zgcxwt22mdylv4xcfrv450` | `addr1q8m233qzpqf70nyh2jmryc0xtc63d6u9kjluqxlqm6lj63c3a5mjn6t5r6kf6z0ryj007nv5dzu7y3svuk54k6f7e2dsn7awkt` | 55,763 | 0 | 48,225 | 86.5% | 55,763 | 55,763 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49s3a5mjn6t5r6kf6z0ryj007nv5dzu7y3svuk54k6f7e2dsmlws45` | `f5ed0fab27fe6636a936307e9dc8f8844feaa621aa8a6a724fdd5822c70b2ed7` |
+| 28 | `stake1u8juvhkerhfffcd2dghgpfrf6sthy5n6tsmww32qvm34shgzcqtgu` | `addr1q97vgm8saalmzdw4u8nyyfs2e7ls7hu2lsahz5dh79vdshl9ce0dj8wjjns6563wszjxn4qhwff85hpkuaz5qehrtpwspx4q9y` | 743,303 | 596,966 | 47,238 | 6.4% | 146,335 | 743,301 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49h9ce0dj8wjjns6563wszjxn4qhwff85hpkuaz5qehrtpwsaa5c5h` | `9b9caf5b7680852ea1a81eea8d83616cf8d2b2293575af1e802e03e58664386d` |
+| 29 | `stake1u95wyzpdkdqkfkjzz67pnd480vakgwjwklm750nfz8wlftqm88rl6` | `addr1qyam4jvd4vwcsfh7qhk2hp0j8vfyn6j36dwyzyzg8wd4ggrgugyzmv6pvndyy94urxm2w7emvsayadlhaglxjywa7jkqpw3eae` | 50,632 | 0 | 47,008 | 92.8% | 50,632 | 50,632 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49ngugyzmv6pvndyy94urxm2w7emvsayadlhaglxjywa7jkq6408p8` | `273a146e11f12d592cb9038e1d53c1d1a71f6500a583c97cbabebe33bbb200b0` |
+| 30 | `stake1uy6p6z6nad8n46vhw6r7gvw4rvgxt2y4f2xgmeq3u4cvj2cm4tztt` | `addr1q9hvjwy9hryn39sqcmgamxxa5kvp6pcxzkkjxgwhg9a6yee5r59486608t5ewa58usca2xcsvk5f2j5v3hjpretsey4sczy59m` | 93,025 | 41,790 | 45,761 | 49.2% | 51,235 | 93,025 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq4935r59486608t5ewa58usca2xcsvk5f2j5v3hjpretsey4szh7hyc` | `1278312e40c4edb797fa9afeb0dbd13b577701f1f39a62d6ec7825c35f3311fd` |
+| 31 | `stake1u8jwrw0vgvwhmesdncaxfeyh66p44d926jusrrrgly3vtxqes5keh` | `addr1q9r7hhhrwp8mhgpp6feh85w3720k06tjn6j3qw5fqqqh0y8yuxu7csca0hnqm836vnjf045rt262449eqxxx37fzckvqnl3xnt` | 56,530 | 6,802 | 43,180 | 76.4% | 49,728 | 56,530 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hyuxu7csca0hnqm836vnjf045rt262449eqxxx37fzckvqe92k79` | `a10d5eab4fd3268fb12afeaab020bb8cdd97d6834a8881b89554db29ea721334` |
+| 32 | `stake1uycwyyn4vrxgpm0ppjyezcmq9yfwm0vtlulmerkh548m69gkyv98k` | `addr1qx4c78s3jnwagq7ry45kfmwwjtvcj8gqpv8rkz8jx20g55esugf82cxvsrk7zryfj93kq2gjak7chlelhj8d0f20h52s6myxyu` | 80,195 | 31,938 | 42,456 | 52.9% | 48,257 | 80,195 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493sugf82cxvsrk7zryfj93kq2gjak7chlelhj8d0f20h52sd6k5t0` | `ac24d78d32cbc4e7d806c0d93c176cfbaa490686ca2d4e50a8901f3e0b5da128` |
+| 33 | `stake1uxxrzky7p5rcnxdn6vx704dgz5zfqy4f5m8yx7dnue6lskg60v98p` | `addr1qy3axg6tprz9sw7v4senc4hqg4usrt9jy9kewdud2mkv6uuvx9vfurg83xvm85cdul26s9gyjqf2nfkwgdum8en4lpvsxt4wta` | 129,767 | 82,386 | 42,065 | 32.4% | 47,381 | 129,767 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq495vx9vfurg83xvm85cdul26s9gyjqf2nfkwgdum8en4lpvs9r994v` | `d9dafc3de5a0e6f6287d8b6e2562307af410662e98be1012ec5f32002c82dbd5` |
+| 34 | `stake1u8s043ej8reenza6c94rf4jx2juf9c868d0kjm768ss07tqt5kvlz` | `addr1qypkmycujvrdvgjf4rpxfvmwjntwarhte04t967ghu97uyhqltrnyw8nnx9m4st2xntyv49cjts05w6ld9ha50pqlukqqarax0` | 45,088 | 0 | 41,615 | 92.3% | 45,088 | 45,088 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hqltrnyw8nnx9m4st2xntyv49cjts05w6ld9ha50pqlukqgpvdtd` | `ac5046cd9b17cd5481dde6c93b0739f0159113f2aed2962c8216fd51b6275a48` |
+| 35 | `stake1uy9stx8gsppckft5nkmywz6d2z3udgrvvl430yc5x9l40vg36xqxf` | `addr1qyamyskzqvr9nyh0f7paccwjh22l8rd5sdznzxu00w4m5pstqkvw3qzr3vjhf8dkgu95659rc6sxceltz7f3gvtl27cs7ksduw` | 55,732 | 7,621 | 41,563 | 74.6% | 48,111 | 55,732 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49stqkvw3qzr3vjhf8dkgu95659rc6sxceltz7f3gvtl27cscvzzrs` | `2f28807b5ce79269fb7723fdd1062d7c3b3507ce55e0b74ff9620cce9b1766b0` |
+| 36 | `stake1u82gugx59ayte8vjc937pcstc3nfdkwedhr4rpxueewqyqsz23ywd` | `addr1qxuycqgzazmrhj6f9u4ed92fcfvtn9yt0ge2qvrfqkdapyw53csdgt6ghjwe9strur3qh3rxjmvajmw82xzdenjuqgpq3z2uk2` | 926,533 | 844,551 | 40,726 | 4.4% | 81,977 | 926,528 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49k53csdgt6ghjwe9strur3qh3rxjmvajmw82xzdenjuqgpqvnygc0` | `aa2ffa8ab9e65ec6c3f2863351eafd9b343e5b2df95ffaf4d99d6abb46c35e5e` |
+| 37 | `stake1u8skruuujeuwnjnnuqkylgfqrlk8acgwuscrpr2k6hkjqrgcq086l` | `addr1q9qx3fn8l6zhj3yhs9p3qjnd7v4xk8th32wdtjayzfj7yt8pv8eee9nca8988cpvf7sjq8lv0mssaepsxzx4d40dyqxsczq7uh` | 43,483 | 0 | 40,334 | 92.8% | 43,483 | 43,483 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hpv8eee9nca8988cpvf7sjq8lv0mssaepsxzx4d40dyqxsrth605` | `3947c95068085146aa3144fa521ff5e763fc867aba6284a2d9ca308e84562069` |
+| 38 | `stake1u96uyhrjeuz4za8dfg53k26y0587nsl5hlf7w9gmkwyd8sgckzmcy` | `addr1qxm9a6t4lkcv2nfh7rdstuseddmeneq3amd0z3lnx5994pm4cfw89nc9296w6j3frv45glg0a8plf07nuu23hvug60qs7ldmkz` | 46,850 | 0 | 39,968 | 85.3% | 46,850 | 46,850 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49n4cfw89nc9296w6j3frv45glg0a8plf07nuu23hvug60qste7dfm` | `a10d5eab4fd3268fb12afeaab020bb8cdd97d6834a8881b89554db29ea721334` |
+| 39 | `stake1uya08a38xjgr3gn7lkynr850gm2wldguus5serccaznqlvcawrqcc` | `addr1qxr63xh8pcjut6uyrmj5x72l3sh49em0rd0nxmth3yldkdp670mzwdys8z38alvfxx0g73k5a763eepfpj83369xp7es90j3j5` | 44,197 | 0 | 38,544 | 87.2% | 44,197 | 44,197 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493670mzwdys8z38alvfxx0g73k5a763eepfpj83369xp7esdywd4q` | `9b3d180ea42c8072fd17c18c05519a62d8d209f135472280eb2f6fb8003d1dd5` |
+| 40 | `stake1u9kufkjwjdnnfp2623uq3xs889eepmzt7vmjaqkejylh63qqepkt6` | `addr1q90hrs0cs66ggwsjfvjgcce47mdkfum0cyca04m9dh7utzmdcndyaym8xjz454rcpzdqwwtnjrkyhueh96pdnyfl04zq92n4q4` | 43,159 | 0 | 38,049 | 88.2% | 43,159 | 43,159 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49ndcndyaym8xjz454rcpzdqwwtnjrkyhueh96pdnyfl04zq40w8dl` | `9b9caf5b7680852ea1a81eea8d83616cf8d2b2293575af1e802e03e58664386d` |
+| 41 | `stake1u959hl0d6knqq7yn2lmuj8my2ngraps74plmspgkee89wccv2d2zl` | `addr1qy3fzmz5kppsq0jcelj8fvfkcf8wyz0z27q49c7suuywxtrgt077m4dxqpufx4lhey0kg4xs86rpa2rlhqz3dnjw2a3sda6c6f` | 41,546 | 0 | 37,398 | 90.0% | 41,546 | 41,546 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49ngt077m4dxqpufx4lhey0kg4xs86rpa2rlhqz3dnjw2a3sa4d6en` | `0c17037d9a1272baa33d53e0308b9af4939abaa23803d90b35f807aac0bea466` |
+| 42 | `stake1u8xap2pgkxxqyzkdnqefxjd4ax8rnfdxg0q2puuwt4tmvwc245q5e` | `addr1q9kchfsk5e8nxlta3hrfqesf5afv6mwnzs9raqn3cr4fve7d6z5z3vvvqg9vmxpjjdymt6vw8xj6vs7q5recuh2hkcascu32x2` | 40,484 | 0 | 37,186 | 91.9% | 40,484 | 40,484 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49kd6z5z3vvvqg9vmxpjjdymt6vw8xj6vs7q5recuh2hkcasq6kuzu` | `8bb98752215b08cf178af1683aad818ebeb242cca64324387690fd29d793bb84` |
+| 43 | `stake1u9spzsldtksx952l8wvlnzn3tg0nhgrwcns06rmnp0at6kqsqu5tc` | `addr1qyl6cehkkl90sxu049dtv60rrzs45grhs0s58elgsmmglymqz9p76hdqvtg47wuelx98zksl8wsxa38ql58hxzl6h4vq653305` | 1,100,701 | 1,055,241 | 35,460 | 3.2% | 45,449 | 1,100,690 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49nqz9p76hdqvtg47wuelx98zksl8wsxa38ql58hxzl6h4vqn7avt5` | `f5ed0fab27fe6636a936307e9dc8f8844feaa621aa8a6a724fdd5822c70b2ed7` |
+| 44 | `stake1uy55kyw4l7nxp8xqlazdtwnnpensyeywhkwuadezyfa0npcucm7e3` | `addr1qxf5mhg33qf97xlcw2660v4fzsepwdqes70e5eq69aj3rqpffvgatlaxvzwvpl6y6ka8xrn8qfjga0vae6mjygn6lxrsp0q3hp` | 40,194 | 0 | 34,877 | 86.8% | 40,194 | 40,194 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493ffvgatlaxvzwvpl6y6ka8xrn8qfjga0vae6mjygn6lxrsvjtz7f` | `ac24d78d32cbc4e7d806c0d93c176cfbaa490686ca2d4e50a8901f3e0b5da128` |
+| 45 | `stake1u8s7gx49klf0ylarsca7enxhlwpfl3pr2n8p4nkp4z32epg2c8g9v` | `addr1qy6u2krmpuveqmv9ph69tpjf2n4pa9aqwz6p3vkcseyv8x8pusd2td7j7fl68p3manxd07uznlzzx4xwrt8vr29z4jzs08266w` | 39,507 | 0 | 34,247 | 86.7% | 39,507 | 39,507 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hpusd2td7j7fl68p3manxd07uznlzzx4xwrt8vr29z4jzss6sg49` | `9b3d180ea42c8072fd17c18c05519a62d8d209f135472280eb2f6fb8003d1dd5` |
+| 46 | `stake1uywuyyw62t47r746slstk9ztqjr65vc8063mvk5zyaq6s9s70c34m` | `addr1qyhj26rls43tafjc6u7jvhlpt7epx7nzpwp4vfj4rc3eflqacgga55htu8at4plqhv2ykpy84geswl4rkedgyf6p4qtqku3d44` | 155,659 | 107,108 | 32,643 | 21.0% | 48,549 | 155,657 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49sacgga55htu8at4plqhv2ykpy84geswl4rkedgyf6p4qtqn6c577` | `8d270b74cc9ca385739da12968161cd809ebb17cabbe05f662aaebee6384da58` |
+| 47 | `stake1u89ze72u9yah07hjx3mqu3mh4j6pn8df56e7h99twxm4d8c0ernkd` | `addr1qymfrus62fp5ss2t2cfg0g5sz3rfyknjwatr989guh3t2v729nu4c2fmwla0ydrkperh0t95rxw6nf4naw22kudh260s6l3vsp` | 42,788 | 0 | 32,602 | 76.2% | 42,788 | 42,788 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49k29nu4c2fmwla0ydrkperh0t95rxw6nf4naw22kudh260sepv7mq` | `27f0971775be2e9611801a6cd899d9b14b1d986a679cf1d99409f6f7e48e8ea0` |
+| 48 | `stake1u92kv37dnp7hdq4gd0ttcunxengw06hdzk93ns8zz8xv83qdl7vuc` | `addr1q8r08pnwrak5hvvm66940z2h8v6j705arpk38858r7yh9ez4verumxraw6p2s67kh3exdnxsul4w69vtr8qwyywvc0zqr794h3` | 70,382 | 27,733 | 32,060 | 45.6% | 42,649 | 70,382 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49j4verumxraw6p2s67kh3exdnxsul4w69vtr8qwyywvc0zq8n8mza` | `2f28807b5ce79269fb7723fdd1062d7c3b3507ce55e0b74ff9620cce9b1766b0` |
+| 49 | `stake1uxd0hxp5vdn4euqu9gz5rzyftpew56xmdpdqggeud7ds6mcluzxgx` | `addr1q8ewj46mp43y3q0llzw7wa5llu8fl9c9kyxxhw5yk86gpt56lwvrgcm8tncpc2s9gxygjkrjaf5dk6z6qs3ncmump4hsl3qtuf` | 35,709 | 0 | 31,952 | 89.5% | 35,709 | 35,709 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq4956lwvrgcm8tncpc2s9gxygjkrjaf5dk6z6qs3ncmump4hsqd6tlt` | `5c4eee0e03cb2599aabde583c98cad93a9f720fe1547e5ce48c0710d451024f7` |
+| 50 | `stake1u926p7u30eh748caapm9lt49rsjgvdkgl9neaessrsaz2hghj5zaz` | `addr1q9ttlcdmkv7s3c5cav8exwsrhm99umgmkdzsfzzfagwt4g645raezln0a203m6rkt7h228pyscmv37t8nmnpq8p6y4ws7tagjy` | 231,897 | 185,931 | 31,525 | 13.6% | 45,966 | 231,897 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49j45raezln0a203m6rkt7h228pyscmv37t8nmnpq8p6y4ws3pj6k5` | `27f0971775be2e9611801a6cd899d9b14b1d986a679cf1d99409f6f7e48e8ea0` |
+| 51 | `stake1u9tsjcvmqat7j33ftx20md37utsyewcprpqr82vr93e7rtq0mllxa` | `addr1qy4rmulxzg3unvrq76wmyvzzxacegxmpla55lw8f4ln9x7zhp9sekp6ha9rzjkv5lkmrachqfjaszxzqxw5cxtrnuxkqrfqpfj` | 34,111 | 0 | 31,247 | 91.6% | 34,111 | 34,111 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49jhp9sekp6ha9rzjkv5lkmrachqfjaszxzqxw5cxtrnuxkqfcmhvz` | `51e2cb5689403280dce3090f17b401d46ef83c8b0140396718a0cf48df82c996` |
+| 52 | `stake1uxevege4gks9wwneeharswp6x3urj05elqyaujhw0yvmenckhskhd` | `addr1qyz4wmuz7zgfvy7596uhrxwp0wz365xr3gf0xqgp6q75mj9jej3n23dq2ua8nn068qur5drc8ylfn7qfme9wu7gehn8s009l35` | 1,679,301 | 1,580,041 | 31,217 | 1.9% | 99,258 | 1,679,299 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq494jej3n23dq2ua8nn068qur5drc8ylfn7qfme9wu7gehn8s68dwzp` | `de497aa6b86435e83559428c0848b38a445dbb1f6dabf5ee819ec326ea5987f2` |
+| 53 | `stake1uxcnezch34dqtd3kna2n2auttv4up9jcy0lsg9zm27x8p7cyx94l4` | `addr1q8ve0yta6t4tdnc0pjac73qdlkn2wk5uc5j5e285yuawz0438j930r26qkmrd864x4mckketczt9sgllqs29k4uvwrasqex0ad` | 59,824 | 22,686 | 30,610 | 51.2% | 37,138 | 59,824 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49438j930r26qkmrd864x4mckketczt9sgllqs29k4uvwras2cmzha` | `39834223e006717269d7093b4ac9cadb3e38102590fecb9814c7b56c4501946b` |
+| 54 | `stake1u9j8ywh2crw0c8fygv4mfcdh4cnatgduvnse5wqhlnkmckqm7lygf` | `addr1q8ksacfqq5x36e2q78syqvk5j67yugwpz5ymmw8m9666r6mywgaw4sxulswjgsetknsm0t386ksmce8pngup0l8dh3vqsafhdr` | 44,982 | 8,926 | 30,166 | 67.1% | 36,056 | 44,982 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49nywgaw4sxulswjgsetknsm0t386ksmce8pngup0l8dh3vqa3w05u` | `d9dafc3de5a0e6f6287d8b6e2562307af410662e98be1012ec5f32002c82dbd5` |
+| 55 | `stake1uydnafq96pvxxgf324mjgxtz62z02f7py246jfdmgpa2p4cc8meep` | `addr1qxjvczdzxyzztzkfu8lkhmttsnv6p26q4ks9xgjwrwmfvegm86jqt5zcvvsnz4thysvk955y75nuzg4t4yjmksr65rtss500de` | 63,039 | 27,694 | 29,823 | 47.3% | 35,345 | 63,039 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49sm86jqt5zcvvsnz4thysvk955y75nuzg4t4yjmksr65rtsg3wvjl` | `d433e97979a115a9a40ac47d59823564756d048cae59e8e1857502cc89048629` |
+| 56 | `stake1u94r4d2fwxa7pycmxwegnu6jeuj7cgl4aaqh3pvk434x43gzvh6jg` | `addr1qys33k0pwvwcktdeja9mfn05m562zfvmshc4ap32ywjpgjm28265judmuzf3kvaj38e49ne9as3ltm6p0zzedtr2dtzs5t3flf` | 231,117 | 179,520 | 29,715 | 12.9% | 51,595 | 231,115 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49n28265judmuzf3kvaj38e49ne9as3ltm6p0zzedtr2dtzs0euhtp` | `b1900811828050809d4bdfc41b52b63627a89cac403f9a9b4b9a82c03302102e` |
+| 57 | `stake1uymswdyj5eqj5dd9htcg0z956sehepq864tkg5m9n49twtghs4zky` | `addr1qx656fureav4wd62ee3v9v708ynl4epqa8z2lykrlqfh4yfhqu6f9fjp9g66twhss7ytf4pn0jzq042hv3fkt822kuks9xfwxx` | 100,599 | 59,787 | 29,705 | 29.5% | 40,811 | 100,598 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493hqu6f9fjp9g66twhss7ytf4pn0jzq042hv3fkt822kuksz5apa5` | `ce301e535ef6c133c20a4a5f904c6c4023bfb13aa7412d9a76f133e795b0edab` |
+| 58 | `stake1uyun49u00gca9ld3azxd4z8r6pa0ufn8pmy6ap7p6l7du7qywjyxw` | `addr1qyjgj272fwv8hwe7ec7gmkr2c72k78vh8dmaswn220du70ee82tc77336t7mr6yvm2yw85r6lcnxwrkf46rur4lumeuqwa52wh` | 32,549 | 0 | 29,658 | 91.1% | 32,549 | 32,549 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493e82tc77336t7mr6yvm2yw85r6lcnxwrkf46rur4lumeuq07782l` | `ac5046cd9b17cd5481dde6c93b0739f0159113f2aed2962c8216fd51b6275a48` |
+| 59 | `stake1uxg7e2m9v7e52pz65xja7whhyw82xz04m6vvzv9nffzlhhcdgv85n` | `addr1qypz6v7k78zgrh0ghla4nwrhsr969yvrcmh3cuc706gygt53aj4k2eang5z94gd9mua0wguw5vylth5ccyctxjj9l00spwrn6t` | 57,994 | 24,447 | 29,426 | 50.7% | 33,547 | 57,994 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq4953aj4k2eang5z94gd9mua0wguw5vylth5ccyctxjj9l00sqslkxh` | `a415736658ce0f1c07a86f098d3cf9e8a6a5b4deca56b77801eba7d7a8ce0c38` |
+| 60 | `stake1u80jh5k88tecd54wtqtun038zsx5jgmgqt38npv6k2nzayqwkeaj4` | `addr1q9a5zk9npv5jkeg54vqedjhuus8szktwlyvgn5k2q49zxqkl90fvwwhnsmf2ukqhexlzw9qdfy3ksqhz0xze4v4x96gq077vtf` | 41,136 | 0 | 29,419 | 71.5% | 41,136 | 41,136 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49kl90fvwwhnsmf2ukqhexlzw9qdfy3ksqhz0xze4v4x96gqvl2slu` | `85bbf77065c35bf6bfc2f3af6f7aced0b437a4195993e75d532f552c9a3c7cf6` |
+| 61 | `stake1ux98dcl376efy0t7dmy2sm7juwwyvs2hzskldcc6axa0wlq288pws` | `addr1q9n538kncgu6gc86qewrwe32g9xk8z4srkmq837mwhhsafv2wm3lra4jjg7humkg4pha9cuugeq4w9pd7m3346d67a7qxunl9y` | 95,681 | 60,396 | 29,333 | 30.7% | 35,285 | 95,681 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq4952wm3lra4jjg7humkg4pha9cuugeq4w9pd7m3346d67a7q57g802` | `f5ed0fab27fe6636a936307e9dc8f8844feaa621aa8a6a724fdd5822c70b2ed7` |
+| 62 | `stake1u8pcj9emg207n856fhx6jtuxf8d0nw7xc96ckag6k0fr2gsygneu9` | `addr1q8qtem95akzen02fqrstevrq96rp3nxr4n7drc4saef70q7r3ytnks5lax0f5nwd4yhcvjw6lxaudst43d634v7jx53qxh09h3` | 34,075 | 0 | 29,052 | 85.3% | 34,075 | 34,075 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49kr3ytnks5lax0f5nwd4yhcvjw6lxaudst43d634v7jx53q2zsekk` | `d433e97979a115a9a40ac47d59823564756d048cae59e8e1857502cc89048629` |
+| 63 | `stake1u8c9u57cgzs36u45jnxsqy47rsen64kqp8jzrwn0nm953pgzgy7fl` | `addr1q9hff3kz3892q46u8c2vr7aj523qk2jyc85ae7skjd7pyvhstefass9pr4etf9xdqqftu8pn84tvqz0yyxaxl8ktfzzsl8lh4f` | 38,517 | 0 | 27,943 | 72.5% | 38,517 | 38,517 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hstefass9pr4etf9xdqqftu8pn84tvqz0yyxaxl8ktfzzsjjfdk6` | `85bbf77065c35bf6bfc2f3af6f7aced0b437a4195993e75d532f552c9a3c7cf6` |
+| 64 | `stake1uxscdfuha28s7xnta9g7u7u9kl7fz32nfexfcfmgvg3vklg0p65qk` | `addr1qxfrnfqck48qrzrh5z6ucjffxc9wmyvmm0749a8dqwmy3d4ps6ne0650pudxh623aeactdluj9z4xnjvnsnksc3zed7sh96m26` | 30,974 | 0 | 27,337 | 88.3% | 30,974 | 30,974 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq494ps6ne0650pudxh623aeactdluj9z4xnjvnsnksc3zed7swsf8pl` | `8bb98752215b08cf178af1683aad818ebeb242cca64324387690fd29d793bb84` |
+| 65 | `stake1uy4tlryh7z8f25z88jt7pwns66wqew4zv07v9p89y2rha2qcvhnn6` | `addr1qx5f0z3gsy9zm9qm4z39ewv0u6w70ep29c2l93hwmvpk2mp2h7xf0uywj4gyw0yhuza8p45upja2ycluc2zw2g58065qpru89l` | 31,673 | 0 | 27,276 | 86.1% | 31,673 | 31,673 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq4932h7xf0uywj4gyw0yhuza8p45upja2ycluc2zw2g58065qhcys45` | `10320061461fdba946c7f6aedc9edf72189ad344f4c48582a4b7ef7da90f6d58` |
+| 66 | `stake1u9j67cgasgp5z89da8gt6kprsk4rlqx9vfyrwkvj2saas5q5lrnad` | `addr1q9ku6pezk85nrjryxaaldnw5fd2az0tvx24hgn4ve2euxtn94as3mqsrgyw2m6wsh4vz8pd287qv2cjgxavey4pmmpgq8dpf0z` | 33,269 | 0 | 27,089 | 81.4% | 33,269 | 33,269 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49n94as3mqsrgyw2m6wsh4vz8pd287qv2cjgxavey4pmmpgqsqmuzp` | `a10d5eab4fd3268fb12afeaab020bb8cdd97d6834a8881b89554db29ea721334` |
+| 67 | `stake1u8dp7pg3vud49l95fy8r0tdrtwuhelg7g906c7encpne0rs6pvkvn` | `addr1q9au80u9w69tlhznq6gxk3vfuyms7x0j5nnaymc9t6azn7x6ruz3zecm2t7tgjgwx7k6xkae0n73us2l43an8sr8j78qgs54hx` | 29,822 | 0 | 26,867 | 90.1% | 29,822 | 29,822 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49k6ruz3zecm2t7tgjgwx7k6xkae0n73us2l43an8sr8j78q8d2cxr` | `b1900811828050809d4bdfc41b52b63627a89cac403f9a9b4b9a82c03302102e` |
+| 68 | `stake1uys6uhax0ramv9mjwkq3vh7kcsdg4ck2vyaa3t2kdr9t0ggf0v2nk` | `addr1qxjmkt8zt5squkthyz8rvkamjmt2kaxwdu7gyj94tlvkk8pp4e06v78mkcthyavpze0ad3q63t3v5cfmmzk4v6x2k7sse9j4ly` | 30,240 | 0 | 26,667 | 88.2% | 30,240 | 30,240 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493p4e06v78mkcthyavpze0ad3q63t3v5cfmmzk4v6x2k7ssk5ynux` | `ac5046cd9b17cd5481dde6c93b0739f0159113f2aed2962c8216fd51b6275a48` |
+| 69 | `stake1u85gzq6x8r87zq3aru7ydf8g43jgatsfnxt3a7wa7ul7j5c8zd4ep` | `addr1q9rhmfmj987teq9xxrlh64zf0ulvyttz09wuqn0y0ndp9ehgsyp5vwx0uypr68eug6jw3try36hqnxvhrmuamaela9fs7vdugc` | 28,935 | 0 | 26,430 | 91.3% | 28,935 | 28,935 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hgsyp5vwx0uypr68eug6jw3try36hqnxvhrmuamaela9fss32xe9` | `a44dc67c0647e5253f888cc8bae87241e402f1d4af3574993e07e66051e6608b` |
+| 70 | `stake1uxvpcqetz4zycqaqv7mw0flf0dg4hxggmn9zwfu5tlye3kg79k3tn` | `addr1q80syr7q2s5ay3jlq52ufp48m5jd44t0v33e2z3q8ffc6e5crspjk92yfsp6qeaku7n7j763twvs3hx2yunegh7fnrvsk6xska` | 29,311 | 0 | 26,218 | 89.4% | 29,311 | 29,311 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq495crspjk92yfsp6qeaku7n7j763twvs3hx2yunegh7fnrvsj2xgpc` | `a44dc67c0647e5253f888cc8bae87241e402f1d4af3574993e07e66051e6608b` |
+| 71 | `stake1u9s6xqsd2gmpsp9zmghwhltsehe36sa3j03cl3a2exm4qpqy05kgv` | `addr1q9lz9sz38y2794lcx7q4un44dxk67fyumtg8hdthvefz8jmp5vpq653krqz29k3wa07hpn0nr4pmrylr3lr64jdh2qzqykhxpw` | 31,892 | 0 | 25,755 | 80.8% | 31,892 | 31,892 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49np5vpq653krqz29k3wa07hpn0nr4pmrylr3lr64jdh2qzqx3ugnu` | `d433e97979a115a9a40ac47d59823564756d048cae59e8e1857502cc89048629` |
+| 72 | `stake1uyhheg3kyenpqnpcwer0u7y7wdzgp5vcgx38ls0wrmzs79gya7393` | `addr1q9e36f2x06x4dsmmzgt3vmvsst3n4uu2v9xda4xrjzfn4l300j3rvfnxzpxrsajxleufuu6ysrgessdz0lq7u8k9pu2s443gwr` | 41,219 | 9,973 | 25,445 | 61.7% | 31,246 | 41,219 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49300j3rvfnxzpxrsajxleufuu6ysrgessdz0lq7u8k9pu2s5suhnf` | `9b3d180ea42c8072fd17c18c05519a62d8d209f135472280eb2f6fb8003d1dd5` |
+| 73 | `stake1uy8e9mfunn4pfh6a203zxjmxngu3wt0pet9mjkk8ls3kaugvgzh3q` | `addr1qyvtu2ajnxxzgrw8u68x0ulyuunr635tkadj5pz8h6p6lwc0jtkne882zn0465lzyd9kdx3ezuk7rjkth9dv0lprdmcss2s5a7` | 38,833 | 8,108 | 25,347 | 65.3% | 30,725 | 38,833 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49s0jtkne882zn0465lzyd9kdx3ezuk7rjkth9dv0lprdmcss5k2ef` | `d9dafc3de5a0e6f6287d8b6e2562307af410662e98be1012ec5f32002c82dbd5` |
+| 74 | `stake1uxtukehpwaud4h3f7yv4xyms5wu6mtc9dta9jsa04gl7k5cp6rjph` | `addr1qyx73ryjpwxkuweyvuyx2kvtl34wlp7xhchz6s332pynts5hednwzamcmt0znuge2vfhpgae4khs26h6t9p6l23ladfspctu8v` | 28,146 | 0 | 24,687 | 87.7% | 28,146 | 28,146 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq495hednwzamcmt0znuge2vfhpgae4khs26h6t9p6l23ladfsywg2z0` | `8bb98752215b08cf178af1683aad818ebeb242cca64324387690fd29d793bb84` |
+| 75 | `stake1u8f30y4lsrpc7z03g3lr2ksa9jd9gupts4zc9yr0xre393gy4gpgf` | `addr1qxevqm4ztvz8uyff2hqrxrnf2v05gdzqxsgdga23yzq9d87nz7ftlqxr3uylz3r7x4dp6ty623czhp29s2gx7v8nztzsq2pg9r` | 28,827 | 0 | 24,476 | 84.9% | 28,827 | 28,827 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49knz7ftlqxr3uylz3r7x4dp6ty623czhp29s2gx7v8nztzsv2ttpc` | `ac24d78d32cbc4e7d806c0d93c176cfbaa490686ca2d4e50a8901f3e0b5da128` |
+| 76 | `stake1uystwzx7kxsrrduuuw8tppzljqz7zc0x83l52tjg5g7degsgmal8x` | `addr1q8hns7zmm943jlr4egxx6gjkwgn2spm237ctd366emg4d2pqkuydavdqxxmeecuwkzz9lyq9u9s7v0rlg5hy3g3umj3qrs36ze` | 28,710 | 0 | 24,300 | 84.6% | 28,710 | 28,710 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493qkuydavdqxxmeecuwkzz9lyq9u9s7v0rlg5hy3g3umj3qaq9jz7` | `10320061461fdba946c7f6aedc9edf72189ad344f4c48582a4b7ef7da90f6d58` |
+| 77 | `stake1uy30kuuffnjdjl9eklzyxxhpld6kauge3gkqa945z8kespsnfq49z` | `addr1qxq5lqu384e5pgzq7tpqc8prs34ha50cfk8qwcae4x802e3zldecjn8ym97tnd7ygvdwr7m4dmc3nz3vp6ttgy0dnqrq22scj0` | 28,551 | 0 | 24,118 | 84.5% | 28,551 | 28,551 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493zldecjn8ym97tnd7ygvdwr7m4dmc3nz3vp6ttgy0dnqrq8m7k7p` | `4b342c40c26fe908aca6759d7c1ab98e02e61a7340ffba60174ade789b79317a` |
+| 78 | `stake1u8utcmketqvze4n0k4smseee2cgpsm3pmlp7t3ay8htwnrce3da27` | `addr1qycmsfugw4p8pljry8ru8rkxe2xhyattqzat0ckw8u5vzzhch3hdjkqc9ntxldtphpnnj4ssrphzrh7ruhr6g0wkax8sfxx78y` | 56,612 | 27,794 | 23,801 | 42.0% | 28,818 | 56,612 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hch3hdjkqc9ntxldtphpnnj4ssrphzrh7ruhr6g0wkax8s2xg0zk` | `ae52dd2027adbdea188fd591b9dfe4cf75c4d04ea165ee8ff1f6a1bf39b3a2a3` |
+| 79 | `stake1uy7dmkwnr3c36tmc3v5d79cwkw80yskfcwhqc6rx9umdx9gf60zqx` | `addr1q8vsv20tcmc2drqkdy3qrjre2du79l2drtg4dcnau5rz20fumhvax8r3r5hh3zegmutsavuw7fpvnsawp35xvtek6v2snv9y6e` | 101,211 | 72,399 | 23,747 | 23.5% | 28,812 | 101,211 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493umhvax8r3r5hh3zegmutsavuw7fpvnsawp35xvtek6v2ssqqe4r` | `10320061461fdba946c7f6aedc9edf72189ad344f4c48582a4b7ef7da90f6d58` |
+| 80 | `stake1u8x8e4wl9qdwwgtjme8zj8lsjw7anyf7ztk72hkxhhl9vpstf4zcz` | `addr1qxh7ax4v8qekquv6qfqtzd73kcjkwdst3wpptjnrcaeypqwv0n2a72q6uush9hjw9y0lpyaamxgnuyhdu40vd0072crqyptld6` | 45,512 | 18,142 | 23,287 | 51.2% | 27,370 | 45,512 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49kv0n2a72q6uush9hjw9y0lpyaamxgnuyhdu40vd0072crq37tr9t` | `5c4eee0e03cb2599aabde583c98cad93a9f720fe1547e5ce48c0710d451024f7` |
+| 81 | `stake1u9p7j0n5mwdvv4c03qdvvlz07whyrg445z885l0q6vqds7qnwu4mr` | `addr1q822535t7dfycnu5h8fx6crfnp2r8rcj85sy4wlujw8wg6zrayl8fku6cetslzq6ce7yluawgx3ttgyw0f77p5cqmpuq7u70g3` | 27,656 | 0 | 23,268 | 84.1% | 27,656 | 27,656 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49jrayl8fku6cetslzq6ce7yluawgx3ttgyw0f77p5cqmpuqhadmdh` | `9b9caf5b7680852ea1a81eea8d83616cf8d2b2293575af1e802e03e58664386d` |
+| 82 | `stake1u9t348ag6sh4z4r08339ek2wyvfcscwg4hstu6fuqxq5pwq0szsux` | `addr1qypc60a977vt9nxz77y3l8q4auc9ee7nq7pdg389hpkgd5zhr20634p0292x70rztnv5ugcn3psu3t0qhe5ncqvpgzuq0cc06s` | 26,306 | 0 | 23,135 | 87.9% | 26,306 | 26,306 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49jhr20634p0292x70rztnv5ugcn3psu3t0qhe5ncqvpgzuqksvs0a` | `3947c95068085146aa3144fa521ff5e763fc867aba6284a2d9ca308e84562069` |
+| 83 | `stake1u8a645zkr8lvn8gkjtf6z404ey3lmxma63pzlner50mhh6qkhr522` | `addr1q96qhc9yxze8h8nhdqhmz0n0xaazktv39crlgtkl4nlcr68m4tg9vx07exw3dykn592ltjfrlkdhm4zz9l8j8glh005qzprsaz` | 776,064 | 745,752 | 23,061 | 3.0% | 30,312 | 776,064 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hm4tg9vx07exw3dykn592ltjfrlkdhm4zz9l8j8glh005q5xje82` | `2f28807b5ce79269fb7723fdd1062d7c3b3507ce55e0b74ff9620cce9b1766b0` |
+| 84 | `stake1u9l3jf3xf5mp4aervstvjfz0q0urgp2ktkzwway8vxqxu3qzmle0l` | `addr1q9emwnpvhvacn7sc2phmweqxhywqe5tszk8czadf424edmrlrynzvnfkrtmjxeqkeyjy7qlcxsz4vhvyua6gwcvqdezqzquztl` | 26,201 | 0 | 22,628 | 86.4% | 26,201 | 26,201 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49nlrynzvnfkrtmjxeqkeyjy7qlcxsz4vhvyua6gwcvqdezqcgrzsk` | `273a146e11f12d592cb9038e1d53c1d1a71f6500a583c97cbabebe33bbb200b0` |
+| 85 | `stake1uxdynd58vl4m22u8js84vmdfn87ujnn90wvumqqns535c3q7pmq2f` | `addr1qys2cr2qrznexkhhjf9n9fshymmqdal53ny5j66xw7s6ldu6fxmgweltk54c09q02ek6nx0ae98x27ueekqp8pfrf3zqcws3lk` | 27,344 | 0 | 22,580 | 82.6% | 27,344 | 27,344 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq4956fxmgweltk54c09q02ek6nx0ae98x27ueekqp8pfrf3zqcpxp7a` | `10320061461fdba946c7f6aedc9edf72189ad344f4c48582a4b7ef7da90f6d58` |
+| 86 | `stake1u83dmdt5amykkzzmhd5fr99a75v38p647yt2tt8g9j2l3gssat9vq` | `addr1qy74ypv87p56xem5qfg5s2hfl740rkf3046qw0hpmlmzfy8zmk6hfmkfdvy9hwmgjx2tmagezwr4tugk5kkwsty4lz3qw33k38` | 26,288 | 0 | 22,442 | 85.4% | 26,288 | 26,288 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hzmk6hfmkfdvy9hwmgjx2tmagezwr4tugk5kkwsty4lz3qvl9y7f` | `4b342c40c26fe908aca6759d7c1ab98e02e61a7340ffba60174ade789b79317a` |
+| 87 | `stake1u9a23thjwm6nnxkr6rztdzjff2h5nyqu43yepsxdv89w74s4g2t9n` | `addr1q8l4ql5x4zuu7evq6d4aqtcn7tshlltwhh0d8rcw5z40q4m64zh0yah48xdv85xyk69yjj40fxgpetzfjrqv6cw2aatqsp7wwm` | 24,777 | 0 | 22,027 | 88.9% | 24,777 | 24,777 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49n64zh0yah48xdv85xyk69yjj40fxgpetzfjrqv6cw2aatquue6ga` | `51e2cb5689403280dce3090f17b401d46ef83c8b0140396718a0cf48df82c996` |
+| 88 | `stake1u8eza6fvapvk0f00q6d2ltyg0638g3dn5ysvkfltx9z758qkm8swq` | `addr1qx7y9ta4asxfmwavh20xrhvqmkt4hm7zdrltuc7e6jsvpz8j9m5je6zev7j77p5647kgsl4zw3zm8gfqevn7kv29agwqha26yy` | 81,184 | 50,818 | 21,326 | 26.3% | 30,365 | 81,183 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hj9m5je6zev7j77p5647kgsl4zw3zm8gfqevn7kv29agwq7a0xkx` | `ce301e535ef6c133c20a4a5f904c6c4023bfb13aa7412d9a76f133e795b0edab` |
+| 89 | `stake1u9sav0txd79k50lqvmn0dglh36sk0azcphfg8q5tqhth89q9pent7` | `addr1qye2yxwquf6tlu0j977zfkghxcaacalxddsrqtxjg0fd9nnp6c7kvmutdgl7qehx763l0r4pvl69srwjswpgkpwhww2qwdkzmj` | 86,635 | 61,430 | 21,148 | 24.4% | 25,205 | 86,635 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49np6c7kvmutdgl7qehx763l0r4pvl69srwjswpgkpwhww2qv4j5zz` | `340f5ac1a14f9ecb04f84d99d5f62229f3bfdf1ebb500de29efdd06b65dc0cc2` |
+| 90 | `stake1uypn0dlzu2fz3sy6fq5vrevylf02rxusrdspedgymp8hmmswp99jg` | `addr1q940esps4ry6v78md0s0mghxh4gw2zukgrs8fddl7m8thqgrx7m79c5j9rqf5jpgc8jcf7j75xdeqxmqrj6sfkz00hhqasd2fa` | 26,696 | 0 | 21,122 | 79.1% | 26,696 | 26,696 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49srx7m79c5j9rqf5jpgc8jcf7j75xdeqxmqrj6sfkz00hhqjcn6w2` | `9b3d180ea42c8072fd17c18c05519a62d8d209f135472280eb2f6fb8003d1dd5` |
+| 91 | `stake1uxfv7v32kaev4pvj5xrxg92md37rjzrqh88wxeqarnj3kegu2h9y5` | `addr1qyptpw0cehpjpshj4gpnegeev60xga69vraqvlk7r72p375jeuez4dmje2ze9gvxvs24kmru8yyxpwwwudjp6889rdjs9cmx92` | 67,989 | 41,939 | 20,736 | 30.5% | 26,050 | 67,989 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq495jeuez4dmje2ze9gvxvs24kmru8yyxpwwwudjp6889rdjskg0udv` | `ac24d78d32cbc4e7d806c0d93c176cfbaa490686ca2d4e50a8901f3e0b5da128` |
+| 92 | `stake1u8st48hsuznt0cqrwnj464pyw6qrun6t2ls469nwx8dzwzc8aj70m` | `addr1qytvxugt96zrk5l0lw3l2lmhvwl7ydpl9z7s86afsvm3aelqh200pc9xklsqxa89t42zga5q8e85k4lpt5txuvw6yu9s78afyg` | 24,870 | 0 | 20,694 | 83.2% | 24,870 | 24,870 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hqh200pc9xklsqxa89t42zga5q8e85k4lpt5txuvw6yu9sh7zpcc` | `10320061461fdba946c7f6aedc9edf72189ad344f4c48582a4b7ef7da90f6d58` |
+| 93 | `stake1u9q842a6suyndjr2e7hurk84gk5k0td8y5efy8v423gaplscxfg76` | `addr1q8mygr3prnjrtmxpzvfr5dnu27rvzt5fuf7yqnunfttas46q024m4pcfxmyx4na0c8v023dfv7k6wffjjgwe24z36rlqph9fsw` | 23,516 | 0 | 20,674 | 87.9% | 23,516 | 23,516 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49jq024m4pcfxmyx4na0c8v023dfv7k6wffjjgwe24z36rlqf360kf` | `51e2cb5689403280dce3090f17b401d46ef83c8b0140396718a0cf48df82c996` |
+| 94 | `stake1u9e2p2nmg5hng2rqwm3cvnqzu89skax05e299a7djkvl8pqlvsa7c` | `addr1q8zhsvsxrter8fg7gm077kshupmfu3wt03745m485jmt47nj5z48k3f0xs5xqahrsexq9cwtpd6vlfj52tmum9ve7wzq3ankgz` | 24,312 | 0 | 20,525 | 84.4% | 24,312 | 24,312 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49nj5z48k3f0xs5xqahrsexq9cwtpd6vlfj52tmum9ve7wzq57v4sa` | `4b342c40c26fe908aca6759d7c1ab98e02e61a7340ffba60174ade789b79317a` |
+| 95 | `stake1u86xve4d2pk38m29kgpy4tvp4tq63f345fqm6cg4dd9v2xql4lgpt` | `addr1q90kh7um4xgdpe4h5c06e76gyx6005ejfeayqhsv8rcm4ch5ven265rdz0k5tvszf2kcr2kp4znrtgjph4s32662c5vqjswlsn` | 179,327 | 151,554 | 20,493 | 11.4% | 27,772 | 179,326 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49h5ven265rdz0k5tvszf2kcr2kp4znrtgjph4s32662c5vqf2u3x6` | `d9dafc3de5a0e6f6287d8b6e2562307af410662e98be1012ec5f32002c82dbd5` |
+| 96 | `stake1u9rgg6nptl40jvkkadvh9w4ujvkpny43kkaccecnhac2ujq7w54cz` | `addr1qyxum9dl5xllsnc5ww5agvcgqg706svqfvrutxy3nhypxjjxs34xzhl2lyedd66ew2ateyevrxftrddm33n380ms4eyq0lzy5n` | 30,214 | 0 | 20,378 | 67.4% | 30,214 | 30,214 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49jxs34xzhl2lyedd66ew2ateyevrxftrddm33n380ms4eyqgevqnu` | `95f734ab9c4f4b71b22515b466d72c3d7ff85e3b13df7c7e4caee5cef9d9b477` |
+| 97 | `stake1uy789pgatnk4has0fa36y3mncxzaf8pfs443q0z2jdaw8tq0s2clx` | `addr1qxr7msjx9c95wg75j9plhe7stslly6sjkkjlg7f0u0hphdeuw2z36h8dt0mq7nmr5frh8sv96jwznpttzq7y4ym6uwkqevnkv4` | 38,639 | 14,793 | 20,059 | 51.9% | 23,846 | 38,639 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493uw2z36h8dt0mq7nmr5frh8sv96jwznpttzq7y4ym6uwkqqxhgvg` | `a415736658ce0f1c07a86f098d3cf9e8a6a5b4deca56b77801eba7d7a8ce0c38` |
+| 98 | `stake1uyql9cs42ulwwxvzh52rtemw80s54lw2y9p50t8yp3w7pwqkayt35` | `addr1z8nvjzjeydcn4atcd93aac8allvrpjn7pjr2qsweukpnaygp7t3p24e7uuvc90g5xhnkuwlpft7u5g2rg7kwgrzauzuqs23760` | 28,617 | 0 | 19,838 | 69.3% | 28,617 | 28,617 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49sp7t3p24e7uuvc90g5xhnkuwlpft7u5g2rg7kwgrzauzuqc2sgqk` | `aa2ffa8ab9e65ec6c3f2863351eafd9b343e5b2df95ffaf4d99d6abb46c35e5e` |
+| 99 | `stake1u9d8uguj7htj6mctmgnupe2r86attgplrfm49fykpr8jxcc2545yp` | `addr1q9934kgxcjv6q4kjs2waalfku8g8etwlz66rc88wpx5syh660c3e9awh94hshk38crj5x046kksr7xnh22jfvzx0yd3suj696e` | 23,961 | 0 | 19,775 | 82.5% | 23,961 | 23,961 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49j60c3e9awh94hshk38crj5x046kksr7xnh22jfvzx0yd3sk3zn5j` | `9b9caf5b7680852ea1a81eea8d83616cf8d2b2293575af1e802e03e58664386d` |
+| 100 | `stake1uy8lchz30jfhc6n30jkewxej9ql9d5dd402a2jp024a73sgg5z0e4` | `addr1qy7s3dy7kwsp940cc2zxp7a4ltwkm5p0wqmk2qt9uyzzw0g0l3w9zlyn0348zl9djudny2p72mg6m27464yz74tmarqslxesfz` | 114,935 | 87,905 | 19,447 | 16.9% | 27,030 | 114,935 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49s0l3w9zlyn0348zl9djudny2p72mg6m27464yz74tmarqsfpluwv` | `5c4eee0e03cb2599aabde583c98cad93a9f720fe1547e5ce48c0710d451024f7` |
+| 101 | `stake1u8vdtat2pw4rhewppzml788j7han3det90e2au27a0w2mmqrq53nv` | `addr1q9dtrh0v07v6az7wext2t78nz70rmaw64y8ar4ypnxaxm5wc6h6k5za280juzz9hluw09a0m8zmjk2lj4mc4a67u4hkqc4xk5p` | 37,229 | 13,474 | 19,428 | 52.2% | 23,755 | 37,229 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49kc6h6k5za280juzz9hluw09a0m8zmjk2lj4mc4a67u4hkqc44u3v` | `dadbfb9e41287e34076a4d695df4d20d91494702c3ccf980134cd4a70f95b827` |
+| 102 | `stake1u9xenmtp3lgseqze3l72j6akps3yjfvw5fd502m9u4cywhspu8rgg` | `addr1q8cqt857u66tx0dqjn7p4vc6thxyxg9w0ae0rczk380sk72dn8kkrr73pjq9nrlu494mvrpzfyjcagjmg74ktetsga0qauzjp7` | 23,676 | 0 | 19,317 | 81.6% | 23,676 | 23,676 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49jdn8kkrr73pjq9nrlu494mvrpzfyjcagjmg74ktetsga0q3t9r98` | `d433e97979a115a9a40ac47d59823564756d048cae59e8e1857502cc89048629` |
+| 103 | `stake1u9aasraddg3jtz9wf6a4a4nphulj26ajv6xz63la4rmkzsgf8ml4j` | `addr1qyr8egn2mmjwl4jkq79r3srps37wspdpsg8jpwgcvf02jummmq86663ryky2un4mtmtxr0ely44mye5v94rlm28hv9qst6xxyz` | 22,310 | 0 | 19,220 | 86.1% | 22,310 | 22,310 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49nmmq86663ryky2un4mtmtxr0ely44mye5v94rlm28hv9qsm8dmu4` | `b1900811828050809d4bdfc41b52b63627a89cac403f9a9b4b9a82c03302102e` |
+| 104 | `stake1uxmpn7hxayrj2vk6rzzvc3upq53tqwtkp64zr6g4mu2h9ygwlfzm7` | `addr1qy0xscg29u7ffvj2dchsmqc7pdn2psku27jmykkd0qe3e99kr8awd6g8y5ed5xyye3rczpfzkquhvr42y853thc4w2gsj0eg3d` | 33,542 | 10,560 | 19,184 | 57.2% | 22,982 | 33,542 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq494kr8awd6g8y5ed5xyye3rczpfzkquhvr42y853thc4w2gstm5pva` | `273a146e11f12d592cb9038e1d53c1d1a71f6500a583c97cbabebe33bbb200b0` |
+| 105 | `stake1uyu00sl6394khvmaglqvge8zu422e9jlspfu5vnxe63nzkgjufz74` | `addr1q9x6fds99uktja5zlpd09gez0lxh85nlkv7rttxmaauvtg3c7lpl4zttdweh637qc3jw9e254jt9lqznegexdn4rx9vsu97wff` | 23,625 | 0 | 19,163 | 81.1% | 23,625 | 23,625 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493c7lpl4zttdweh637qc3jw9e254jt9lqznegexdn4rx9vsda40kl` | `ae52dd2027adbdea188fd591b9dfe4cf75c4d04ea165ee8ff1f6a1bf39b3a2a3` |
+| 106 | `stake1uyvpjln5tv7fhlgzmf438a2q73r8hl5g3l5pq00sav55vks2y8ckj` | `addr1qyh49vrzl298lpwmt8dx6nxr5meczturtpfaf87pgvzhumccr9l8gkeun07s9kntz065pazx00lg3rlgzq7lp6efgedqqkvmse` | 22,956 | 0 | 19,099 | 83.2% | 22,956 | 22,956 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49scr9l8gkeun07s9kntz065pazx00lg3rlgzq7lp6efgedqtywnpe` | `dadbfb9e41287e34076a4d695df4d20d91494702c3ccf980134cd4a70f95b827` |
+| 107 | `stake1u8qfty40ef5zrtw63c88lzgck9z4njy3e2fd5f3medk2dlghe7fx5` | `addr1qxad0wxpuqv9pq5f0me3aycm84mr3hg7xv790e2vj570gwwqjkf2ljngyxka4rsw07y33v29t8yfrj5jmgnrhjmv5m7sm27qq4` | 22,140 | 0 | 19,073 | 86.1% | 22,140 | 22,140 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49kqjkf2ljngyxka4rsw07y33v29t8yfrj5jmgnrhjmv5m7s9g2ds6` | `d00361a114b059a81f373d9041b5ef98be55febb6e0eedb1844fff1e24ff87bb` |
+| 108 | `stake1u84u2z2luvhz7475ed94murndq43ggyrhc988rwyngvpkygalqf7w` | `addr1qy63pmkwhx6zqfy3946a8rr0mhzepxg29qgvahqw5kf9ufltc5y4lcew9atafj6tthc8x6ptzssg80s2wwxufxscrvgs0jkk5c` | 33,411 | 6,052 | 18,985 | 56.8% | 27,358 | 33,410 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49htc5y4lcew9atafj6tthc8x6ptzssg80s2wwxufxscrvgslu9v9w` | `95f734ab9c4f4b71b22515b466d72c3d7ff85e3b13df7c7e4caee5cef9d9b477` |
+| 109 | `stake1uy59vq3kc8jxg9x5ps2scp583tk9cwj24zhxqg8jt4lyuss2d5094` | `addr1q9a4sqpglh8mlepelzu3zsxueaq09vyz9hs8d9v2mpcuk3fg2cprds0yvs2dgrq4psrg0zhvtsay429wvqs0yht7fepqqdd2xt` | 88,161 | 63,076 | 18,970 | 21.5% | 25,084 | 88,160 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493g2cprds0yvs2dgrq4psrg0zhvtsay429wvqs0yht7fepqhskfnd` | `39834223e006717269d7093b4ac9cadb3e38102590fecb9814c7b56c4501946b` |
+| 110 | `stake1uyn2luee7esajk7amy0n0kthr8fgzx4rhuyq0j7j3an6tgcfzmwck` | `addr1q9eytspagz9sz9vah79c75tqsj303ajqtdfe57zqypssa03x4lennanpm9damkglxlvhwxwjsyd280cgql9a9rm85k3s4r55us` | 389,848 | 357,352 | 18,805 | 4.8% | 32,495 | 389,847 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493x4lennanpm9damkglxlvhwxwjsyd280cgql9a9rm85k3s78pk0v` | `51e2cb5689403280dce3090f17b401d46ef83c8b0140396718a0cf48df82c996` |
+| 111 | `stake1u8astx64rza2wcansmawtnnym7039knnjjdr079l06l92hcw4f4nt` | `addr1qyg20j7w8vsp5xp75u209frgmc3wn5mvmz4x40037d4uuuhmqkd42x965a3m8ph6uh8xfhulztd889y6xlut7l47240s0xf2sv` | 21,795 | 0 | 18,343 | 84.2% | 21,795 | 21,795 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hmqkd42x965a3m8ph6uh8xfhulztd889y6xlut7l47240s6m502w` | `1278312e40c4edb797fa9afeb0dbd13b577701f1f39a62d6ec7825c35f3311fd` |
+| 112 | `stake1u8n2h6p5kpwte9vaejsm6skg3hl03drsql2cqmx8pc6t0dsla9u4p` | `addr1q8dx4lmhrsqd3vq5j3ly9yylr7gtw0v2ae27js4yf8n7wthx405rfvzuhj2emn9ph4pv3r07lz68qp74spkvwr35k7mqzls0mt` | 21,698 | 0 | 17,925 | 82.6% | 21,698 | 21,698 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hx405rfvzuhj2emn9ph4pv3r07lz68qp74spkvwr35k7mq5cf6at` | `340f5ac1a14f9ecb04f84d99d5f62229f3bfdf1ebb500de29efdd06b65dc0cc2` |
+| 113 | `stake1ux272jdycmu40e49w7v3ryveq30xaqh86ddhx2nm87d06hq4a00sc` | `addr1q9czraejmrcv5ah6cdk0xke34x5aymzkrj64e769gcv8zpu4u4y6f3he2ln22auezxgejpz7d6pw056mwv48k0u6l4wqyky53e` | 21,427 | 0 | 17,829 | 83.2% | 21,427 | 21,427 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq4954u4y6f3he2ln22auezxgejpz7d6pw056mwv48k0u6l4wqf0mfv6` | `273a146e11f12d592cb9038e1d53c1d1a71f6500a583c97cbabebe33bbb200b0` |
+| 114 | `stake1u9y8k200mj5whv5yzv5xvj4rf9gm7ee77ep4y5n0t57vgwqjp0yw7` | `addr1qyah4dt2u5f5ufhy36pgc6fu0ux677tkf0m0st7mskd2f36g0v57lh9gaweggyegve92xj23hannaajr2ffx7hfucsuq8r6rvu` | 20,694 | 0 | 17,643 | 85.3% | 20,694 | 20,694 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49jg0v57lh9gaweggyegve92xj23hannaajr2ffx7hfucsuqt9eqrh` | `d00361a114b059a81f373d9041b5ef98be55febb6e0eedb1844fff1e24ff87bb` |
+| 115 | `stake1uxjzmf5vfu4t3y86kyk7rwxtlx9y8kkjp3cg22hfp6l8vpsutqj9u` | `addr1qypgxf8genfrqpz39thn2g5m5596d0mvlckjhq63c9g0e74y9kngcne2hzg04vfduxuvh7v2g0ddyrrss54wjr47wcrqs0yksy` | 21,328 | 0 | 17,037 | 79.9% | 21,328 | 21,328 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq494y9kngcne2hzg04vfduxuvh7v2g0ddyrrss54wjr47wcrqu4g0pv` | `9b9caf5b7680852ea1a81eea8d83616cf8d2b2293575af1e802e03e58664386d` |
+| 116 | `stake1u9kt08706evuqmjs6maunkkmcemdjxfad8qfg29gt4x2qqcgvxtjn` | `addr1qxae5n9hqwkudfa0kr3ldsud7etht0k4nhzcf0zj5zjqs4nvk70ul4jecph9p4hme8ddh3nkmyvn66wqjs52sh2v5qpsq9f2sl` | 80,666 | 54,795 | 16,707 | 20.7% | 25,869 | 80,664 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49nvk70ul4jecph9p4hme8ddh3nkmyvn66wqjs52sh2v5qps8acxxn` | `2f28807b5ce79269fb7723fdd1062d7c3b3507ce55e0b74ff9620cce9b1766b0` |
+| 117 | `stake1uy54gus7ekzm9348zyqr9lfwww6nrclj70ylk4h0ufkz4sg07fn9a` | `addr1q9vtwny300yhc7kgyq562nzwmmy6evxlvvu0wmvmawgj4c3f23epanv9ktr2wygqxt7juua4x83l9u7fldtwlcnv9tqsaawzle` | 42,370 | 21,693 | 16,320 | 38.5% | 20,677 | 42,370 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493f23epanv9ktr2wygqxt7juua4x83l9u7fldtwlcnv9tqsd5dujk` | `0c17037d9a1272baa33d53e0308b9af4939abaa23803d90b35f807aac0bea466` |
+| 118 | `stake1uxjd90gacq7nwxesjuynjx0s5wtf3rdgjplntcmqkeccxycslrenq` | `addr1q87e3xqttjzzwq9acc6ka39tvf4r357rc8ryza0rqqnqhd9y6273mspaxudnp9cf8yvlpguknzx63yrlxh3kpdn3svfsh2h88y` | 19,896 | 0 | 16,316 | 82.0% | 19,896 | 19,896 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq494y6273mspaxudnp9cf8yvlpguknzx63yrlxh3kpdn3svfs6n9y6d` | `8bb98752215b08cf178af1683aad818ebeb242cca64324387690fd29d793bb84` |
+| 119 | `stake1u9p455m5ucrkjr4ygqfvlxjxsygrpqa7yrqjnmv7a9f9qpswvhznk` | `addr1qys7nyqxskylsdrc5nqnvd69xpanp4hp9qy5vfxrxga026zrtffhfes8dy82gsqje7dydqgsxzpmugxp98kea62j2qrqppn5nr` | 19,978 | 0 | 16,300 | 81.6% | 19,978 | 19,978 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49jrtffhfes8dy82gsqje7dydqgsxzpmugxp98kea62j2qrq84dzv2` | `4b342c40c26fe908aca6759d7c1ab98e02e61a7340ffba60174ade789b79317a` |
+| 120 | `stake1uxppn0w9c5e9nfnqkpt9f30cfwtk6744wqs996x56yw99mgnuunrg` | `addr1qya7zdynsu2fwdglz2se7wj6yq6l65ju4v3np49xk0au2fuzrx7ut3fjtxnxpvzk2nzlsjuhd4at2upq2t5df5gu2tks4m7pu8` | 38,504 | 17,998 | 16,203 | 42.1% | 20,506 | 38,504 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq495zrx7ut3fjtxnxpvzk2nzlsjuhd4at2upq2t5df5gu2tkskmeqq2` | `0c17037d9a1272baa33d53e0308b9af4939abaa23803d90b35f807aac0bea466` |
+| 121 | `stake1uyj8ewkdzxhr45t597jxy6vxukn6aup7yzsq4kp4lxjp54ck85csx` | `addr1q8r7zj080c6qyfcq7h0nsr0d3ywparcvtr32xm79352f04ey0jav6ydw8tghgtayvf5cded84mcrug9qptvrt7dyrftsvd7v0h` | 19,931 | 0 | 16,172 | 81.1% | 19,931 | 19,931 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493y0jav6ydw8tghgtayvf5cded84mcrug9qptvrt7dyrftstrkmzz` | `ac5046cd9b17cd5481dde6c93b0739f0159113f2aed2962c8216fd51b6275a48` |
+| 122 | `stake1u8gpz5va5nwl5etsy8shvp55475mtfgp5pfgtw38dt5yadsw3q3h4` | `addr1qxcwnmrdhrjng7tkq85gnyan9vm0pqu9p9544gfadgs66z7sz9gemfxalfjhqg0pwcrfftafkkjsrgzjskazw6hgf6mqdddw08` | 36,592 | 16,964 | 15,800 | 43.2% | 19,628 | 36,592 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49ksz9gemfxalfjhqg0pwcrfftafkkjsrgzjskazw6hgf6mqmvvkl6` | `0c17037d9a1272baa33d53e0308b9af4939abaa23803d90b35f807aac0bea466` |
+| 123 | `stake1ux6w67sa0mzlw0xmmfrmarvj3hmec2rwz0l9ukft3883krqj8kjwa` | `addr1qytxe4pesdutjuf0u95cugny2yzjlju2jpqnyu4ej76hdra5a4ap6lk97u7dhkj8h6xe9r0hns5xuyl7tevjhzw0rvxqetnulf` | 18,767 | 0 | 15,755 | 84.0% | 18,767 | 18,767 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq4945a4ap6lk97u7dhkj8h6xe9r0hns5xuyl7tevjhzw0rvxqeqkrdz` | `dadbfb9e41287e34076a4d695df4d20d91494702c3ccf980134cd4a70f95b827` |
+| 124 | `stake1uyfzx9cpv4clkwjv8ef8p2t5kxtznyt9u4em5992g8zj5cgt73ytd` | `addr1q9v2mqtcd9kphuyhua8vrxf933kh8furkjf0yr7vpqjzcxgjyvtszet3lvayc0jjwz5hfvvk9xgktetnhg225sw99fssqlqyfr` | 96,756 | 71,595 | 15,744 | 16.3% | 25,160 | 96,755 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49sjyvtszet3lvayc0jjwz5hfvvk9xgktetnhg225sw99fssaddhhu` | `95f734ab9c4f4b71b22515b466d72c3d7ff85e3b13df7c7e4caee5cef9d9b477` |
+| 125 | `stake1u9rac5ytfwu7wx5xjv4lhc9v5pea0mjgl3xata7yx2keg8skfjwkq` | `addr1qy2rhnul8y8nunr8yzz44ljhf5m44fmkzatztw6p2unm5lj8m3ggkjaeuudgdyetl0s2egrn6lhy3lzd6hmugv4djs0qymds5t` | 53,207 | 25,884 | 15,656 | 29.4% | 27,323 | 53,207 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49j8m3ggkjaeuudgdyetl0s2egrn6lhy3lzd6hmugv4djs0qac76v2` | `85bbf77065c35bf6bfc2f3af6f7aced0b437a4195993e75d532f552c9a3c7cf6` |
+| 126 | `stake1uxw4amr05cltq5dl4q405mptk7wp89hhqk8y2n0al82xdrqv3atye` | `addr1q9nzjwuvktahxwqjqdshcvupwrw62ud0a3v9z56qk0f6035atmkxlf37kpgml2p2lfkzhduuzwt0wpvwg4xlm7w5v6xqtq4pe7` | 51,193 | 32,286 | 15,366 | 30.0% | 18,907 | 51,193 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq495atmkxlf37kpgml2p2lfkzhduuzwt0wpvwg4xlm7w5v6xqd9f3yf` | `d00361a114b059a81f373d9041b5ef98be55febb6e0eedb1844fff1e24ff87bb` |
+| 127 | `stake1uyupwzrgh5jnnux4ffqvs28c6g2zwx7a7aq95r4kd33jf9cvntruf` | `addr1qyqedleudzpefr6ta5htmjte03demel3vc6d68qg6yvf8qfczuyx30f988cd2jjqeq5035s5yudama6qtg8tvmrryjts4qxmlu` | 49,251 | 23,917 | 14,704 | 29.9% | 25,332 | 49,249 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493czuyx30f988cd2jjqeq5035s5yudama6qtg8tvmrryjts3ukv7w` | `8d270b74cc9ca385739da12968161cd809ebb17cabbe05f662aaebee6384da58` |
+| 128 | `stake1uxyrzrk86tmf9me48tyx6qenpyqexvc6c9xxk8jm8e37ljs87jj6q` | `addr1qyx24wwynp552mdfwctl4r7sp4smaj0tnwk5qu26am75yxugxy8v05hkjthn2wkgd5pnxzgpjve34s2vdv09k0nral9qnfyjyw` | 21,202 | 0 | 14,661 | 69.1% | 21,202 | 21,202 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq495gxy8v05hkjthn2wkgd5pnxzgpjve34s2vdv09k0nral9qlvqhu8` | `39834223e006717269d7093b4ac9cadb3e38102590fecb9814c7b56c4501946b` |
+| 129 | `stake1uyfxdlyq7ym2yzj98uthmuew6prxdf96493p236v9g352zct6lg57` | `addr1q8e64r7s9q8awrkcjaddwj0ncf7vlw2s5smae2692k4n85gjvm7gpufk5g9y20ch0heja5zxv6jt42tzz4r5c23rg59s3nsh3l` | 26,888 | 9,225 | 14,581 | 54.2% | 17,663 | 26,888 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49sjvm7gpufk5g9y20ch0heja5zxv6jt42tzz4r5c23rg59swss6z6` | `ac5046cd9b17cd5481dde6c93b0739f0159113f2aed2962c8216fd51b6275a48` |
+| 130 | `stake1ux5xdp0y8evah9as8zu95rw6rrzqlg7gavyetgj7m4mhhfg57w0hv` | `addr1q9gd2sq97kqxkdq3rs7ckvfh9mh8u8cn0mat8kdu67cvz74gv6z7g0jemwtmqw9ctgxa5xxyp73u36cfjk39ahth0wjscttxqj` | 102,901 | 77,411 | 13,981 | 13.6% | 25,490 | 102,901 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq494gv6z7g0jemwtmqw9ctgxa5xxyp73u36cfjk39ahth0wjshp3m56` | `ce301e535ef6c133c20a4a5f904c6c4023bfb13aa7412d9a76f133e795b0edab` |
+| 131 | `stake1u8tcj89nyxt43vvmjexmakf7lthw30787xtmnlzq8fvfh6cg3syt6` | `addr1qyzd7n0znq3ufhmlk9heu24tpc63x63sx7wysxveccsxmmwh3ywtxgvhtzceh9jdhmvna7hwazlu0uvhh87yqwjcn04slf06hc` | 20,993 | 3,628 | 13,727 | 65.4% | 17,365 | 20,993 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49kh3ywtxgvhtzceh9jdhmvna7hwazlu0uvhh87yqwjcn04sf9ng40` | `0c17037d9a1272baa33d53e0308b9af4939abaa23803d90b35f807aac0bea466` |
+| 132 | `stake1uyaslw8zxssfqql2seu6aqxefx6l3ravyt3m4j6w06t334gal4j2j` | `addr1q8wk78awq2u7fkh4af6w62rhqd6fs4q658mx9n5xlydcqgfmp7uwydpqjqp74pne46qdjjd4lz86cghrht95ul5hrr2sws4cuh` | 138,728 | 112,274 | 13,665 | 9.9% | 26,454 | 138,728 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493mp7uwydpqjqp74pne46qdjjd4lz86cghrht95ul5hrr2s60nc8v` | `b1900811828050809d4bdfc41b52b63627a89cac403f9a9b4b9a82c03302102e` |
+| 133 | `stake1u8c4gpwufzvu9sr2qml4ajp5gpaefmd2jnatmk6lq4csfkgn2cxyn` | `addr1qyka9ygjllzcpektm3804fcyp4e4qlt2l0amk99rjytvxh032szacjyectqx5phltmyrgsrmjnk64986hhd47pt3qnvs4v5gu6` | 50,532 | 29,756 | 13,620 | 27.0% | 20,774 | 50,530 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49h32szacjyectqx5phltmyrgsrmjnk64986hhd47pt3qnvspjc9vj` | `95f734ab9c4f4b71b22515b466d72c3d7ff85e3b13df7c7e4caee5cef9d9b477` |
+| 134 | `stake1uy25ma5ftn5ukr9qlvexqqz22n7qc8xwpwhfker4rq27zfc9mqrw5` | `addr1q87aj5jatl0m7v40mhqa3jkp2x0d38dygxwjd9jah7pkuec4fhmgjh8fevx2p7ejvqqy548upswvuzawndj82xq4uynsfaleld` | 16,557 | 0 | 13,158 | 79.5% | 16,557 | 16,557 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49s4fhmgjh8fevx2p7ejvqqy548upswvuzawndj82xq4uynssj9f98` | `1278312e40c4edb797fa9afeb0dbd13b577701f1f39a62d6ec7825c35f3311fd` |
+| 135 | `stake1uy7hqcymgkmkcne2j8nj9ywr0nc54qa0ae33ttwe5vmyluqcmthtm` | `addr1qy3wurxn3jzez08njlw4fqck9jxzvzazf7dmu0zkf3wvwlfawpsfk3dhd38j4y08y2guxl83f2p6lmnrzkkangekflcqpa6cqy` | 17,031 | 0 | 12,978 | 76.2% | 17,031 | 17,031 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493awpsfk3dhd38j4y08y2guxl83f2p6lmnrzkkangekflcqx2l56p` | `5c4eee0e03cb2599aabde583c98cad93a9f720fe1547e5ce48c0710d451024f7` |
+| 136 | `stake1u8f9pdhqcrr8tnx7u27htwqep277qkxs3rxqlztcy45g54g2ccecz` | `addr1q9qqv3dw5yfnhuzr5t88lga99dck2qgasqet0y8tynfvtzkj2zmwpsxxwhxdac4awkupjz4aupvdpzxvp7yhsftg3f2slhv55p` | 25,163 | 0 | 12,951 | 51.5% | 25,163 | 25,163 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49kj2zmwpsxxwhxdac4awkupjz4aupvdpzxvp7yhsftg3f2shzd24j` | `27f0971775be2e9611801a6cd899d9b14b1d986a679cf1d99409f6f7e48e8ea0` |
+| 137 | `stake1uyclvgf44etsegswfrt0aukd4f83fgsmgfzd7enwp3dkzwsd42jgh` | `addr1q9rwncy6cxlpa5d0wr56psugfuk6afs5cstu0yy58rxy59f37csnttjhpj3qujxklmevm2j0zj3pksjymanxurzmvyaqgza5xu` | 631,678 | 535,707 | 12,948 | 2.0% | 95,966 | 631,673 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49337csnttjhpj3qujxklmevm2j0zj3pksjymanxurzmvyaq565qg0` | `940bac0dd6cfa4f605231880a63040d922e452f1b7a3184a5585087b2b5d8f91` |
+| 138 | `stake1u9vr5xmp528kjs7az4pj6kzcwyyvr55hceu28z739h4thqcfwn7sp` | `addr1q9fsd8nuln8as3chyyn6hahxwltudznjq8xmkwwnz992632c8gdkrg50d9pa692r94v9suggc8ff03nc5w9azt02hwps5zqrsy` | 15,960 | 0 | 12,946 | 81.1% | 15,960 | 15,960 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49jc8gdkrg50d9pa692r94v9suggc8ff03nc5w9azt02hwps4s8zvx` | `1278312e40c4edb797fa9afeb0dbd13b577701f1f39a62d6ec7825c35f3311fd` |
+| 139 | `stake1u8stkrsewsdtp7sf95r4zfegpe74rk33pkwp4t3jpc2dqds8tre6q` | `addr1qxrzlwt7we0anvgm2l3jfpdzsxzpf0n9hr5z9cq252wk5vlqhv8pjaq6kraqjtg82ynjsrna28drzrvur2hryrs56qmqaje325` | 20,893 | 5,133 | 12,530 | 60.0% | 15,760 | 20,893 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hqhv8pjaq6kraqjtg82ynjsrna28drzrvur2hryrs56qmqd2vq56` | `a44dc67c0647e5253f888cc8bae87241e402f1d4af3574993e07e66051e6608b` |
+| 140 | `stake1u9jjwecatj6pvstrvhcd6s0fhn6jgt44jjk4az420y8gv7gzwhrfk` | `addr1qxlur9dn388xl8yvkhq8p6kmcut8mm5w9qrfmphwzwlnz3n9yan36h95zeqkxe0sm4q7n084yshtt99dt69257gwseusvp2p6z` | 22,816 | 6,573 | 12,462 | 54.6% | 16,243 | 22,816 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49n9yan36h95zeqkxe0sm4q7n084yshtt99dt69257gwseusfafmv7` | `4b342c40c26fe908aca6759d7c1ab98e02e61a7340ffba60174ade789b79317a` |
+| 141 | `stake1u8xk50c0sjqull0h0w2lte2ds0duhj8j9vul7702juln3qsfcryu5` | `addr1qya3dyx5eujm7zl4x30l5495r5dzd83jq7ygvjvugptm7wkddglslpypel7lw7u47hj5mq7me0y0y2eelau749el8zpq87n0s5` | 49,701 | 23,515 | 12,423 | 25.0% | 26,185 | 49,700 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49kddglslpypel7lw7u47hj5mq7me0y0y2eelau749el8zpqvex739` | `8d270b74cc9ca385739da12968161cd809ebb17cabbe05f662aaebee6384da58` |
+| 142 | `stake1u97fuq93rq5mukgmthjxq9jj82uu6l3aw9wer73287d6hasm2sz52` | `addr1qyavt25qjw7w4uqplsqlwlmu56mg6d3jgtrwn2mee66cucmuncqtzxpfhev3kh0yvqt9yw4ee4lr6u2aj8az50um40mqfc2rh5` | 15,479 | 0 | 12,258 | 79.2% | 15,479 | 15,479 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49nuncqtzxpfhev3kh0yvqt9yw4ee4lr6u2aj8az50um40mq5ktcct` | `1278312e40c4edb797fa9afeb0dbd13b577701f1f39a62d6ec7825c35f3311fd` |
+| 143 | `stake1uxk2yp9guh8xudxnygkt9vnxkepkzuadrlagpw78fdszsxcf7km00` | `addr1q95gfmcjrg4h83exeytc0lpw82wh53560z43945gs7gv0zdv5gz23ewwdc6dxg3vk2exddjrv9e668l6szauwjmq9qdsjc937f` | 15,287 | 0 | 12,167 | 79.6% | 15,287 | 15,287 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq494v5gz23ewwdc6dxg3vk2exddjrv9e668l6szauwjmq9qds4jrxp9` | `3947c95068085146aa3144fa521ff5e763fc867aba6284a2d9ca308e84562069` |
+| 144 | `stake1u8sgp2ena4tmeyyqwna6t4eng6h2spwfxru42fx6erpyqmgckacev` | `addr1qxzjl50lhu7eg3n5kg3zkgccprk54gkuvm3gc072geu7k48qsz4n8m2hhjggqa8m5htnx34w4qzujv8e25jd4jxzgpks4jrm5t` | 15,429 | 0 | 12,061 | 78.2% | 15,429 | 15,429 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hqsz4n8m2hhjggqa8m5htnx34w4qzujv8e25jd4jxzgpkshf8p9t` | `340f5ac1a14f9ecb04f84d99d5f62229f3bfdf1ebb500de29efdd06b65dc0cc2` |
+| 145 | `stake1uypqmurwvjpr7t4f0ukal0zcst3az859m0f32v8v0l73d4cky7ssh` | `addr1q9frumfp4cvxauvk2y3yw6vyv9dtn0vadqafxqwl9q77tpszphcxueyz8uh2jledm7793qhr6y0gtk7nz5cwcllazmtszk5qke` | 15,457 | 0 | 11,972 | 77.5% | 15,457 | 15,457 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49szphcxueyz8uh2jledm7793qhr6y0gtk7nz5cwcllazmtsp6zt8r` | `8bb98752215b08cf178af1683aad818ebeb242cca64324387690fd29d793bb84` |
+| 146 | `stake1u9m6fu4sy7y2je49aysetllt34ryrkxxgevz64kqn9f4ges3gmk3y` | `addr1q8kx7qmlw3c0zxur34x5l8vue0xhkx7ujl79hsw524rwt0rh5netqfug49n2t6fpjhl7hr2xg8vvv3jc94tvpx2n23nqs4y0uc` | 14,798 | 0 | 11,537 | 78.0% | 14,798 | 14,798 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49nh5netqfug49n2t6fpjhl7hr2xg8vvv3jc94tvpx2n23nq7mutcp` | `340f5ac1a14f9ecb04f84d99d5f62229f3bfdf1ebb500de29efdd06b65dc0cc2` |
+| 147 | `stake1ux7524mefh2luljvpfy9vg8cwzr53zmjm4gxmtlrt3n3lccaehwmx` | `addr1q9dmswmuldmhttdt67ht82wkzpku7g04znyt5qmtcngjfn4ag4thjnw4lelyczjg2cs0suy8fz9h9h2sdkh7xhr8rl3s9txpsa` | 30,213 | 10,676 | 11,480 | 38.0% | 19,537 | 30,213 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq494ag4thjnw4lelyczjg2cs0suy8fz9h9h2sdkh7xhr8rl3sezxsv4` | `0fc9c59fd0b8b9ab2a24ef612d709344fad5e6a2c8ec172e9ee974d8b8d68102` |
+| 148 | `stake1uxd2u4c3yyy7dht66xegyq8xfr9e5hc3ztncfsmah4ehu3s4h6r2c` | `addr1qy2cx3svhgsk6fj3a3epqasue9jh9ztegzvqnu2ldz67vqv64et3zggfumwh45djsgqwvjxtnf03zyh8snphm0tn0erq6mukvy` | 14,406 | 0 | 11,277 | 78.3% | 14,406 | 14,406 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49564et3zggfumwh45djsgqwvjxtnf03zyh8snphm0tn0erqvzexpl` | `a44dc67c0647e5253f888cc8bae87241e402f1d4af3574993e07e66051e6608b` |
+| 149 | `stake1u9sv9vwnzph33mjah5cwzj9t0328adxn0wx8ja08tfwtcwqj9zrxg` | `addr1qymcfwpuqp533ylmz697khnzqupg6utvxgsagy0wlxmqqstqc2caxyr0rrh9m0fsu9y2klz5066dx7uv0967wkjuhsuqlm2xws` | 14,439 | 0 | 11,206 | 77.6% | 14,439 | 14,439 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49nqc2caxyr0rrh9m0fsu9y2klz5066dx7uv0967wkjuhsuqtqasux` | `b1900811828050809d4bdfc41b52b63627a89cac403f9a9b4b9a82c03302102e` |
+| 150 | `stake1u906czf5l4qvv238phuddentc5dmtkxtplyz6wwedqpyrtsx0kwk0` | `addr1q98wwhpj0gursqwzly2sac0987mklq08acupvrshq2fsgu2l4synfl2qcc4zwr0c6mnxh3gmkhvvkr7g95uaj6qzgxhqvt4qgp` | 138,182 | 119,740 | 11,149 | 8.1% | 18,441 | 138,181 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49jl4synfl2qcc4zwr0c6mnxh3gmkhvvkr7g95uaj6qzgxhqfasnmq` | `ac24d78d32cbc4e7d806c0d93c176cfbaa490686ca2d4e50a8901f3e0b5da128` |
+| 151 | `stake1uxanaxcaekju2vd09tsqdyylqkkv9cf63gqzx0x7mnwv2msezrrm7` | `addr1qx4aejhj2x2ys8nxhf48lcxkwvkh8fqsfugjgfyaapc3uhdm86d3mnd9c5c672hqq6gf7pdvctsn4zsqyv7dahxuc4hqr873x4` | 14,095 | 0 | 10,946 | 77.7% | 14,095 | 14,095 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq494m86d3mnd9c5c672hqq6gf7pdvctsn4zsqyv7dahxuc4hqj70p32` | `d00361a114b059a81f373d9041b5ef98be55febb6e0eedb1844fff1e24ff87bb` |
+| 152 | `stake1u8hxlwjrxukju7jrce34zdhhydp52fx8m36mndwpx5agg5g2sj5ap` | `addr1qyr2p6854kmzd2y6aza02le5u0l5qtnpsum46gmud855s4lwd7ayxded9eay83nr2ym0wg6rg5jv0hr4hx6uzdf6s3gsmtad9l` | 28,874 | 15,007 | 10,918 | 37.8% | 13,867 | 28,874 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49hwd7ayxded9eay83nr2ym0wg6rg5jv0hr4hx6uzdf6s3gs27xsqj` | `ce301e535ef6c133c20a4a5f904c6c4023bfb13aa7412d9a76f133e795b0edab` |
+| 153 | `stake1uxv06x2typhwuyvyqf084h8petvgxk4waxctsmwxqyut8qgkvn6yt` | `addr1q9h5sac6asz2qdn9n2jm55jgntdny67zh4f55drr27esll5cl5v5kgrwacgcgqj70twwrjkcsdd2a6dshpkuvqfckwqs3tzt67` | 228,333 | 203,095 | 10,743 | 4.7% | 25,236 | 228,331 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq495cl5v5kgrwacgcgqj70twwrjkcsdd2a6dshpkuvqfckwqse0973j` | `39834223e006717269d7093b4ac9cadb3e38102590fecb9814c7b56c4501946b` |
+| 154 | `stake1uyd4cc45hhnj03mex7n9jhg7uz3ufuudpd354l09qfhf9eqv5h0yr` | `addr1qxcat90t6ty3krjpqzcjqvgau74uyhntw3l5ljrep4r33jcmt33tf008ylrhjdaxt9w3ac9rcnec6zmrft772qnwjtjqs0ms8r` | 13,728 | 0 | 10,534 | 76.7% | 13,728 | 13,728 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49smt33tf008ylrhjdaxt9w3ac9rcnec6zmrft772qnwjtjqa45v9x` | `d00361a114b059a81f373d9041b5ef98be55febb6e0eedb1844fff1e24ff87bb` |
+| 155 | `stake1u92awlmvazd8ahmfm6cczczrq49zq8nl4d6z973fnch6pjcr0zlat` | `addr1qxuqe9t2tnd0aga5ddzwcajj07mhygcdur5aqj4kah0yxj246alke6y60m0knh43s9syxp22yq08l2m5ytazn8305r9sadgtp6` | 107,662 | 86,952 | 10,451 | 9.7% | 20,710 | 107,662 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49j46alke6y60m0knh43s9syxp22yq08l2m5ytazn8305r9s0qpu68` | `27f0971775be2e9611801a6cd899d9b14b1d986a679cf1d99409f6f7e48e8ea0` |
+| 156 | `stake1uyslxw6dkdcxrtpc89nwk7q3knhl380vgs6l7f08h4yhxsce3rp2g` | `addr1qxwt5nt5r6skpnp73wvd7ywvve84qj97490yel4wkruyxefp7va5mvmsvxkrswtxaduprd80lzw7c3p4luj7002fwdpsr4r689` | 144,773 | 120,043 | 10,363 | 7.2% | 24,728 | 144,771 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493p7va5mvmsvxkrswtxaduprd80lzw7c3p4luj7002fwdpseec4fs` | `51e2cb5689403280dce3090f17b401d46ef83c8b0140396718a0cf48df82c996` |
+| 157 | `stake1uyevpca6zzmjaewyrxa0zhtlqjyyrs87t4vy4qds7w7dlsgmpz95x` | `addr1qyu08mucnj5pjqlpw0vyktgcsa25589z9936utr7ujmvh0ejcr3m5y9h9mjugxd679wh7pygg8q0uh2cf2qmpuaumlqsd0zpqt` | 19,594 | 4,401 | 10,338 | 52.8% | 15,193 | 19,594 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493jcr3m5y9h9mjugxd679wh7pygg8q0uh2cf2qmpuaumlqsu5ke0w` | `d433e97979a115a9a40ac47d59823564756d048cae59e8e1857502cc89048629` |
+| 158 | `stake1uyqqsx2nc6zjujxtw0dtmm8v9fhcadx88jly8kqem63jgdcay4mv5` | `addr1qxf9529kev754q4ed3v334q3vt0t4dmkx86em7zlc5zuk2cqpqv483599eyvku76hhkwc2n0366vw097g0vpnh4rysmst67rkr` | 94,868 | 79,967 | 10,222 | 10.8% | 14,901 | 94,868 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49sqpqv483599eyvku76hhkwc2n0366vw097g0vpnh4rysmse0w238` | `340f5ac1a14f9ecb04f84d99d5f62229f3bfdf1ebb500de29efdd06b65dc0cc2` |
+| 159 | `stake1uxl8fcwrf29jgcsykcax2x8p8fv0lksc7gm980a2l4gnusck7xjg3` | `addr1q96zwefvv3l0y28fh7dehvtaqdsskz2p5xdw5vdf98xqxya7wnsuxj5ty33qfd36v5vwzwjclldp3u3k2wl64l238eps624mhz` | 13,482 | 0 | 10,107 | 75.0% | 13,482 | 13,482 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq4947wnsuxj5ty33qfd36v5vwzwjclldp3u3k2wl64l238epsx4yrv2` | `a415736658ce0f1c07a86f098d3cf9e8a6a5b4deca56b77801eba7d7a8ce0c38` |
+| 160 | `stake1uy7r6rthqaj78l2r6w234chg80czhr6de8auhysszts0g5sts3qx2` | `addr1qx6hdccgjnpkklrd77k3tc34rq6ch3edw8wvvnput4rqc5pu85xhwpm9u07585u4rt3wswls9w85mj0mewfpqyhq73fq7sl68j` | 26,323 | 13,001 | 9,291 | 35.3% | 13,321 | 26,322 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq493u85xhwpm9u07585u4rt3wswls9w85mj0mewfpqyhq73fqjyzpmx` | `dadbfb9e41287e34076a4d695df4d20d91494702c3ccf980134cd4a70f95b827` |
+| 161 | `stake1uyvu5z0syrlghd447y55hsy0kgdp8f8hnwuwn9z9umd673sx9kkk4` | `addr1q94z0vgqy2lkhncn3l0ddk5ss5ps8gznk2y20alk83q87zqeegylqg873wmttufff0qglvs6zwj00xacax2ytekm4arqlxcwaq` | 43,392 | 28,981 | 9,167 | 21.1% | 14,411 | 43,392 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49seegylqg873wmttufff0qglvs6zwj00xacax2ytekm4arq0kmgx9` | `dadbfb9e41287e34076a4d695df4d20d91494702c3ccf980134cd4a70f95b827` |
+| 162 | `stake1ux4djw0nvulpxhyfkpa5men3a95t23tg389f9uwxkx56tzcpcf0dh` | `addr1qyms45e2m5cq3rn3h43ml3x7z3uhmcdvksjg5qghzca27x92myulxee7zdwgnvrmfhn8r6tgk4zk3zw2jtcudvdf5k9srhjt06` | 425,089 | 414,533 | 8,447 | 2.0% | 10,541 | 425,074 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq4942myulxee7zdwgnvrmfhn8r6tgk4zk3zw2jtcudvdf5k9s6claf3` | `de497aa6b86435e83559428c0848b38a445dbb1f6dabf5ee819ec326ea5987f2` |
+| 163 | `stake1u8ccsg8dj9u4zmc4n9vzx3uyznfqf7zcy7tlchvhnp8edhcqqa606` | `addr1qxkv2az84y2p8u4xea6jkakm8mh2rr0fqvrm7t6t632usg033qswmyte29h3tx2cydrcg9xjqnu9sfuhl3we0xz0jm0sdwh9vd` | 1,698,749 | 1,295,025 | 6,505 | 0.4% | 403,706 | 1,698,731 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49h33qswmyte29h3tx2cydrcg9xjqnu9sfuhl3we0xz0jm0sv4pqd7` | `0fc9c59fd0b8b9ab2a24ef612d709344fad5e6a2c8ec172e9ee974d8b8d68102` |
+| 164 | `stake1u9nhxmvdc5d4sk5xgeqn75wtpac3kt5eutv5v3c0yugtaaqwk3rxg` | `addr1qydeavq2sf6qp6rlxe78x3s6d35wea94ee3jdpukc37w8tt8wdkcm3gmtpdgv3jp8agukrm3rvhfnckegers7fcshm6qaufxaq` | 34,182 | 22,635 | 5,639 | 16.5% | 11,546 | 34,181 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49n8wdkcm3gmtpdgv3jp8agukrm3rvhfnckegers7fcshm6q892uqd` | `940bac0dd6cfa4f605231880a63040d922e452f1b7a3184a5585087b2b5d8f91` |
+| 165 | `stake1uxv4ug5y5ma7k4q0vsfdqawtm05a6pyezxjhkwfkqptsf4gty2v70` | `addr1q9mpdnlghjzn6xqpu4gqfwms9fareydfwwnh7hn862qgpcuetc3gffhmad2q7eqj6p6uhklfm5zfjyd90vunvqzhqn2sk0sr7z` | 170,294 | 148,102 | 4,817 | 2.8% | 22,186 | 170,288 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq495etc3gffhmad2q7eqj6p6uhklfm5zfjyd90vunvqzhqn2sa0r3j2` | `de497aa6b86435e83559428c0848b38a445dbb1f6dabf5ee819ec326ea5987f2` |
+| 166 | `stake1u9t5vhs5tk8daylmwng258vmy4ulqrz8llvxsv8wctu2aas6ttk3c` | `addr1q9987l68we058tqy0cel25rt0egyevlamkmdwcgpcq9d5zzhge0pghvwm6flkaxs4gwekfte7qxy0l7cdqcwashc4mmq74cfjk` | 369,471 | 332,776 | 4,794 | 1.3% | 36,676 | 369,452 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49jhge0pghvwm6flkaxs4gwekfte7qxy0l7cdqcwashc4mmqqgvu8l` | `940bac0dd6cfa4f605231880a63040d922e452f1b7a3184a5585087b2b5d8f91` |
+| 167 | `stake1u9kegpsp8ahrtf2yepm6qnfqx0lyswp2n2ss7hkt4t7344s8z0t3r` | `addr1q8eeeswr4n26tv9rcnhpsu46l4vy5jdha45n9epcw3pe7jmdjsrqz0mwxkj5fjrh5pxjqvl7fquz4x4ppa0vh2harttq2gwxcl` | 133,528 | 106,129 | 2,799 | 2.1% | 27,394 | 133,523 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49ndjsrqz0mwxkj5fjrh5pxjqvl7fquz4x4ppa0vh2harttq5w3du5` | `0fc9c59fd0b8b9ab2a24ef612d709344fad5e6a2c8ec172e9ee974d8b8d68102` |
+| 168 | `stake1u8fwhlmgl7aqmsne9ms544hxezltjl65peaffqygz6ffttqt2rgav` | `addr1q8xclv4jcpnkvshqtq7uqaj2nlgzrg6s9j4wfe8up6un74kja0lk3la6php8jthpfttwdj97h9l4grn6jjqgs95jjkkqrv9ya3` | 246,008 | 118,884 | 2,208 | 0.9% | 127,117 | 246,001 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49kja0lk3la6php8jthpfttwdj97h9l4grn6jjqgs95jjkkq0knvah` | `0fc9c59fd0b8b9ab2a24ef612d709344fad5e6a2c8ec172e9ee974d8b8d68102` |
+| 169 | `stake1uxdah3r87kjkvpv4wp0nt6unrkp02nf9ufyhdxgmev9gstse4w3x4` | `addr1qx7jvzeqz3zv8jszer92ulrshh3ekxl8m0t76wvpemnypfymm0zx0ad9vcze2uzlxh4ex8vz74xjtcjfw6v3hjc23qhqlvm3l5` | 420,873 | 397,680 | 1,351 | 0.3% | 23,190 | 420,870 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq495mm0zx0ad9vcze2uzlxh4ex8vz74xjtcjfw6v3hjc23qhqgyq0mg` | `940bac0dd6cfa4f605231880a63040d922e452f1b7a3184a5585087b2b5d8f91` |
+| 170 | `stake1u9a7ef5kus8pz8xm3jcf7ydum9m64ygsapezlusyz6jszncy4dfv0` | `addr1qyt88qfr9lxgljqhnalswngg43daq3g9lmxg9djs8xadmxnmajnfdeqwzywdhr9snugmekth42g3p6rj9leqg949q98s3a4245` | 146,588 | 132,014 | 87 | 0.1% | 14,561 | 146,575 | `addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49nmajnfdeqwzywdhr9snugmekth42g3p6rj9leqg949q98sf6mf88` | `de497aa6b86435e83559428c0848b38a445dbb1f6dabf5ee819ec326ea5987f2` |
+
+</Popup>
+
+<Popup title="Victims by amount stolen">
+
+| Stolen | Victims |
+|---|---:|
+| ≥ 100,000 | 7 |
+| 10,000–99,999 | 152 |
+| 1,000–9,999 | 10 |
+| \< 1,000 | 1 |
+
+</Popup>
+
+## Damage
+
+**Direct: about $187,000.** The project paid the 170 victims their 5,554,113 stolen XRAY v1 again. At the pre-hack pool price of 80.07 mADA that is 444,735 ADA, about $186,800 at $0.42 an ADA (Binance's price in early October 2022; the dollar rate is not from the chain).
+
+**With the panic: up to $1.72M.** Measured on the XRAY v1/ADA pool on Minswap, where the attacker sold, with an event study against nine other Cardano tokens (see Method):
+
+- **The attacker's dump was absorbed.** The five sales moved the price −33.4% in all, the largest fill −21.4% on 8 October. Other traders bought the dip, 4.77M XRAY v1 more than normal, and by 16 October the price was back within its normal noise (−12.6% beyond the market, not significant).
+- **The crash came after the disclosure.** Ray Network made the theft public on 15 October. On 17–19 October XRAY v1 fell 59.7% beyond the market (t = −8.0) while the nine benchmark tokens barely moved. Liquidity providers withdrew 1.54M ADA more than normal and sold the XRAY v1 they took out. The price did not come back: 47.65 mADA on 30 October.
+- **The cost.** By 30 October XRAY v1 had lost 4.10M ADA of market value, about $1.72M: 9.2 times the direct loss (95%: 3.7 to 12.7 times). Holders who sold below the pre-hack price got 505,844 ADA (about $212,500) less for it. Before the crash, to 16 October, the market value lost cannot be told apart from zero.
+
+<Popup title="Damage" note="USD at $0.42 an ADA. The 95% ranges come from the abnormal returns' intervals.">
+
+| Measure | ADA | USD | × the direct loss |
+|---|---:|---:|---|
+| Direct loss: the stolen XRAY v1, paid again | 444,735 | $186,800 | 1.00 |
+| Sellers' loss against the pre-hack price, Oct 2–30 | 505,844 | $212,500 | 1.14 |
+| Market value lost, to Oct 8 (the dump's low) | 1,379,843 | $579,500 | 3.10 (95%: −0.85 to 6.26) |
+| Market value lost, to Oct 16 (before the crash) | 989,374 | $415,500 | 2.22 (95%: −4.22 to 6.87) |
+| Market value lost, to Oct 30 (after the crash) | 4,102,778 | $1,723,200 | 9.23 (95%: 3.68 to 12.74) |
+
+</Popup>
+
+<Popup title="Multipliers">
+
+| Multiplier | Value | How |
+|---|---:|---|
+| Persistence of the attacker's impact, to Oct 16 | 0.38 | abnormal return to Oct 16 ÷ the price impact inside the attacker's fills (−12.6% ÷ −33.4%) |
+| Selling, to Oct 16 | 1.11 | (the attacker's sales + others' sales above normal) ÷ the attacker's sales |
+| Selling, to Oct 30 | 3.71 | the same, with the crash |
+| Liquidity, to Oct 30 | 3.87 | liquidity withdrawn above normal (1,535,765 ADA) ÷ the attacker's proceeds (396,973 ADA) |
+| Market value, to Oct 30 | 9.23 | market value lost ÷ the direct loss |
+
+</Popup>
+
+<Popup title="Daily price, Oct 2–30" note="Benchmark: nine other Cardano tokens; abnormal: the move beyond what the benchmark explains. Close: the pool's last price of the day. In the attacker's fills: the price change inside them.">
+
+| Day | Close (mADA) | Return | Benchmark | Abnormal | In the attacker's fills |
+|---|---:|---:|---:|---:|---:|
+| 2022-10-02 | 80.01 | +0.0% | −0.9% | +0.3% | −2.8% |
+| 2022-10-03 | 75.37 | −6.0% | +0.3% | −6.5% | −6.5% |
+| 2022-10-04 | 75.43 | +0.1% | +0.0% | −0.2% |  |
+| 2022-10-05 | 76.31 | +1.2% | +1.2% | +0.1% |  |
+| 2022-10-06 | 78.95 | +3.4% | +0.7% | +2.7% |  |
+| 2022-10-07 | 78.30 | −0.8% | −0.0% | −1.1% |  |
+| 2022-10-08 | 68.64 | −13.2% | −0.3% | −13.3% | −24.1% |
+| 2022-10-09 | 68.62 | −0.0% | −0.1% | −0.2% |  |
+| 2022-10-10 | 67.64 | −1.4% | −0.4% | −1.5% |  |
+| 2022-10-11 | 67.68 | +0.1% | −0.3% | −0.1% |  |
+| 2022-10-12 | 70.32 | +3.8% | +2.1% | +2.2% |  |
+| 2022-10-13 | 70.97 | +0.9% | +3.8% | −1.7% |  |
+| 2022-10-14 | 71.08 | +0.2% | +0.2% | −0.2% |  |
+| 2022-10-15 | 74.28 | +4.4% | −1.2% | +4.9% |  |
+| 2022-10-16 | 76.56 | +3.0% | +1.0% | +2.1% |  |
+| 2022-10-17 | 68.00 | −11.9% | +0.1% | −12.2% |  |
+| 2022-10-18 | 53.78 | −23.5% | +2.1% | −25.1% |  |
+| 2022-10-19 | 42.57 | −23.4% | −2.0% | −22.4% |  |
+| 2022-10-20 | 42.97 | +0.9% | +1.4% | −0.2% |  |
+| 2022-10-21 | 44.28 | +3.0% | +1.0% | +2.1% |  |
+| 2022-10-22 | 46.65 | +5.2% | +0.1% | +4.9% |  |
+| 2022-10-23 | 46.91 | +0.6% | −1.3% | +1.1% |  |
+| 2022-10-24 | 46.70 | −0.5% | +1.7% | −1.8% |  |
+| 2022-10-25 | 47.90 | +2.5% | +0.3% | +2.0% |  |
+| 2022-10-26 | 47.41 | −1.0% | −1.4% | −0.4% |  |
+| 2022-10-27 | 47.35 | −0.1% | −0.2% | −0.3% |  |
+| 2022-10-28 | 47.58 | +0.5% | +1.7% | −0.8% |  |
+| 2022-10-29 | 48.26 | +1.4% | +3.1% | −0.8% |  |
+| 2022-10-30 | 47.65 | −1.3% | −1.4% | −0.7% |  |
+
+</Popup>
+
+<Popup title="Sales by others" note="Short of the pre-hack price: what they would have got at 80.07 mADA, less what they got.">
+
+| Period | Others sold (XRAY v1) | For (ADA) | Average price (mADA) | Short of the pre-hack price (ADA) |
+|---|---:|---:|---:|---:|
+| Oct 2–16, the dump | 6,019,875 | 449,648 | 74.69 | 32,383 |
+| Oct 17–19, the crash | 16,547,779 | 955,694 | 57.75 | 369,338 |
+| Oct 20–30, after | 2,976,754 | 134,235 | 45.09 | 104,123 |
+| **Total** | | | | **505,844** |
+
+</Popup>
+
+**Read $1.72M as the upper bound.** In the same weeks Ray Network announced the move from XRAY v1 to a new token, and liquidity leaving the v1 pool may be partly that. The timing, two days after the disclosure with no move in the market, points to the hack, but the chain cannot separate the two. Market value also counts every XRAY v1, the project's own included, and most of it never traded: it is the value at stake, not cash lost.
+
+## How it was resolved
+
+- **The victims were made whole.** The withdrawals the attacker took are missing from `stage1_participants.json` (each victim's `u` holds only their own withdrawals), so the final drop paid each victim their full remaining balance. All 170 received what they earned, short 157 XRAY v1 in all from rounding.
+- **The project carried the loss.** The stolen XRAY v1, sold on Minswap, stayed backed by the Stage 1 swap reserve, and the loss was covered at the genesis split, out of the Stage 1 allocation. The Stage 1 wallets paid out 5,571,139 XRAY v1 more than participants received: the theft and 17,026 paid to 10 addresses that were not participants.
+- **Restitution is still due.** RayStake offered the attacker 20% to return the rest and announced a "wanted" campaign with a 10,000 ADA reward (U.Today, 2022-10-15). Nothing has been returned: 285,220 ADA of the proceeds is still on the attacker's two wallets. Leads to the attacker are below.
+
+<Popup title="The victims' Stage 1 accounts">
+
+| | XRAY |
+|---|---:|
+| Earned | 19,711,553 |
+| Withdrawn by the victims themselves | 11,768,989 |
+| Stolen | 5,554,113 |
+| Dropped to the victims | 7,942,407 |
+| Received by the victims (own withdrawals + drop) | 19,711,396 |
+
+</Popup>
+
+<Popup title="Effect on the Stage 1 totals">
+
+| | XRAY |
+|---|---:|
+| Earned by participants (`stage1_participants.json`) | 183,777,555 |
+| Received by participants: withdrawn 91,213,128 + dropped 92,561,044 | 183,774,172 |
+| Stolen in this hack | 5,554,113 |
+| Paid by the Stage 1 payout wallet to 10 non-participant addresses | 17,026 |
+| **Paid out by the Stage 1 wallets in all** | **189,345,311** |
+
+</Popup>
+
+## Bounty
+
+A bounty of 10,000 ADA is paid for information or research that leads to restitution of the stolen funds. The leads so far are under Leads to the attacker.
+
+<Bounty />
+
+## Following the money
+
+From the victims' addresses to two collection wallets, through Minswap into ADA, and on to exchanges; then back to the wallet that paid for the attack, and to where its own money came from. The [fund flow map](https://incidents.xraynetwork.io/2022-10-stage1-withdrawal-hack/fund-flow-map.html) draws the first part.
+
+### The attacker's wallets
+
+- **Payment key (credential):** `05799c123d1947573ab793489cb840bd06408b2c63e7c6083c640a96`
+- **Addresses built with it:** 170, one per victim (in the Victims table, under Who was affected)
+- **Collection wallet 1:** `addr1qx9tk5p6djdpvqs7jz7h6nna0h8muqg2vad2mwkgx9302zkujzs5x4mfpp7cm4mlzzatfh7em7fer7vsxfn5fvxqyeysakqz0t`: received 4,137,198
+- **Collection wallet 2:** `addr1q826f7ct02yddvjgkas3rluj7ypx46tq00z3e4fp67p9qx2qlrv0ldu552q3tlrdy9flytth9kmwv3rvf39s8fdzx4xqd05e0z`: received 1,416,915
+- **Exit:** both wallets sent all 5,554,113 to the Minswap order contract `addr1wxn9efv2f6w82hagxqtn62ju4m293tqvw0uhmdl64ch8uwc0h43gt` (CIP-20 message "Minswap: Swap Exact In Order"), October 2022; their other transactions also carry MuesliSwap order messages
+- **Holdings now:** none of either XRAY token on the payment key or the two wallets; 272,905 ADA on wallet 1 and 12,315 ADA on wallet 2, neither stake key registered (not staked)
+- **Official v1 → v2 swap:** not used
+
+The attacker started moving tokens to the collection wallets at 2022-10-02 18:49 UTC, 46 minutes after the first theft.
+
+<Popup title="Transfers to the collection wallets">
+
+| Time | Transaction | To | XRAY |
+|---|---|---|---:|
+| 2022-10-02 18:49 UTC | `85484a97ac2c7e9cb1bdbf97bf8b5e7e5f5869faf213b0787a070c381b73f83b` | wallet 2, `addr1q826f7ct02yd…` | 415,940 |
+| 2022-10-03 05:17 UTC | `8328b9875bc48998bafb8caf8fa3840771ceb732dabf720c62fc8e04c4a2a0ce` | wallet 2, `addr1q826f7ct02yd…` | 244,414 |
+| 2022-10-03 06:22 UTC | `f617360fa5a278c5515e6fbf0973e90964e4d8b3effd58e27e511afd38aa433f` | wallet 2, `addr1q826f7ct02yd…` | 213,266 |
+| 2022-10-03 08:36 UTC | `160bacf4a979af329742dc4c3abd086f178cb92fa9d0976e921672c76f96a0a8` | wallet 2, `addr1q826f7ct02yd…` | 543,295 |
+| 2022-10-08 06:11 UTC | `f4763c7f2383cbf867b41c405450be94adcc0fa58cbae1c3c8139db0564727a5` | wallet 1, `addr1qx9tk5p6djdp…` | 4,137,198 |
+
+</Popup>
+
+### The sale
+
+The attacker sold all 5,554,113 XRAY v1 in five Minswap orders, each filled by the Minswap batcher within a minute or two, into the XRAY v1/ADA pool (pool NFT `0be55d262b29f564998ff81efe21bdc0022621c12f15af08d0f2ddb1.b949e41cc27351bd18d8f4a42409175152ab966838ea0576dd5b396278fb6b70`). Prices are the pool's ADA per XRAY v1, in milli-ADA (mADA), read from the pool UTxO before and after each fill.
+
+<Popup title="The attacker's Minswap sales">
+
+| Fill (UTC) | Order | Fill | XRAY v1 sold | ADA received | Avg price | Pool price before → after |
+|---|---|---|---:|---:|---:|---|
+| 2022-10-02 19:02 | `d89a5f7425c50647738d402f0454c6c4d05abaa5f7a6eca4b3c0d6ba8f8a0c69` | `b228d5f6a47025fbd73a3a4273cf6b340727f839f627ee80f4e870e7fd7e66ab` | 415,940 | 32,169.84 | 77.34 | 78.65 → 76.51 (−2.7%) |
+| 2022-10-03 05:19 | `1c2da51407ce8833b62db87e5d68372db954969a860470e4016040b9bff9eaa6` | `926b330b1d15d6246ac61ed38590c789cee1189cd4d50418f57b0a798e9fd380` | 244,414 | 19,740.16 | 80.43 | 81.65 → 80.35 (−1.6%) |
+| 2022-10-03 06:24 | `fe213d5cd3fa17d3336e7bd952d60f6dca7c05c5cc1f2ec4a1dc202c6bdc96db` | `3d51b86cd216ccf36457782f7b5241929a5ca7457bb557826b16e037b2d48051` | 213,266 | 17,005.99 | 79.74 | 80.53 → 79.42 (−1.4%) |
+| 2022-10-03 08:38 | `a234d696cf18aff6c39ad4164ab3c97f54b5bae3506e3c89d17cf02b4843f387` | `366f3e394bed21a205bca064ea90f496dc913263e79b35fc8d90362c6040536b` | 543,295 | 42,447.89 | 78.13 | 79.75 → 77.00 (−3.5%) |
+| 2022-10-08 06:18 | `7ca09642799711957ce98c153f86a4ed2f18ebd54e6cea91dac4a3b95e6b5676` | `9c0a1e11b2a645baf41543c52b4607ab8d553eca87b004d86c90f66c950bde5c` | 4,137,198 | 285,609.09 | 69.03 | 78.11 → 61.36 (−21.4%) |
+| **Total** | | | **5,554,113** | **396,972.97** | **71.47** | |
+
+</Popup>
+
+The 2022-10-03 05:19 fill carried one other, small order (about 1,010 XRAY v1) in the same batch; its pool prices include it. The other four fills held only the attacker's order.
+
+Also on 2022-10-08 the attacker sold 112 XDIAMOND on SundaeSwap (order `73bcc4e0379478971565bb3336c3cffd2af69b42f3702ab9f2d335b478de959a`, fill `16279a3259d808df23c75ac0846ef48d5775f460fd7f6a79945f870f63561ad8`) for 15,283.99 ADA, bringing the proceeds to **412,256.96 ADA**, about $170,000 at the time (ADA around $0.42; the dollar rate is not from the chain).
+
+- The four sales of 2–3 October (1,416,915 XRAY v1) cost the price about 6% by the end of 3 October, and it was back near 79 by 6 October.
+- The single sale of 8 October (4,137,198) moved the price 21.4% in one fill. Arbitrage bought half of that back the same day, and the price was near its pre-hack level by 16 October, eight days later.
+- Selling into a pool of about 2.5M ADA cost the attacker about 12% in slippage on the large order: 69.0 mADA received against 78.1 mADA spot.
+- The later fall, to about 42 mADA on 17–19 October and about 30 mADA in November, was not the attacker, who held no XRAY v1 by then (see Damage). Over that period liquidity left the v1 pool, from about 2.5M ADA to about 40k ADA by late November.
+
+<Popup title="Daily price of XRAY v1 on Minswap" note="Prices in mADA per XRAY v1.">
+
+| Day (UTC) | Open | Close | Low | Pool at close (ADA / XRAY v1) | |
+|---|---:|---:|---:|---|---|
+| 2022-09-26 – 10-01 | 79–81 | 79–81 | 78.0 | about 2.37M / 29.6M | before the hack |
+| 2022-10-02 | 79.99 | 80.01 | 76.51 | 2,397,440 / 29,963,178 | first sale |
+| 2022-10-03 | 80.01 | 75.37 | 73.79 | 2,237,245 / 29,684,753 | three sales |
+| 2022-10-04 | 75.39 | 75.43 | 75.39 | 2,245,525 / 29,770,822 | |
+| 2022-10-06 | 76.30 | 78.95 | 76.19 | 2,498,924 / 31,651,040 | recovered |
+| 2022-10-07 | 78.95 | 78.30 | 78.28 | 2,516,042 / 32,134,013 | |
+| 2022-10-08 | 78.30 | 68.64 | 61.36 | 2,278,898 / 33,200,735 | the 4.14M sale; bought back to 68.6 the same day |
+| 2022-10-11 | 67.64 | 67.68 | 67.59 | 2,297,045 / 33,939,161 | |
+| 2022-10-13 | 70.30 | 70.97 | 69.93 | 2,465,446 / 34,739,999 | |
+| 2022-10-16 | 74.31 | 76.56 | 74.31 | 2,593,366 / 33,873,312 | close to the pre-hack level |
+
+</Popup>
+
+### Where the ADA went
+
+Each transaction of the two collection wallets, sorted into DEX trades, exchange deposits and the rest. Amounts include fees.
+
+<Popup title="Every ADA of the proceeds" note="Amounts include fees.">
+
+| | Collection wallet 1 | Collection wallet 2 | Total |
+|---|---:|---:|---:|
+| Minswap sale of XRAY v1 | 285,609.09 | 111,363.87 | 396,972.96 |
+| SundaeSwap sale of 112 XDIAMOND | 15,283.99 | | 15,283.99 |
+| MuesliSwap, MILK trading (net) | −13.30 | −41,215.33 | −41,228.63 |
+| Exchange deposits | −28,200.67 (B, C) | −56,401.22 (A, D, E) | −84,601.89 |
+| Other: attacker's address (865), NFT-backed loan (300), fees, ADA carried with tokens | +226.15 | −1,432.17 | −1,206.02 |
+| **Held on 2026-12-07** | **272,905.26** | **12,315.15** | **285,220.41** |
+
+</Popup>
+
+Exchanges A–E are the busy wallets in the table "Sent to exchange deposit addresses", below: A `addr1vy4nmtfc4jff…`, B `Ae2tdPwUPEZFSi1c…`, C `addr1v8px4syex8e0…`, D `addr1qx4u7hdscemj…`, E `DdzFFzCqrhsgZRJC…`.
+
+**Still on the attacker's wallets.** Neither stake key is registered, so the ADA is not staked. The only activity after August 2023 is incoming airdrop tokens.
+
+<Popup title="ADA on the attacker's wallets">
+
+| Wallet | ADA |
+|---|---:|
+| Collection wallet 1, `addr1qx9tk5p6djdpvqs7jz7h6nna0h8muqg2vad2mwkgx9302zkujzs5x4mfpp7cm4mlzzatfh7em7fer7vsxfn5fvxqyeysakqz0t` | 272,905.26 |
+| Collection wallet 2, `addr1q826f7ct02yddvjgkas3rluj7ypx46tq00z3e4fp67p9qx2qlrv0ldu552q3tlrdy9flytth9kmwv3rvf39s8fdzx4xqd05e0z` | 12,315.15 |
+| **Total** | **285,220.41** |
+
+</Popup>
+
+**Sent to exchanges.** Each payment went to a deposit address that was swept within minutes, together with other deposits, into a high-volume wallet, as exchanges do. Explorer labels could not be read automatically (cexplorer.io and cardanoscan.io refuse automated requests), so the exchanges are not yet named; the busy wallets below can be looked up in an explorer by hand.
+
+<Popup title="Sent to exchange deposit addresses">
+
+| Date (UTC) | Transaction | ADA | Deposit address | Swept into |
+|---|---|---:|---|---|
+| 2023-01-14 01:22 | `1acfbc0df45b3943578404bcbc3dca42b58e52e4bbad879322882a8608a42a59` | 5,000 | `DdzFFzCqrhsqDAXYPQkVx2CA1f9cJrYzLjZDXnZobPeoqaQKAZH92rtYverhXJjHvDKSLLLKGb6hNjRy8LXpKjFYHD71SseNfCnzHjwE` | `addr1vy4nmtfc4jfftgqg369hs2ku6kvcncgzhkemq6mh0u3zgpslf59wr` (sweep `66cfb71358cf45a22a84aa56ba240f0e056fc9a12799a683fbff3406bd5c3ae1`, 36 inputs) |
+| 2023-01-14 01:45 | `7af891e6d5c13aa84b2dc21edebdf5306d041207e0ba74bcef52d38fd262f376` | 4,900 | the same | the same |
+| 2023-05-08 05:12 | `ad291d43db15f39f8a600d46f2a33da8ae9b563de34041fc94b2bd31319ca158` | 10,000 | `Ae2tdPwUPEYw8us9wM3USSTRJQmnLHSBCQJxP19R6Axo1RNXQoX6yu6xY3j` | `Ae2tdPwUPEZFSi1cTyL1ZL6bgixhc2vSy5heg6Zg9uP7PpumkAJ82Qprt8b` (sweep `64544fd414949d55f6decba42d32f1d4636415ecadfddb817a88857f5286943d`, 6 inputs) |
+| 2023-05-08 05:21 | `2936519b2292f288c64f1407c445b33c08806c0f1c89a2136f0d2559397908ed` | 11,000 | `Ae2tdPwUPEZH1D8pC6CJs6vMKG1EretuC1rnXbZ4z97gEuKcgRLvdTbGXDu` | the same sweep |
+| 2023-05-08 05:36 | `6114455f852f5a202585ab9e920c1ab2d0d694fff86855edd6ef244b98b2827a` | 200 | `addr1vyda9t8rf983fn67c0r39pwr5vcw8kuegtqjs3z8khj0qlqfgrv5y` | `addr1v8px4syex8e07e6c2ucfheh27t2tcxxjm5el22g0cw32m5g77jc7x` (sweep `e1f292c7ac44902b351561d22bac604834c0634748721e7b7484a58706e571fd`) |
+| 2023-05-08 06:17 | `bbfae030fc77ff8943b71dca92b88ca574d6eeb240238399bfa529b17bf13271` | 7,000 | `addr1v8hnupzg54x5l2n0syecvlg532wsd92x4afvc2y6cmcrsygn4lj2t` | `addr1v8px4syex8e07e6c2ucfheh27t2tcxxjm5el22g0cw32m5g77jc7x` |
+| 2023-06-06 00:34 | `89f50f19d6513b01f578b0b6b43b83f65711908e37290ca86fa7be74b86db827` | 10,000 | `addr1q80mddpe4kjjl0zxvlwl7lf3xvk3eqtrtc6z6d6y8n9py24reglaychcrl72cqfqf0z6zjrv3wn9sa8ww7xx0pp3vhkqfkv5p3` | `addr1qx4u7hdscemj24kutjr04ap8udpmx7mwxwf2xvqv0wd4upjftzy2k3hrpxxu5r9x9mfez2yaagt0w9jzdak4d3w8ppwsh5uf2r` (sweep `5961380599108670346fb5e1420377a66f4a994c4ffd5814cfddb4c3c685bd33`) |
+| 2023-07-11 04:44 | `f3438ba80ae9e8663064189ebc82f73b5a38df96c6caa25c3dfcb5376855701e` | 10,000 | `addr1q9t64k9m7vgjh7uwtdmhftwdr0z42drnxpnx9mgkdqjxft6fa3n6pp92uccqljque9sx0xpue25zyh49rxhc2yghzulqztaej9` | `DdzFFzCqrhsgZRJCdcdsAVXKMLdi24D4s3qV2b2AzxfC3Hd9p35SQKN8cMeWRpixEoaiuYHntUfEyQ9NPcroW749jj9ib54hq8xiYMFP` (sweep `0dadcc482a001fa6508007fa3879b0bf9fb4a11dfd9f845a6344b6dfbb9b5768`) |
+| 2023-07-12 17:42 | `8dadfd618851d758ea872a5382d21f7971ac663747a96cde61ebc7d538c4c531` | 10,000 | `addr1q8m24uqnvq5ldw4szelmzd7nwmpr23hh2lejzt9pw30u8dzwk3q0lrmhfyqeeny6ehpzagv602ssglrkgfujf5y3lvcqpv0l7u` | `addr1qx4u7hdscemj24kutjr04ap8udpmx7mwxwf2xvqv0wd4upjftzy2k3hrpxxu5r9x9mfez2yaagt0w9jzdak4d3w8ppwsh5uf2r` |
+| 2023-07-12 20:07 | `8e2e60525f87c45b84d32e20029fdb3829927b3399774132245c90470805618f` | 10,000 | `addr1q9pv8x6kxl6ngjm99dauqamtlynx2l9vpcv9x7r98gg78pu27pvpqy9zudagakdmvmlt4j07c9kx99eq52n9nuqx6qlspqjzj4` | `addr1qx4u7hdscemj24kutjr04ap8udpmx7mwxwf2xvqv0wd4upjftzy2k3hrpxxu5r9x9mfez2yaagt0w9jzdak4d3w8ppwsh5uf2r` |
+| 2023-07-19 16:54 | `e1171f3ced99196f2fbdfa1fca002c69e3854aafd08f80f647ca13a01ef84a7f` | 6,500 | `addr1qy9kx5wng46er6c82gg3txmatn0863vtem7yz0q6807xectdmv3uccxq8vdq30wylz5dp6j7kq4wuw6v562897p2ja2s9m9274` | `DdzFFzCqrhsgZRJCdcdsAVXKMLdi24D4s3qV2b2AzxfC3Hd9p35SQKN8cMeWRpixEoaiuYHntUfEyQ9NPcroW749jj9ib54hq8xiYMFP` |
+| **Total** | | **84,600** | | |
+
+</Popup>
+
+- The first deposit address, `DdzFFzCqrhsqDAXY…`, is a long-lived Byron address: about 1,000 transactions from September 2021 to August 2023, many different senders, swept in batches of 36–72 inputs. It looks like an exchange's (or a swap service's) deposit address rather than the attacker's own wallet.
+- Every other deposit address was used exactly once: one deposit in, one sweep out.
+
+**Other uses.**
+
+- **MuesliSwap, July–August 2023:** about 69,500 ADA placed in buy orders for MILK at the MuesliSwap order contract `addr1zyq0kyrml023kwjk8zr86d5gaxrt5w8lxnah8r6m6s4jp4g3r6dxnzml343sx8jweqn4vn3fz2kj8kgu9czghx0jrsyqqktyhv` (for example 52,893.68 ADA in `0d75fd440d14891af76e1318c3d7ace84feac2b2aa4985131d4ce4f13065da50`), and about 28,300 ADA back from sales and cancelled orders: a net loss of 41,228.63 ADA with fees. 1,751 MILK is left on collection wallet 2. The wallet also claimed an OPT airdrop.
+- **Loan against an NFT, 2022-10-06:** not a purchase. Collection wallet 2 lent 300 ADA (`6c5416d1682e566d58e7cdb0046f97c8161e5a3a4d9dfffc429589d4d86fd9e0`) to the owner of the NFT `AdaIdiot3477` at `addr1q82qjpmf4kgse5kxwfztjqverx0m0622qmkt6xwyxekcxr32d3jczuj49z93a2zz8ehcyl44n9em7y7fvxhu74gkhqys7yt9v8`, at 25% for 240 hours, through a peer-to-peer NFT lending contract (metadata label 7: OWNER, LENDER, AMOUNT, RATE, HOURS, END_LOAN). The NFT went into the contract `addr1wxzqzlncct5g0686c07lyuq3q3j2a0t8l88uwdznw99k9asz6z0hq` as collateral and is still there: the loan was never repaid and the attacker never claimed the NFT, so it never reached any attacker wallet. The borrower is a counterparty of the protocol, not a lead to the attacker.
+- **Payment-key wallet:** 865 ADA in all sent from the collection wallets to the attacker's enterprise address `addr1vyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49skrcy4p` (65 on 2022-10-03, 400 twice on 2022-10-07).
+- **A message to the attacker, 2022-10-07:** transaction `31d130680609cb0cbcb0d2e2208cd4c9f03b90dca547d2cdb3cf8d7a7c2beffb` sent 1 ADA with the CIP-20 message "how did you find addresses to so many different staking keys? You're welcome for the 35k xray".
+
+### The funder
+
+The attacker's first ADA came from `addr1q96s9gj43audldq4vthdy8ngucc959n0qsyugjg9qs44mxe0le4y6uzg7wkmr4hjlrm2qds4nkdt7m2nhsdtpk656vtscclm5d`, minutes before the first theft.
+
+<Popup title="How the funder set the attacker up">
+
+| Time (UTC) | Transaction | What happened |
+|---|---|---|
+| 2022-10-02 17:43 | `d43a77d14fd4f2de80273fd15956732b814c8aafed15af93a99783b742b46bc0` | This wallet sent 5 ADA to the attacker's enterprise address `addr1vyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49skrcy4p`: that address's first ADA |
+| 2022-10-02 17:54 | `f7b752b59592cd45c09158257d9522a07e153508ff8257bbf9aae5dc630589e6` | The attacker sent 4.5 ADA of it to the first victim's address (`addr1qyzhn8qj85v5w4e6k7f5389cgz7svsyt933703sg83jq49s22kgmr5eam3vce53pgn9f683hzskvm6v8tvmrw098qp2sp5k8n2`, the attacker's payment key on that victim's stake key) |
+| 2022-10-02 18:03 | `89bfffa1034dfde57dece4787a44b70f64a441c0e40917738cea636f1175dec8` | First theft, to that address |
+| 2022-10-02 18:19 | `3e358c83ea49d9362c3c361952eba643d25eb7b60d1d8c197037062675641083` | This wallet sent 17.83 ADA more; the attacker used it to set up the next victims' addresses |
+
+</Popup>
+
+What the wallet is:
+
+- **A large, long-lived wallet.** Staking since 2021-07-17, it received 5,265,581.70 ADA on 2021-07-29 (`e8a23d091c0386f609d149e18ed240461b26d138a9b906c998fd15f227a8a719`, from `addr1q9ywseemgh60rn6epdcstcc2t2mrwxq4p4juasef6p57l9mg85rhj9cccvelv74u9ympk02f6k3keez5mjhg0zm6szysx03d40`, the source wallet), and has earned 548,340 ADA in staking rewards. The U.Today article's "4,600,000 ADA on the hacker's address" fits this wallet, not the collection wallets, so Ray Network likely found the same link in 2022.
+- **Still controlled.** It delegated its vote to a DRep in May 2025 (which needs the stake key's signature), and its last transaction is from 2026-10-13. It now holds 28.68 ADA (6.54 plus 22.14 in unclaimed rewards), delegated to `pool1zytydvyy3qztrs8l2xyggvkfcjctp23m2hc3aj7sudnzgny79cg` and `drep1y29h2q6cst2pvkl2sqqvf5ljcy36uv7pmy482xnczddzgqshus24w`. Where its ADA went is below.
+- **It prepared the 5 ADA.** The 5 ADA it sent the attacker was a coin of exactly 5 ADA that it created itself on 2022-09-23 20:24, nine days before the theft (`bd054ec521d01c4fd2543486d281f4fbe3b080f14ccc83d6f67f4fa2713107f3`, splitting 424.30 ADA into 208.47, 104.33, 104.33 and 5).
+- **Its own exchange deposit address.** `DdzFFzCqrht1Y3k49x2yLjqvUZawq7TByvQZ6M16uKLmnHZfzW5Mcmoxgy5gqna92Ku4VcUChCFZENssip57GM3u1d1AvGhN3FExrq4e` has 22 transactions, and its only senders are this wallet (12) and `addr1q9zz2ry98rnfu0439ujv7ewjhwzpzmkvkgxkffne6x2khqyffz62s78cfzqqfsf5e3s57dzsz8n4g4ps7f067gxy6fvsgs4ae5`, the origin wallet that passed the funder its money (see "Where the funder's money came from"), which made the address's first deposit on 2020-10-23. It received about 600,000 ADA in March 2022 and 13,200 ADA on 2022-10-04 (`f18a210b61a7d60ff78ab7015d26d55271a186a6222090a98a9199a8307dc196`), two days after the first theft. The exchange behind it can name the account holder.
+
+### The HOSKY rehearsal
+
+The funder's payment key `7502a2558f78dfb41562eed21e68e6305a166f0409c44905042b5d9b` ran the same trick on HOSKY rewards in the four weeks before the XRAY theft. HOSKY's claim service appears to pay by stake key: an address sends 2 ADA to the claim address `addr1vyjdya9lmyfmysdgej3qc6thwat33lwm3umk8uwnvhy9g3gzvd2jp`, and the payer `addr1vyjcjxd32xg3tvy6wkxwssvwqft8a7z6l0h9g936hcdjaysxgfyjn` sends that address the HOSKY due to its stake key.
+
+- Between 2022-09-08 and 2022-10-03 the funder's payment key was paired with 23 stake keys besides its own, in addresses like `addr1q96s9gj43audldq4vthdy8ngucc959n0qsyugjg9qs44mx6hgzsx5ecje97h5s6c82feytfftd3w3h988saw9fn5uk0sv8y9wk` (its payment key on another wallet's stake key). Only the funder could spend from them.
+- From those addresses it sent claim requests, and the payer sent back the rewards of 19 of those stake keys: **532,264,949,286 HOSKY** in all, plus 30,894,123,436 HOSKY on its own stake key. The largest single take, 171 billion, was paid to `addr1q96s9gj43audldq4vthdy8ngucc959n0qsyugjg9qs44mxeu3trtajupchsmg79qa0ryfl3qyefcp6vphq0rf9xlhrfq4msh0q`.
+- On 2022-09-18 16:43 it seeded seven of these addresses with 20 ADA each in one transaction (`2747b1819ebb421e81b38f0aee83ca125ca13c72d1d19ad4c6124d770cdd33a4`). Six minutes later it spent one of them (`ddd9428b9ae817d74a0eb9c1deeb29cd71a33b8b4a756ab1bd90f69adb426552`): 2 ADA as a claim request, and the 17.83 ADA change back to itself. That 17.83 ADA coin is the one it gave the attacker on 2022-10-02.
+- The owners of these stake keys did nothing: the stake key in an address needs no signature. The wallet behind the stake key of the example address above, for example, is unrelated and holds 4,657,050 ADA. They are victims of the HOSKY claims, not leads.
+- The XRAY theft used a different payment key, but the method is the same and the funder paid for it. The paired addresses were last used on 2022-10-03, the day after the first XRAY theft.
+
+This makes it likely that the funder's owner ran the XRAY attack, or worked with whoever did. It is still not proof: the chain shows keys, not people.
+
+### Where the funder's ADA went
+
+Traced on 2026-12-07 across all 79 addresses and 478 transactions of the stake key. Amounts are the wallet's own net ADA in each transaction, so DEX batches it took part in don't count as sends. Exchanges first, then the rest.
+
+<Popup title="Where the funder's ADA went">
+
+| When | To | ADA | Txs | What it is |
+|---|---|---:|---:|---|
+| 2025-04-10 | `addr1vxs0q95vpujec8gexv0fwjzcc887hp4gmrnatpr3ncd5peqydad6e`, then `addr1q9frvl4a0wgmk4e28gu4asyqrd6ezd3wn3e2wdq4h3hn73zjxelt67u3hdtj5w3etmqgqxm4jymza8rj5u6pt0r08azq3pf2u9` | 4,490,319.61 | 1 | Custodial wallet; below |
+| 2022-03-30 → 10-04 | `DdzFFzCqrht1Y3k49x2yLjqvUZawq7TByvQZ6M16uKLmnHZfzW5Mcmoxgy5gqna92Ku4VcUChCFZENssip57GM3u1d1AvGhN3FExrq4e` | 680,670 | 10 | Exchange deposit, the funder's: reused 2020–2022, paid only by the funder (10) and the origin wallet `addr1q9zz2ry98rnf…` (1); see above |
+| 2021-09-20 → 11-20 | `addr1q82hezw6u990…` (17), `addr1q862jq32l08z…` (3) | 630,606 | 20 | Busy wallet, 4,601 addresses and 1,000+ transactions, 4.25 ADA now: likely an exchange |
+| 2022-03-24 | `DdzFFzCqrht7akZhKA23EpxdmFxgrWSWWF7hL6nN4gSkyLSSb7xu3RMDZkbWVcpqEtXU3c5UwWPgfs4uG8fhKf8CcoZEthEuAacGrehQ` | 300,000 | 1 | Exchange deposit, the funder's: used once, paid only by the funder |
+| 2022-10-09 → 2023-05-10 | `DdzFFzCqrhsf8eGgsadnEstZDqEJLvv8LmAFwrX9MyqbawL5Lb2V87DKYLBQAeovKuqWgr5TEX7LDKFt9R1uUfSyBVGqZK51rpczXrnK` | 112,260 | 11 | The circle's own account at exchange A: deposit address since May 2020, paid almost only by the funder, the origin wallet (`addr1q9vc4davq7fx…`) and the source wallet (see below); swept into `addr1vy4nmtfc…`, exchange A |
+| 2024-02-23 → 24 | `addr1z8e0ypq3y0r2…` | 400,000 | 3 | Not a transfer: an order in the public sale of Butane's BTN token (the sale contract, script `f2f2041123c6…`). The sale filled 78,103.55 ADA of it at 0.9 ADA a BTN, for 86,781.72 BTN, and returned the other 321,896.45 ADA on 2024-02-24, to the funder's own key used as both payment and stake key; it gathered both back on 2024-02-25 |
+| 2022-01-17 → 27 | `addr1qyers2t8t4pu…` | 100,007 | 3 | Not traced further |
+
+</Popup>
+
+What came in: 5,276,069.60 ADA from the source wallet (most of it from `addr1q9ywseemgh60rn6epdcstcc2t2mrwxq4p4juasef6p57l9mg85rhj9cccvelv74u9ympk02f6k3keez5mjhg0zm6szysx03d40`) in four transactions, July–November 2021; 548,340 ADA in staking rewards; about 900,000 ADA in three exchange withdrawals of about 300,000 each (2022-03-25, 03-31 and 04-05), each a few days after a 300,000 ADA deposit; and the 321,896.45 ADA the BTN sale returned. The rest is DEX trading in 2024–2025 with a small net.
+
+**The final move.** On 2025-04-10 02:08 the wallet gathered 208 inputs into one output of 4,490,319.61 ADA (`5fb0b97926f85c5df2b7deb91bf32fe3de48cf340955af0283d049bfbc830c9a`). It went to the enterprise address `addr1vxs0q95vpujec8gexv0fwjzcc887hp4gmrnatpr3ncd5peqydad6e`, which had carried the test payments (23,400 ADA on 2024-05-15, 1,500 on 2025-01-10, 10 earlier that morning) and passed it on in full a minute later (`008d925bf7db6b7dcb15e3f7163298b3441e80f87b44608138ad8012697a926c`). Six minutes after that (`f0143773b93ce953d6de809fe46eb97d3a217dc1c551805446704c96216c3252`), 14,790 ADA of it went to `addr1qyu46dfer8mhs5yfqth9s90vkm505m2ns0fk092mtpy2cemwn5gac4shwjcu93420w38yxjrrlu3zk4lh0vnyyljwdgss6emcu` and 4,475,529.27 stayed as change. The receiving address `addr1q9frvl4a0wgmk4e28gu4asyqrd6ezd3wn3e2wdq4h3hn73zjxelt67u3hdtj5w3etmqgqxm4jymza8rj5u6pt0r08azq3pf2u9` has more than 13,000 transactions since mid-2024 alone, is not staked and holds 21,916 ADA now: an exchange or custodial hot wallet where customers' funds mix, so the trail ends there. Its operator can say whose account was credited.
+
+### Where the funder's money came from
+
+Traced back on 2026-12-07 from the source wallet `addr1q9ywseemgh60rn6epdcstcc2t2mrwxq4p4juasef6p57l9mg85rhj9cccvelv74u9ympk02f6k3keez5mjhg0zm6szysx03d40`, as far as the chain goes. The same pile of ADA can be followed from January 2018 to the funder, held by one circle the whole time; before that it sits in wallets that behave like exchanges. A map of it is in the [funder origin map](https://incidents.xraynetwork.io/2022-10-stage1-withdrawal-hack/funder-origin-map.html).
+
+<Popup title="From 2017 to the funder">
+
+| When | From | To | ADA | What happened |
+|---|---|---|---:|---|
+| 2017-10-20 | `DdzFFzCqrht65VXV…` | `DdzFFzCqrhtBbwr1…` | 15,343,198 | A big 2017 wallet (a reused deposit address with deposits from many senders since launch day, swept in 25–43-input batches: likely an exchange) pays a payout wallet |
+| 2017-10 → 2018-01 | `DdzFFzCqrhtBbwr1…` | many | | The payout wallet makes about 136 payments, one at a time: likely an exchange paying withdrawals |
+| 2018-01-19 | `DdzFFzCqrhtBbwr1…` chain | `DdzFFzCqrht3SnUT…` | 3,606,529 | Its whole remaining balance goes to the circle's first wallet, a Daedalus wallet |
+| 2018-01 → 06 | six other payers | the Daedalus wallet | 1,621,566 | Six more payments; together 5,228,095 in seven addresses |
+| 2019-05-31 | the Daedalus wallet | `Ae2tdPwUPEZNDFpi…` | 5,228,095 | The whole wallet moves to Yoroi in one transaction (Yoroi's transfer from Daedalus) |
+| 2019-05-31 → 09-21 | `Ae2tdPwUPEZNDFpi…` → `Ae2tdPwUPEZCUUhb…` | `Ae2tdPwUPEZFL6Kb…` | 5,218,289 | Moved between its own addresses, then held |
+| 2020-05-31 | `Ae2tdPwUPEZFL6Kb…` | `DdzFFzCqrhsf8eGg…` | 2,000,000 + 1,218,291 | Into the circle's account at exchange A (the second part through `Ae2tdPwUPEYz42nY…` and `Ae2tdPwUPEYvqVS8…`); 2,000,000 more went to a deposit address at another exchange |
+| 2020-06-04 | exchange B | `DdzFFzCqrhsf8eGg…` | 884,223 | A withdrawal from another exchange into the same account |
+| 2020-06-13 | exchange A | `Ae2tdPwUPEZ3oHtp…` | 4,681,262 | Withdrawn from the account to a Yoroi address |
+| 2020-08-02 | `Ae2tdPwUPEZ3oHtp…` | `addr1qyzmge83xxt2…` | 4,681,261 | Into the origin wallet (32 addresses, its first transaction) |
+| 2020-08-07 → 13 | exchange payouts | the origin wallet | 352,911 | In, then 352,911 deposited into the account and 352,910 withdrawn the same day |
+| 2021-01-07 | the origin wallet | `DdzFFzCqrhsf8eGg…` | 5,136,314 | Its whole balance into the account; 5,136,313 withdrawn back to it two hours later |
+| 2021-01-28 → 31 | the origin wallet | the source wallet | 5,146,370 | Moved to the source, back, and to the source again |
+| 2021-07-29 | the source wallet | the funder | 5,265,582 | After six months of staking (CAPEX pool, like the origin wallet) |
+
+</Popup>
+
+What it shows:
+
+- **Not fresh from an exchange.** The funder's ADA was held by the same circle from January 2018 to July 2021, moving whole between its own wallets. Before 2018 it sits in wallets that behave like exchanges, where the trail ends.
+- **The circle's exchange account is at exchange A.** `DdzFFzCqrhsf8eGg…` has 18 deposits, almost all from the circle (the origin wallet, the source wallet and, from October 2022, the funder). In 2020 it was swept into the same hot wallets that paid the circle's withdrawals of 2020-06-13 and 2020-08-13; from October 2022 it is swept into `addr1vy4nmtfc4jfftgqg369hs2ku6kvcncgzhkemq6mh0u3zgpslf59wr`. That is exchange A, where the attacker's collection wallet 2 deposited 9,900 ADA in January 2023 (through a different deposit address).
+- **The origin wallet made the first payment into the funder's own deposit address** (`DdzFFzCqrht1Y3k4…`, 3,000 ADA on 2020-10-23), before the funder wallet existed.
+- **Who to ask.** Exchange A can name the holder of the account behind `DdzFFzCqrhsf8eGg…`, which moved millions of ADA in and out in 2020–2021 and received the funder's deposits in 2022–2023, and can say whether the attacker's 2023 deposit went to the same person.
+
+- **A counting mistake, corrected.** An earlier version of this report called `DdzFFzCqrhsf8eGg…` a shared deposit address with 22 senders. That counted every Byron input address as a separate sender; grouped by wallet, its deposits come almost only from the circle.
+
+Not followed further:
+
+- **The other 2,000,000 ADA of 2020-05-31.** It went from `Ae2tdPwUPEYz42nY…` to `DdzFFzCqrhssUbUPqGtc1y4Kk6DRfMgKXxhLn7tf3UzYHV8LDcVGoJ6KHHN9RVCEduo16yUA5F7RPxZXjmAL3mdEMU8o9idVyEhQUzfn`, a deposit address at another exchange. That exchange swept it on 2020-08-13 (`d967ef82f42a9f31b59e84853d4c2c7ebf08f12b3c395f0a0e5860669683f2a3`) in a 23-input batch that also paid 1,750,200 ADA to `addr1q9cl8r89a9arhzscjmdsqz46ehg27crepp07uzv4stjr4apf6t58s77k7mdlsh7amqpvfqtx4hggsflzu7jp6xp3fc8sncm92p`, possibly another wallet of the circle.
+- **The rest of the 2017 wallets.** Before January 2018 the money sits in wallets that behave like exchanges, and of the 2018 payers only the largest (3.61M) was followed.
+
+## Leads to the attacker
+
+The first lead is the funder, under Following the money. The others:
+
+### The attacker's exchange deposits
+
+The 11 deposits of 2023 (84,600 ADA, in the table "Sent to exchange deposit addresses", under Following the money) went into five busy wallets. Given the transaction hash, each exchange can name the account that made the deposit.
+
+### The unmoved ADA
+
+285,220 ADA is still on the two collection wallets: `addr1qx9tk5p6djdpvqs7jz7h6nna0h8muqg2vad2mwkgx9302zkujzs5x4mfpp7cm4mlzzatfh7em7fer7vsxfn5fvxqyeysakqz0t` (272,905.26) and `addr1q826f7ct02yddvjgkas3rluj7ypx46tq00z3e4fp67p9qx2qlrv0ldu552q3tlrdy9flytth9kmwv3rvf39s8fdzx4xqd05e0z` (12,315.15). If it moves to an exchange that has been warned, the exchange can freeze it.
+
+### The funder's BTN order
+
+On 23–24 February 2024 the funder put 400,000 ADA into the public sale of Butane's BTN token, run by Flame Labs (Flame Company Laboratory Proprietary Limited, Australia), in three orders: `37569e65309513f2d540902fa32e8ba0559f54f3575be223e4bd7515944105f3` (200,000), `3da0c186b30f689913568eeed16c179372c7815f50ecbc3f695d7376189ac052` and `9a509f0ac7c1407b3c8712ca02eed5f26897fc05292abac29872f26cbc73a38d` (100,000 each). It got 86,781.72 BTN for 78,103.55 ADA and gathered them in its wallet on 2024-02-25 (`789b771e8ed7148ba086a445814ab71000c53540367cf3e9abff99f923a3aa1a`). If the sale's website or registration logged anything about whoever placed these orders (IP addresses, an email, a sign-up), Flame Labs may still have it. The BTN itself leads no further: the funder sold almost all of it through the DexHunter aggregator on 2025-01-01, into the same wallet, and still holds 10.82 BTN. Only one payment of it left: on 2024-03-14 (`38c3d1ae9679e0b9b2214dafa661ed5dbcc760ecaad988b7aa74e0e478fce3f0`) the funder sent 500 BTN, 2,112 ADA and two other tokens to `addr1q8wt209xezya4fshudyxjetdtqnjwwmp2lv3f03de4ugeuhkeltucvx8uqycnrkssk8w09t2sapkymv6w69x7u74hd2qx6zuux`, a wallet not traced further.
+
+### Weaker leads
+
+- The NFT loan of 2022-10-06: the lending protocol's records may hold more on the lender's side.
+- The sender of the message of 2022-10-07, `addr1qyffd3st6pph8xk…`.
+- The MuesliSwap trades of July–August 2023.
+
+### Recommended steps
+
+1. **Identification of the exchanges.** Exchange A is the priority: it holds the circle's account (`DdzFFzCqrhsf8eGg…`, swept into `addr1vy4nmtfc…`) and received the attacker's deposit of January 2023. Further candidates are the custodial wallet `addr1q9frvl4a0wgm…` (4.49M ADA from the funder), the funder's deposit addresses `DdzFFzCqrht1Y3k4…`, `DdzFFzCqrht7akZh…` and `DdzFFzCqrhsf8eGg…`, the busy wallet `addr1q82hezw6u990…`, and the attacker's five busy wallets A–E. These can be identified through explorer labels or by a blockchain analytics firm such as Chainalysis or TRM Labs.
+2. **A criminal complaint.** A cybercrime report to the police, with this report attached, is the usual route to the account holders' identities: exchanges generally disclose them only on a request from law enforcement or a court order.
+3. **Notice to the exchanges' compliance teams.** A notice with the transaction hashes allows the exchanges to flag the accounts concerned and to freeze funds that reach them.
+4. **Disclosure to the HOSKY team.** Its claim records for September 2022 may hold further data on the funder (IP addresses, timing), and 19 of its users lost rewards by the same method.
+5. **A records request to Flame Labs (Butane).** Its BTN sale records may hold data on the funder's three orders of February 2024 (hashes above).
+6. **Monitoring of the wallets.** Alerts on the two collection wallets and the funding wallet would catch a movement of funds in time to notify the receiving exchange.
+7. **Public statements and time limits.** The on-chain evidence links keys, not people, and does not support naming or accusing anyone in public. The limitation periods that apply to a theft of October 2022 should be confirmed with counsel.
+
+## Sources
+
+- **Ray Network's own write-up:** [Franken Attack](https://raynetwork.medium.com/franken-attack-80140b63749f), with the attacker's addresses. The project's tweet: https://twitter.com/RayNetwork/status/1581207621645713408.
+- **[U.Today, 2022-10-15](https://u.today/cardanos-raystake-will-hunt-down-recent-attacker-unless-he-returns-stolen-funds-details):** the same 5,554,113 XRAY and 112 XDIAMOND, sold "for a total of 412,253 ADA on Minswap dex and Sundaeswap" (the chain gives 412,256.96). RayStake offered the attacker 20% to return the rest and announced a "wanted" campaign with a 10,000 ADA reward. The article dates the attacks to "October 3 and October 10"; on chain they ran from 2 to 7 October 2022. It also says the attacker's address held "4,600,000" ADA; neither collection wallet ever held more than about 400,000 ADA, so that figure is not supported by the chain.
+- **[Cardano Forum, 2022-10-19](https://forum.cardano.org/t/about-the-frankenaddress-spoofing-attacks-that-are-possible-on-cardano-how-big-of-a-deal-is-it/109249):** names the technique "frankenaddress" spoofing and notes that services paying the address that last delegated the stake key (which needs a stake-key signature) are not vulnerable.
+- **No other mentions found:** a web search for the attacker's addresses found nothing.
+
+## Method
+
+Compiled on 2026-12-04 from the Cardano chain (Koios, via XRAY/Graph) and [`stage1_participants.json`](https://stats.xraynetwork.io/api/funds/stage1_fund/participants); the price impact, the ADA trail and the public reports were added on 2026-12-05; the funder's full trace, its HOSKY rehearsal, the ADA reconciliation and current balances were added on 2026-12-07. All amounts are whole XRAY v1 unless noted.
+
+### The investigation
+
+- Stage 1 withdrawals were paid in XRAY v1 (policy `ae2a0aa5a24b27d9868c4a73b7c08077ac21baade5eca0fa467a2bbd`) from the payout wallet `addr1q9gfz2dpdvev0yvnph2jgdh5ugwrfq0mnm5gzl972q0gxpvxdtxynggtwq540uzww6p66ezxkwa7w9snynphc36kuqesxk56gx`. All 38,018 of its transactions before 1 November 2022 were read; a payout is an output of a transaction only that wallet funded.
+- Payouts were grouped by the payment credential of the receiving address; one credential paired with several stake keys marks addresses built on other people's stake keys.
+- The attacker's transactions were followed through `credential_txs`, and the collection wallets through `account_txs`.
+- Each victim's own withdrawals and drop were checked against `stage1_participants.json`; both match it for all 170.
+- Each victim's own address is where the final drop was paid: one address for each of the 170, found in the drop wallet's transactions (`addr1qy8fgfs92f3twmn8x0fxr45m94fsuuxv8n80lzqdufn6my5am59ekrrzefssysc57dzegtzyy9wczjjpsm9qhnhus84q6cud42`, 14 November 2022, paid in the new XRAY), each amount matching the victim's drop. A stake key can hold many addresses, and the attack shows it can hold addresses its owner does not control, so the stake key alone does not name the victim's wallet. The attacker's two collection wallets have one address each.
+- The sale was read from the fill transactions of the attacker's Minswap orders: the pool UTxO spent and the one created give the reserves before and after each fill. The daily prices come from every transaction of the pool NFT from 18 September to 22 November 2022 (`asset_txs`, 2,650 transactions).
+- The ADA trail follows every transaction of the two collection wallets (`account_txs`, 84 transactions) and, one hop further, each receiving address (`address_txs`): how many transactions it has and where its funds went next. Current balances are from `account_info`.
+- The funder was traced on 2026-12-07 through `account_addresses` and `account_txs` of its stake key (79 addresses, 478 transactions) and `tx_info` of each, counting the wallet's own net ADA per transaction. The 4.49M ADA was followed through `address_txs` of the hop and the transaction that spent its output.
+- The rehearsal was found through `credential_txs` of the funder's payment credential (180 transactions): every output to an address with that payment key was grouped by stake key, and HOSKY counted only when it came from outside.
+- The reconciliation sorts every transaction of the two collection wallets into sales, MuesliSwap orders (by their CIP-20 message), the 11 exchange deposits and the rest.
+- The funder's money was traced back from the source wallet through `account_txs`, `address_txs` and `tx_info`, following at each step the transaction that funded the address and its largest input, and the Daedalus change chain of 2017–2018 step by step (137 steps). Exchange hot wallets were recognised by their shape: reused deposit addresses with many senders, sweeps of tens of inputs, and payouts to many receivers with change.
+- Public reports were found by web search. Explorer labels for the busy wallets could not be read: cexplorer.io and cardanoscan.io refused automated requests.
+
+### Project damage
+
+What the hack cost beyond the stolen tokens, measured on the XRAY v1/ADA pool on Minswap, where the attacker sold: did the theft set off panic selling, and how large was the whole damage against the direct loss? The results are under Damage.
+
+- **Prices from the chain.** The pool's reserves after each of its 6,536 transactions from 1 June to 30 November 2022 (`asset_txs` of the pool NFT, `tx_info` of each), matching the five fills of the attacker above to the hundredth of a mADA. Each transaction is split into a swap part and a liquidity part by the constant-product rule (x·y = L²): the swap moves the price at constant liquidity, the rest is liquidity added or withdrawn. The attacker's fills are set apart from everyone else's trades.
+- **Event study** (MacKinlay, "Event Studies in Economics and Finance", 1997). Daily log returns of XRAY v1 in ADA against a market model, r = α + β·m + ε, fitted on 16 June – 25 September 2022 (102 days). The market m is the mean daily log return, in ADA, of nine Cardano tokens on their Minswap pools: AGIX, C3, COPI, HOSKY, LQ, MELD, MILK, SUNDAE and WMT (β = 0.62, R² = 0.03, residual σ = 4.3% a day). The abnormal return is r − α − β·m, summed over windows from day 0 (2 October) to day 28 (30 October). The windows stop before 31 October, when XRAY v1 began to be burned for the new token, and before the FTX collapse of November.
+- **Two tests of each sum.** A t-test against the residual σ, and a placebo test: the same sum over every window of the same length inside the estimation period (about 100 of them); the share of them as low as the event's is its p.
+- **Order flow.** Others' daily sales, their net sales (sales less purchases) and the net liquidity withdrawn, each against its mean and spread in the estimation period: a z-score for each window's sum.
+- **Damage.** The direct loss is the 5,554,113 stolen XRAY v1 at the pre-hack price, 80.07 mADA (the mean close of 25 September – 1 October). The market value lost is the 104,538,200 XRAY v1 in existence on 2 October (minted less burned) × the pre-hack price × (1 − e^CAR). The sellers' loss is what others got for their XRAY v1, short of the pre-hack price. USD at $0.42 an ADA: ADA closed between $0.419 and $0.436 on Binance (ADA/USDT) on 1–8 October 2022.
+
+**Results in full.**
+
+**1. The dump was absorbed.** Inside its five fills the attacker moved the price −33.4% in all. Yet the abnormal return to 8 October, the day of the last sale, was −18.0% (t = −1.57, placebo p = 0.052), and to 16 October −12.6% (t = −0.75, p = 0.33): within the normal noise. By 16 October other traders had bought 4.77M XRAY v1 more than they sold, against their normal (z = −3.85): they bought the dip rather than panicked. Only 38% of the attacker's impact persisted.
+
+**2. The crash came after the disclosure.** Ray Network made the theft public on 15 October, in its blog post and its tweet (08:57 UTC); U.Today reported it the same day. On 17–19 October XRAY v1 fell −12.2%, −25.1% and −22.4% beyond the market, −59.7% in three days (95%: −74.4% to −45.0%, t = −7.98; none of the 100 placebo windows came near), while the nine benchmark tokens moved +0.1%, +2.2% and −2.0%. Liquidity providers withdrew 1.54M ADA more than normal by 30 October (z = 4.00): at least 12 of them took out 0.46M–6.4M XRAY v1 each, and the same wallets sold it; 16.5M XRAY v1 were sold in the three days, at 57.75 mADA on average, and the ADA went to 57 wallets. The price did not come back: 47.65 mADA on 30 October.
+
+**3. The damage.** The direct loss was 444,735 ADA (about $186,800). Up to 16 October the market value lost, 989,374 ADA (2.2 times), is not distinguishable from zero (95%: −4.2 to 6.9 times). With the crash it is 4.10M ADA by 30 October (about $1.72M): 9.2 times the direct loss (95%: 3.7 to 12.7 times). Sellers got 505,844 ADA less than the pre-hack price (1.14 times), 369,338 of it in the three days of the crash. Selling by others added 2.71 times the attacker's own sales by 30 October, and liquidity providers withdrew 3.87 times the ADA the attacker took out.
+
+<Popup title="Abnormal returns" note="Log returns, summed. Placebo p: the share of same-length windows before the hack as low.">
+
+| Window | Abnormal return | 95% interval | t | Placebo p | The attacker's fills | The rest |
+|---|---:|---|---:|---:|---:|---:|
+| day 0 (Oct 2) | +0.3% | −8.2% to +8.8% | 0.07 | 0.569 | −2.8% | +3.1% |
+| days 0–1 (to Oct 3) | −6.2% | −18.2% to +5.8% | −1.01 | 0.109 | −9.3% | +3.1% |
+| days 0–6 (to Oct 8) | −18.0% | −40.4% to +4.4% | −1.57 | 0.052 | −33.4% | +15.4% |
+| days 0–14 (to Oct 16) | −12.6% | −45.4% to +20.2% | −0.75 | 0.330 | −33.4% | +20.8% |
+| days 0–28 (to Oct 30) | −67.4% | −113.0% to −21.7% | −2.89 | 0.000 | −33.4% | −33.9% |
+| Oct 17–19 alone | −59.7% | −74.4% to −45.0% | −7.98 | 0.000 | | |
+
+</Popup>
+
+<Popup title="Order flow" note="Against the normal of 16 June – 25 September. Negative net sells: others bought more than they sold.">
+
+| Window | The attacker sold | Others' net sells above normal | z | Others' sells above normal | z | Liquidity withdrawn above normal (ADA) | z |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| day 0 (Oct 2) | 415,940 | −412,725 | −1.29 | 105,199 | 0.20 | −7,553 | −0.11 |
+| days 0–1 (to Oct 3) | 1,416,915 | −456,761 | −1.01 | 1,688,095 | 2.29 | 100,837 | 1.00 |
+| days 0–6 (to Oct 8) | 5,554,113 | −2,959,601 | −3.50 | 1,116,388 | 0.81 | 50,540 | 0.27 |
+| days 0–14 (to Oct 16) | 5,554,113 | −4,765,790 | −3.85 | 588,825 | 0.29 | 40,145 | 0.15 |
+| days 0–28 (to Oct 30) | 5,554,113 | 2,418,926 | 1.40 | 15,044,377 | 5.37 | 1,535,765 | 4.00 |
+
+</Popup>
+
+**Robustness.**
+
+- **Without the benchmark** (a constant-mean model), the abnormal return is −8.6% to 16 October, −59.5% on 17–19 October and −59.9% to 30 October: the same conclusions.
+- **One venue.** Only the Minswap pool is measured. MIN, meant as a tenth benchmark token, is left out: its pool history was too large to read.
+- **Log returns** are summed, so the lower end of the 30-day interval passes −100%; the market value uses e^CAR and stays within the token's value.

@@ -1,0 +1,1092 @@
+/* Cardano incidents, by XRAY/Network: Rspress's theme in the homepage's brand (https://wiki.xraynetwork.io/brand/),
+   black, orange links; then the components the pages use. */
+
+/* The palette is XRAY's (src/theme/tokens.css, mapped onto Rspress in src/theme/theme.css); the
+   components below read it through these short names. --fg and --bg are the text and the page; --o the brand's
+   orange; --link links; --mut secondary text; --line and --line-2 hairlines; --soft panels. */
+html:root {
+  --m: var(--xr-font-mono);
+  --o: var(--xr-brand);
+  --fg: var(--xr-fg);
+  --bg: var(--xr-canvas);
+  --link: var(--xr-link);
+  --mut: var(--xr-fg-muted);
+  --line: var(--xr-border);
+  --line-2: var(--xr-border-strong);
+  --soft: var(--xr-surface);
+}
+::selection {
+  background: var(--o);
+  color: #000;
+}
+/* The scrollbar's room is always kept, so the layout does not shift when a page gets short enough to lose it (the
+   catalog's filters can do that). */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* ---------- Rspress's own parts ---------- */
+
+/* The edit link is in each incident's header and at the foot of the outline, not again under the page. */
+.rp-edit-link:not(.rp-outline__action-row) {
+  display: none !important;
+}
+/* An incident in the menu: its date, small, on top, then its title on one line, cut with an ellipsis when it does not
+   fit (the date comes from the item's context, rspress.config.ts). */
+.rp-sidebar-item[data-context] {
+  flex-wrap: wrap;
+  row-gap: 0;
+  min-width: 0;
+}
+.rp-sidebar-item[data-context]::after {
+  content: attr(data-context);
+  order: -1;
+  flex: 0 0 100%;
+  color: var(--mut);
+  font: 500 10px / 1.4 var(--m);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.rp-sidebar-item[data-context] .rp-sidebar-item__left {
+  flex: 1;
+  min-width: 0;
+}
+.rp-sidebar-item[data-context] .rp-sidebar-item__left .rp-doc {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* A report table with no header (| | |) shows no empty header row. */
+.rp-doc thead:not(:has(th:not(:empty))) {
+  display: none;
+}
+
+/* ---------- Shared bits ---------- */
+
+.label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0;
+  color: var(--mut);
+  font: 500 12px / 1.4 var(--m);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.label .n {
+  color: var(--link);
+}
+.mut {
+  color: var(--mut);
+}
+.nowrap {
+  white-space: nowrap;
+}
+small {
+  color: var(--mut);
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 9px;
+  border: 1px solid var(--line-2);
+  border-radius: 99px;
+  color: var(--fg);
+  font: 500 11px / 1 var(--m);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--o);
+}
+/* Several statuses side by side. Covered (the victims were made whole) is green; restitution due (the attacker still
+   owes what was taken) and any other status, the brand's orange. */
+.tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  vertical-align: middle;
+}
+.tag[data-status="covered"]::before {
+  background: var(--xr-success-fg);
+}
+.tag[data-status="recovered"]::before {
+  background: var(--xr-success-fg);
+}
+.tag[data-status="uncovered"]::before {
+  background: var(--xr-fg-muted);
+}
+/* The state first: active is a solid orange pill, closed a quiet gray one with a hollow dot. */
+.tag[data-state="active"] {
+  border-color: var(--o);
+  background: var(--o);
+  color: #000;
+  font-weight: 600;
+}
+.tag[data-state="active"]::before {
+  background: #000;
+}
+.tag[data-state="closed"] {
+  color: var(--mut);
+}
+.tag[data-state="closed"]::before {
+  border: 1px solid var(--mut);
+  background: none;
+}
+/* Draft: a report not finished or verified yet, a dashed gray outline, no dot. */
+.tag-draft {
+  border-style: dashed;
+  color: var(--mut);
+}
+.tag-draft::before {
+  display: none;
+}
+/* The bounty: an orange outline, no dot. */
+.tag-bounty {
+  border-color: var(--o);
+  color: var(--link);
+}
+.tag-bounty::before {
+  display: none;
+}
+.table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* ---------- Footer, under every page ---------- */
+
+.site-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px 32px;
+  max-width: 1440px;
+  margin: 48px auto 0;
+  padding: 32px 24px 40px;
+  border-top: 1px solid var(--line);
+  color: var(--mut);
+  font-size: 14px;
+}
+.site-foot--doc {
+  max-width: none;
+  margin: 64px 0 0;
+  padding: 28px 0 32px;
+}
+.site-foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+}
+.site-foot a:hover {
+  color: var(--fg);
+}
+
+/* ---------- An incident's header ---------- */
+
+/* Room after the title, after the summary and after the figures, before the report. */
+.inc-head {
+  margin-bottom: 64px;
+}
+.inc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+}
+.inc-edit {
+  color: var(--link);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--o);
+  text-underline-offset: 4px;
+}
+.inc-edit:hover {
+  color: var(--fg);
+}
+.inc-title {
+  margin: 40px 0 0 -0.03em;
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+.inc-lead {
+  margin: 28px 0 0;
+  color: var(--fg);
+  font-size: 1rem;
+  line-height: 1.75rem;
+}
+.inc-lead p {
+  margin: 0;
+}
+.inc-lead p + p {
+  margin-top: 1rem;
+}
+.inc-lead strong {
+  font-weight: 600;
+}
+.inc-lead a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--link) 40%, transparent);
+  text-underline-offset: 3px;
+}
+.inc-lead code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--soft);
+  color: var(--link);
+  font-size: 0.86em;
+}
+
+/* A prompt to hand to an AI assistant: the text and a button that copies it. */
+.ask {
+  margin-top: 40px;
+  padding: 14px 16px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+}
+.ask-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.ask-act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 11px;
+  border: 1px solid var(--line-2);
+  border-radius: 99px;
+  background: none;
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.btn:hover {
+  border-color: var(--o);
+}
+.btn-main {
+  border-color: var(--o);
+  background: var(--o);
+  color: #000;
+  font-weight: 600;
+}
+.ask-text {
+  margin: 12px 0 0;
+  color: var(--mut);
+  font: 13px / 1.6 var(--m);
+  overflow-wrap: anywhere;
+}
+
+/* Headline figures: one after another, each as wide as it needs, wrapping when they do not fit. */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+  margin: 40px 0 0;
+}
+.facts > div {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.facts dt {
+  color: var(--mut);
+  font: 500 12px / 1.4 var(--m);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.facts dd {
+  margin: 0;
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Files (maps, data, source): cards ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: 16px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+/* Every card has its icon in the top right corner: a map for maps, a document for files. */
+.card a {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  height: 100%;
+  padding: 20px 52px 20px 20px;
+  color: var(--fg);
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.card a:hover {
+  background: var(--soft);
+}
+.card h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.card-icon {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  color: var(--mut);
+  transition: color 0.2s;
+}
+.card a:hover .card-icon {
+  color: var(--o);
+}
+.card-text {
+  margin: 0;
+  color: var(--mut);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.card-has {
+  margin: 0;
+  color: var(--link);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ---------- The homepage ---------- */
+
+.home {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3.6vw, 48px);
+}
+.home-hero {
+  padding: clamp(48px, 8vw, 110px) 0 48px;
+}
+.home-hero .ray {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  background: var(--o);
+  clip-path: polygon(0 100%, 48% 100%, 100% 0, 96% 0);
+}
+.home-hero h1 {
+  margin: 20px 0 0 -0.05em;
+  font-size: clamp(40px, 6vw, 84px);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+.home-hero .lead {
+  max-width: 40em;
+  margin: 28px 0 0;
+  color: var(--fg);
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.5;
+}
+
+/* Under an incident's summary in the catalog: a link that copies its AI prompt, with a copy icon. */
+.catalog .c-ask {
+  margin: 10px 0 0;
+}
+.copy-link {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: 500 13px / 1.4 var(--rp-font-family-base);
+  cursor: pointer;
+}
+.copy-link span {
+  text-decoration: underline;
+  text-decoration-color: var(--o);
+  text-underline-offset: 4px;
+}
+.copy-link:hover {
+  color: var(--fg);
+}
+.copy-link:focus-visible {
+  outline: 2px solid var(--o);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Under the lead: Contribute research (/contribute), the main one, and Report an incident (a GitHub issue). */
+.home-hero .home-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 28px 0 0;
+}
+.home-hero .home-cta .btn {
+  height: 38px;
+  padding: 0 18px;
+  font-size: 14px;
+  text-decoration: none;
+}
+.home-hero .home-cta .btn-main:hover {
+  border-color: var(--xr-action-hover);
+  background: var(--xr-action-hover);
+}
+
+/* The filters above the catalog, as on the XRAY homepage: the project as a select, status and bounty as segmented
+   switches, then how many incidents show. */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 0 0 20px;
+}
+/* The filters' selects, drawn by hand: projects (one), tags (any number). */
+.picker {
+  position: relative;
+}
+/* The search before the selects: a field in the selects' style, with a magnifier. */
+.search input {
+  box-sizing: border-box;
+  width: 260px;
+  height: 38px;
+  padding: 0 14px 0 36px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--soft)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a5a4a4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E")
+    no-repeat left 12px center / 15px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--fg);
+  font: 500 13px / 1 var(--rp-font-family-base);
+  outline: none;
+}
+.search input::placeholder {
+  color: var(--mut);
+}
+.search input:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--o);
+}
+@media (max-width: 640px) {
+  .search,
+  .search input {
+    width: 100%;
+  }
+}
+.picker-btn {
+  height: 38px;
+  padding: 0 34px 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--soft)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a5a4a4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 12px center / 14px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--fg);
+  font: 500 13px / 1 var(--rp-font-family-base);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.picker-btn:focus-visible,
+.picker-menu button:focus-visible {
+  outline: 2px solid var(--o);
+  outline-offset: 1px;
+}
+.picker-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  left: 0;
+  display: grid;
+  min-width: 220px;
+  max-height: min(60vh, 420px);
+  overflow-y: auto;
+  padding: 4px;
+  border: 1px solid var(--xr-border-strong);
+  border-radius: 12px;
+  background: var(--soft);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+}
+.picker-menu button {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--fg);
+  font: 500 13px / 1 var(--rp-font-family-base);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.picker-menu button:hover {
+  background: var(--xr-chip);
+}
+/* All tags, set apart from the tags under it. */
+.picker-menu button:first-child {
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 8px 8px 0 0;
+}
+/* A tick by the chosen option; in a select that takes several, a checkbox. */
+.picker-menu .check {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+.picker-menu [aria-selected="true"] .check {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f9601f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E")
+    no-repeat center / 12px;
+}
+.picker-multi .picker-menu .check {
+  flex: none;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--mut);
+  border-radius: 4px;
+}
+.picker-multi .picker-menu [aria-selected="true"] .check {
+  background: var(--o)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E")
+    no-repeat center / 10px;
+  border-color: var(--o);
+}
+.picker .dot {
+  box-sizing: border-box;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--o);
+}
+.picker .dot[data-status="covered"],
+.picker .dot[data-status="recovered"] {
+  background: var(--xr-success-fg);
+}
+.picker .dot[data-status="uncovered"] {
+  background: var(--xr-fg-muted);
+}
+.picker .dot[data-state="closed"] {
+  border: 1.5px solid var(--mut);
+  background: none;
+}
+.picker .dot[data-draft] {
+  border: 1.5px dashed var(--mut);
+  background: none;
+}
+.picker .dot[data-bounty] {
+  border: 1.5px solid var(--o);
+  background: none;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.filters-count {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 0 0 0 auto;
+  color: var(--mut);
+  font-size: 13px;
+}
+.filters-reset {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--o);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+/* The date column's header sorts: newest first, or oldest. */
+.th-sort {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+.th-sort:hover {
+  color: var(--o);
+}
+/* The column sorted by. */
+th[aria-sort] .th-sort {
+  color: var(--fg);
+}
+.th-note {
+  opacity: 0.6;
+}
+.th-sort:focus-visible {
+  outline: 2px solid var(--o);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.catalog .c-none {
+  padding: 40px 0;
+  color: var(--mut);
+  text-align: center;
+}
+/* Under the loss in tokens, its value in USD at the time of the incident. */
+.catalog .c-usd {
+  display: block;
+  margin-top: 4px;
+  color: var(--mut);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* The catalog: one row an incident, the columns well apart. */
+.catalog {
+  width: 100%;
+  min-width: 1180px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+/* Each column's width, its 40px gap included; the incident takes the rest. */
+.catalog .w-date {
+  width: 140px;
+}
+.catalog .w-project {
+  width: 160px;
+}
+.catalog .w-loss {
+  width: 190px;
+}
+.catalog .w-affected {
+  width: 140px;
+}
+.catalog .w-status {
+  width: 210px;
+}
+.catalog th {
+  padding: 10px 40px 10px 0;
+  border-bottom: 1px solid var(--line-2);
+  color: var(--mut);
+  font: 500 11px / 1.4 var(--m);
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.catalog td {
+  padding: 18px 40px 18px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.catalog th:last-child,
+.catalog td:last-child {
+  padding-right: 0;
+}
+.catalog tbody tr {
+  transition: background 0.2s;
+}
+.catalog tbody tr:hover {
+  background: var(--soft);
+}
+.catalog .c-title {
+  width: 100%;
+  min-width: 320px;
+}
+.catalog .c-title > a {
+  color: var(--fg);
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  text-decoration: underline;
+  text-decoration-color: var(--o);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.catalog .c-amount {
+  font-weight: 650;
+  white-space: nowrap;
+}
+/* A loss in more than one token: a line for each. */
+.catalog .c-line,
+.fact-line {
+  display: block;
+}
+/* Under the header's loss, its whole value in USD at the time. */
+.fact-usd {
+  display: block;
+  margin-top: 6px;
+  color: var(--mut);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.catalog .c-amount small {
+  font-size: 0.8em;
+  font-weight: 500;
+}
+
+/* The summary, in full under the title. */
+.catalog .c-sum {
+  max-width: 44em;
+  margin: 8px 0 0;
+  color: var(--mut);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ---------- Bounty ---------- */
+
+/* Three blocks, one under another: the reward and its terms, its public information, whom to contact. */
+.rp-doc .bounty {
+  margin: 16px 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.bounty-offer,
+.bounty-public,
+.bounty-contact {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 20px;
+}
+.bounty-public,
+.bounty-contact {
+  border-top: 1px solid var(--line);
+}
+.bounty .label {
+  margin: 0;
+}
+.bounty-value {
+  margin: 0;
+  color: var(--fg);
+  font-size: 32px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.bounty-value small {
+  font-size: 0.5em;
+  font-weight: 500;
+}
+.bounty-none {
+  color: var(--mut);
+}
+.bounty-for {
+  margin: 0;
+  color: var(--fg);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.bounty-meta {
+  margin: 0;
+  color: var(--fg);
+  font-size: 14px;
+}
+.bounty a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: var(--o);
+  text-underline-offset: 3px;
+}
+.bounty a:hover {
+  color: var(--fg);
+}
+.bounty-contact ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bounty-contact li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  margin: 0;
+  font-size: 14px;
+}
+.bounty-channel {
+  flex: 0 0 76px;
+  color: var(--mut);
+  font: 500 11px / 1.4 var(--m);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------- Agreement with the attacker ---------- */
+
+/* The offer to the attacker: an orange block, black text, right under the title, so it cannot be missed. */
+.agreement {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 24px 0 0;
+  padding: 24px;
+  border-radius: 10px;
+  background: var(--o);
+  color: #000;
+}
+.agreement p {
+  margin: 0;
+}
+/* Selected text on the orange: black, white text (the page's own selection is orange). */
+.agreement ::selection {
+  background: #000;
+  color: #fff;
+}
+.agreement-label {
+  font: 500 11px / 1.4 var(--m);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.agreement-return {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.agreement-return small {
+  color: #000;
+  font-size: 0.5em;
+  font-weight: 600;
+}
+.agreement-what {
+  font-size: 15px;
+}
+.agreement-terms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin: 4px 0 0;
+  border: 1px solid rgb(0 0 0 / 0.3);
+  border-radius: 8px;
+}
+.agreement-terms div {
+  padding: 14px 16px;
+}
+.agreement-terms div + div {
+  border-left: 1px solid rgb(0 0 0 / 0.3);
+}
+@media (max-width: 720px) {
+  .agreement-terms {
+    grid-template-columns: 1fr;
+  }
+  .agreement-terms div + div {
+    border-top: 1px solid rgb(0 0 0 / 0.3);
+    border-left: 0;
+  }
+}
+.agreement-terms dt {
+  margin: 0 0 6px;
+  font: 600 11px / 1.4 var(--m);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.agreement-terms dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.agreement-how {
+  font-size: 14px;
+}
+.agreement a {
+  color: #000;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.agreement code {
+  background: rgb(0 0 0 / 0.12);
+  color: #000;
+}
+/* The return address, whole and copyable, broken anywhere so it never overflows. */
+.agreement-to {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.agreement-to code {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: normal;
+  word-break: break-all;
+  user-select: all;
+}
+
+/* ---------- Tables in popups ---------- */
+
+/* A table off the page: a row with its icon, title, number of rows and "Open"; rows in a run share their borders. */
+.rp-doc .pop {
+  margin: 16px 0;
+}
+.rp-doc .pop:has(+ .pop) {
+  margin-bottom: 0;
+}
+.rp-doc .pop + .pop {
+  margin-top: -1px;
+}
+.pop-open {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg);
+  font: 500 15px / 1.4 var(--rp-font-family-base);
+  text-align: left;
+  cursor: pointer;
+}
+.pop-open:hover {
+  background: var(--soft);
+}
+.pop-open svg {
+  flex: none;
+  color: var(--mut);
+}
+.pop-title {
+  flex: 1;
+  min-width: 0;
+}
+.pop-rows,
+.pop-act {
+  flex: none;
+  color: var(--mut);
+  font: 500 11px / 1 var(--m);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pop-act {
+  color: var(--link);
+}
+.pop-open:hover .pop-act {
+  color: var(--o);
+}
+
+/* The popup: nearly the window, its title and "Close" fixed on top, the table scrolling under them. */
+.pop-dialog {
+  width: min(1280px, calc(100vw - 48px));
+  max-width: none;
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  border: 1px solid var(--line-2);
+  background: var(--bg);
+  color: var(--fg);
+}
+.pop-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.pop-dialog::backdrop {
+  background: rgb(0 0 0 / 0.7);
+}
+html:has(.pop-dialog[open]) {
+  overflow: hidden;
+}
+.pop-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.pop-name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+.pop-note {
+  margin: 4px 0 0;
+  color: var(--mut);
+  font-size: 14px;
+}
+.pop-body {
+  overflow: auto;
+  padding: 4px 20px 20px;
+}
+.pop-body > :first-child {
+  margin-top: 16px;
+}
+.pop-body table {
+  display: table;
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  font-size: 14px;
+}
+.pop-body td,
+.pop-body th {
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .pop-dialog {
+    width: 100vw;
+    max-height: 100vh;
+    height: 100vh;
+    border: 0;
+  }
+}

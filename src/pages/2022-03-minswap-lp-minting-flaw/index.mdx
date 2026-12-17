@@ -1,0 +1,65 @@
+---
+title: "Minswap LP token minting flaw"
+project: "Minswap"
+date: "2022-03-21"
+draft: true
+summary: "WingRiders developers found that anyone could duplicate a Minswap pool NFT, mint unlimited LP tokens and withdraw the pool's reserves, with about $195 million locked. Minswap paused and moved all liquidity to patched contracts. No loss."
+affected: "Liquidity providers"
+figures:
+  Kind: "Vulnerability"
+---
+
+import { IncidentHeader, Files, Bounty } from '@theme'
+
+<IncidentHeader>
+
+WingRiders developers found that anyone could duplicate a Minswap pool NFT, mint unlimited LP tokens and withdraw the pool's reserves, with about $195 million locked. Minswap paused and moved all liquidity to patched contracts. No loss.
+
+</IncidentHeader>
+
+## Files
+
+<Files />
+
+## Summary
+
+- **What happened:** A flaw in the DEX's contracts that would have let anyone empty its pools, disclosed privately
+- **When:** 21 to 25 March 2022
+- **Loss:** None reported
+- **Damage:** not yet measured
+- **Who was affected:** Minswap liquidity providers and farm stakers, and its users during about 50 hours of maintenance
+- **How it was resolved:** Minswap used the flaw itself to move all liquidity into patched contracts and reissued LP tokens; no funds were lost
+
+## How it happened
+
+The pool NFT that identifies each liquidity pool could be minted again, and the LP-token policy trusted it, so a copy could mint LP tokens without limit and redeem them for the pool's reserves.
+
+## Who was affected
+
+Minswap liquidity providers and farm stakers, and its users during about 50 hours of maintenance.
+
+## Damage
+
+Not yet measured. The figures on this page are as first reported and have not been checked on the chain.
+
+## How it was resolved
+
+Minswap used the flaw itself to move all liquidity into patched contracts and reissued LP tokens; no funds were lost.
+
+## Bounty
+
+No bounty is known for this incident.
+
+<Bounty />
+
+## Sources
+
+- [Minswap Labs: Vulnerability patch, technical details](https://minswap-labs.medium.com/vulnerability-patch-technical-details-and-steps-forward-97f6ee35aa91)
+- [WingRiders: hackers put on a white hat and save $195M TVL on Minswap](https://medium.com/@wingriderscom/wingriders-hackers-put-on-a-white-hat-and-save-195m-tvl-on-minswap-7a5e9615876c)
+- [Tweag: Our first audit of Minswap and the aftermath](https://www.tweag.io/blog/2022-03-25-minswap-lp-vulnerability/)
+- [Cardano Incident Catalogue: Minswap LP token minting vulnerability](https://github.com/ptrdsh/cardano-incident-catalogue/blob/main/CID-202202/README.md)
+
+## Method
+
+**Draft.** Compiled on 2026-12-17 from the public reports under Sources only: nothing on this page has been checked on the
+chain yet, and its figures are as first reported. To research it, see [CONTRIBUTING.md](https://github.com/xray-network/incidents/blob/main/CONTRIBUTING.md).

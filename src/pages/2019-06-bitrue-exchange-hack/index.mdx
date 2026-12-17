@@ -1,0 +1,70 @@
+---
+title: "Bitrue exchange hack"
+project: "Bitrue"
+date: "2019-06-27"
+draft: true
+summary: "An attacker took over a Bitrue account with access to the exchange's hot wallet and moved out about 9.3 million XRP and 2.5 million ADA (about $4.3 million in all, $235,000 of it ADA) to other exchanges."
+loss:
+  - amount: 2500000
+    token: "ADA"
+  - amount: 9300000
+    token: "XRP"
+loss_usd: 4033600 # 2500000 ADA + 9300000 XRP at the time; see Damage
+affected: "Bitrue customers"
+figures:
+  Kind: "Hack"
+---
+
+import { IncidentHeader, Files, Bounty } from '@theme'
+
+<IncidentHeader>
+
+An attacker took over a Bitrue account with access to the exchange's hot wallet and moved out about 9.3 million XRP and 2.5 million ADA (about $4.3 million in all, $235,000 of it ADA) to other exchanges.
+
+</IncidentHeader>
+
+## Files
+
+<Files />
+
+## Summary
+
+- **What happened:** The hot wallet of the Singapore exchange Bitrue was drained of XRP and ADA
+- **When:** 27 June 2019
+- **Loss:** About 2,500,000 ADA (about $235,000), with about 9,300,000 XRP
+- **Damage:** about $4,033,600 at the time
+- **Who was affected:** Bitrue customers whose XRP and ADA were in the hot wallet
+- **How it was resolved:** Bitrue said it would cover the users' losses; Huobi, Bittrex and ChangeNOW froze about $1.35 million of the funds
+
+## How it happened
+
+Bitrue said the attacker exploited a vulnerability in its risk-review process to take over a personnel account with access to the hot wallet, then sent the XRP and ADA to the exchanges Huobi, Bittrex and ChangeNOW.
+
+## Who was affected
+
+Bitrue customers whose XRP and ADA were in the hot wallet.
+
+## Damage
+
+The loss in USD at the time, from the loss as first reported: 2,500,000 ADA at Binance's ADA/USDT close of $0.0864 on 27 June 2019, $216,000; 9,300,000 XRP at Binance's XRP/USDT close of $0.4105 on 27 June 2019, $3,817,557. In all, about $4,033,600. Not yet checked on the chain.
+
+## How it was resolved
+
+Bitrue said it would cover the users' losses; Huobi, Bittrex and ChangeNOW froze about $1.35 million of the funds.
+
+## Bounty
+
+No bounty is known for this incident.
+
+<Bounty />
+
+## Sources
+
+- [The Block: Bitrue gets hacked, loses $4.3 million in XRP, ADA](https://www.theblock.co/news/regulation/2019-06-27-singaporean-crypto-exchange-bitrue-gets-hacked-loses-4-3-million-in-xrp-ada-29214)
+- [The Next Web: Hackers breach Bitrue for $4.2M in Ripple and Cardano](https://thenextweb.com/hardfork/2019/06/27/bitrue-hack-ripple-cardano-4-million/)
+- [The Daily Hodl: 11.8 million XRP and Cardano stolen from Bitrue](https://dailyhodl.com/2019/06/28/11-8-million-xrp-and-cardano-ada-stolen-from-singapore-based-bitrue-crypto-holders-accuse-irelands-bitsane-of-exit-scam/)
+
+## Method
+
+**Draft.** Compiled on 2026-12-17 from the public reports under Sources only: nothing on this page has been checked on the
+chain yet, and its figures are as first reported. To research it, see [CONTRIBUTING.md](https://github.com/xray-network/incidents/blob/main/CONTRIBUTING.md).

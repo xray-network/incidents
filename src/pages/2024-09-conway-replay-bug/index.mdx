@@ -1,0 +1,63 @@
+---
+title: "Conway ledger state replay bug"
+project: "Cardano"
+date: "2024-09-01T21:44:00Z"
+draft: true
+summary: "After the Chang hard fork, nodes 9.0.0 and 9.1.0 saved ledger snapshots they could not read back, so a restarted node replayed the chain from genesis for 75–90 minutes. Operators were told not to restart until 9.1.1."
+affected: "Node and db-sync operators"
+figures:
+  Kind: "Network"
+---
+
+import { IncidentHeader, Files, Bounty } from '@theme'
+
+<IncidentHeader>
+
+After the Chang hard fork, nodes 9.0.0 and 9.1.0 saved ledger snapshots they could not read back, so a restarted node replayed the chain from genesis for 75–90 minutes. Operators were told not to restart until 9.1.1.
+
+</IncidentHeader>
+
+## Files
+
+<Files />
+
+## Summary
+
+- **What happened:** Node versions running the hard fork wrote ledger snapshots they could not read
+- **When:** 1 to 4 September 2024
+- **Loss:** None reported
+- **Damage:** not yet measured
+- **Who was affected:** Operators who restarted nodes on 9.0.0 or 9.1.0 more than about 14 hours after the fork, and db-sync operators
+- **How it was resolved:** Node 9.1.1 was published about 19 hours after the fork and a working db-sync release on 4 September; no funds were at risk
+
+## How it happened
+
+Translating the ledger state into the Conway era kept bad stake pointers that the Conway snapshot decoder could not read. The fix was merged about 16 hours before the fork but released after it.
+
+## Who was affected
+
+Operators who restarted nodes on 9.0.0 or 9.1.0 more than about 14 hours after the fork, and db-sync operators.
+
+## Damage
+
+Not yet measured. The figures on this page are as first reported and have not been checked on the chain.
+
+## How it was resolved
+
+Node 9.1.1 was published about 19 hours after the fork and a working db-sync release on 4 September; no funds were at risk.
+
+## Bounty
+
+No bounty is known for this incident.
+
+<Bounty />
+
+## Sources
+
+- [Intersect: Unexpected ledger state replay in the Conway era](https://updates.cardano.intersectmbo.org/2024-09-12-incident)
+- [Cardano Incident Catalogue: Conway ledger state replay bug](https://github.com/ptrdsh/cardano-incident-catalogue/blob/main/CID-202404/README.md)
+
+## Method
+
+**Draft.** Compiled on 2026-12-17 from the public reports under Sources only: nothing on this page has been checked on the
+chain yet, and its figures are as first reported. To research it, see [CONTRIBUTING.md](https://github.com/xray-network/incidents/blob/main/CONTRIBUTING.md).

@@ -1,0 +1,64 @@
+---
+title: "Fake Eternl Desktop phishing"
+project: "Eternl users"
+date: "2025-12-21"
+draft: true
+summary: "A phishing email offered an Eternl Desktop app with NIGHT and ATMA rewards; its installer held no wallet but set up GoTo Resolve for unattended remote access to the victim's computer. No victims have been reported."
+affected: "ADA stakers"
+figures:
+  Kind: "Scam"
+---
+
+import { IncidentHeader, Files, Bounty } from '@theme'
+
+<IncidentHeader>
+
+A phishing email offered an Eternl Desktop app with NIGHT and ATMA rewards; its installer held no wallet but set up GoTo Resolve for unattended remote access to the victim's computer. No victims have been reported.
+
+</IncidentHeader>
+
+## Files
+
+<Files />
+
+## Summary
+
+- **What happened:** A fake wallet download that gave the attacker remote control of the computer
+- **When:** From 21 December 2025
+- **Loss:** Not established; no victims reported
+- **Damage:** not yet measured
+- **Who was affected:** Cardano users who got the email, in particular Diffusion stakers expecting NIGHT and ATMA rewards
+- **How it was resolved:** Exposed by a researcher on 30 December 2025; no recovery or takedown reported
+
+## How it happened
+
+The email linked to download.eternldesktop.network, registered on 21 December. The Windows installer quietly installed the remote-administration tool GoTo Resolve set for unattended access. Eternl's own software was not compromised; a similar Yoroi campaign followed in March 2026.
+
+## Who was affected
+
+Cardano users who got the email, in particular Diffusion stakers expecting NIGHT and ATMA rewards.
+
+## Damage
+
+Not yet measured. The figures on this page are as first reported and have not been checked on the chain.
+
+## How it was resolved
+
+Exposed by a researcher on 30 December 2025; no recovery or takedown reported.
+
+## Bounty
+
+No bounty is known for this incident.
+
+<Bounty />
+
+## Sources
+
+- [malwr-analysis: RMM abuse in a crypto wallet distribution campaign](https://malwr-analysis.com/2025/12/31/rmm-abuse-in-a-crypto-wallet-distribution-campaign/)
+- [malwr-analysis: Yoroi wallet phishing abuses GoTo Resolve](https://malwr-analysis.com/2026/03/02/yoroi-wallet-phishing-abuses-goto-resolve-and-screenconnect-for-device-takeover/)
+- [Cardano Incident Catalogue: Fake Eternl Desktop phishing campaign](https://github.com/ptrdsh/cardano-incident-catalogue/blob/main/CID-202504/README.md)
+
+## Method
+
+**Draft.** Compiled on 2026-12-17 from the public reports under Sources only: nothing on this page has been checked on the
+chain yet, and its figures are as first reported. To research it, see [CONTRIBUTING.md](https://github.com/xray-network/incidents/blob/main/CONTRIBUTING.md).

@@ -1,0 +1,624 @@
+{
+  "date_from": 1668809372,
+  "date_to": 1673431253,
+  "token": "XRAY",
+  "token_policy_id": "86abe45be4d8fb2e8f28e8047d17d0ba5592f2a6c8c452fc88c2c143",
+  "token_asset_name": "58524159",
+  "token_fingerprint": "asset1zwa4chw9xm7xwk7g46ef94qsj28hmnd7qffhgx",
+  "amount": 216622.046163,
+  "over_refunded": 216622.048318,
+  "kept": 0.002155,
+  "kept_note": "0.002155 XRAY one account sent was never refunded; it left the swap reserve with its rest, to the Dev & Marketing Fund.",
+  "accounts_count": 33,
+  "transactions_count": 13,
+  "swap_wallet": "addr1qxshzse6lcxkqed7wj9gw4xtxp3wqgs5mr5ewxxrj8emgpc6924cwznwmzrhz70uxyvzpj5q74xt9fzaznga7wnjmuwstu5wze",
+  "covered_by_fund": "stage1_fund",
+  "cover_note": "Paid from the Stage 1 swap reserve; counted in Stage 1's distributed. The Dev & Marketing Fund put back 67,805.048318 (a transfer to Stage 1).",
+  "dev_fund_cover": {
+    "amount": 67805.048318,
+    "tx": "b3d440d8f73df7880202a2899da573073f45815f092deeb8fef61de84ffefcd6",
+    "time": 1670317761,
+    "first_tx": "74a7d1d84836447e25c606b58d9eb11abbff14fd36c1508ceb6c00aec601d594",
+    "first_time": 1669622250,
+    "note": "On Nov 28, 2022 refund batch 7371fc1c… paid 20 accounts exactly 67,805.048318: 18 in full, the last two 58.524159 each. 20 minutes later batch 95aa2b49… paid all 20 again in full (86,472). 11 minutes after that the genesis-split wallet (Dev & Marketing Fund) sent exactly 67,805.048318 to the swap wallet (74a7d1d8…); it was returned and sent again on Dec 6 (b3d440d8…). The later duplicates (the same 7 accounts on Dec 12 and 22, the same 6 on Dec 31, Jan 6 and Jan 11) were not covered."
+  },
+  "transactions": [
+    [
+      "c966e9f2b30fdaf0c5647a1b464063764fe38d943ecc3d72c02c318c87d92fab",
+      1668809372
+    ],
+    [
+      "b43535c18c2bdfa7e50e502a2ea5a9bed5a769c9369963f57e4b3d9541e2ba4b",
+      1668886970
+    ],
+    [
+      "6ba41b2bb6794ff90c4358a0e5e8c4d7330a3b118d610789cc17b292e853f19a",
+      1668959835
+    ],
+    [
+      "f73462913238be6bb04adcd1681ddd4d68b9c1956ad6c742cd81d913b8b0c9ea",
+      1668985867
+    ],
+    [
+      "7371fc1c1a5b8f0b6572aed55a8ab10f045eccb44eb46de2b815cb674c8fc388",
+      1669620394
+    ],
+    [
+      "95aa2b4972187fe60601f1ef318b9228739fb2c47769b5141cd6839b3b1fba88",
+      1669621581
+    ],
+    [
+      "23a37adc0456baee004e8fd25bbe0bc4352c234b6d8e60c8936dc837eeef19b4",
+      1670797501
+    ],
+    [
+      "b01b0886ca91b4511f37aab6ee56159f218d4100423f7cd7ab23416b3c4f5a95",
+      1670838181
+    ],
+    [
+      "74976b7b3fc90d0827a69ecedf2df7a87cb8c60ed7b6151b7f16adb2267866b1",
+      1671704462
+    ],
+    [
+      "41fa38e5a7dcc4b7bdec1a56799aae69bb8c0d89386c7aac6f3a0ea768e0c42c",
+      1672446846
+    ],
+    [
+      "e3e19404aff00ef36738ac3d49ceed63defb86cf63424b9326a1bca16a4ad077",
+      1672494397
+    ],
+    [
+      "edf7221eb5f5a77b8eea95ad5629e3919021cf2eb9023303cffb8dae9ed8f21a",
+      1673005112
+    ],
+    [
+      "a9bbaeec31ab3f5a22003db3edaf9092582c6cc1c753865a36b4df9335eb4be1",
+      1673431253
+    ]
+  ],
+  "recipients": [
+    {
+      "stake_address": "stake1u8qz4czl93gpjj6nrx79prj7tsastumgxfh6nhlefy9sx8q2zkgw5",
+      "sent": 43700,
+      "over_refunded": 87400,
+      "refund_txs": [
+        [
+          "e3e19404aff00ef36738ac3d49ceed63defb86cf63424b9326a1bca16a4ad077",
+          1672494397
+        ],
+        [
+          "edf7221eb5f5a77b8eea95ad5629e3919021cf2eb9023303cffb8dae9ed8f21a",
+          1673005112
+        ],
+        [
+          "a9bbaeec31ab3f5a22003db3edaf9092582c6cc1c753865a36b4df9335eb4be1",
+          1673431253
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1u9sz9ywjtnqmm4pef762vdye6uzczgpngqe3pse52nsq43gx2vg2a",
+      "sent": 21460,
+      "over_refunded": 21460,
+      "refund_txs": [
+        [
+          "b01b0886ca91b4511f37aab6ee56159f218d4100423f7cd7ab23416b3c4f5a95",
+          1670838181
+        ],
+        [
+          "74976b7b3fc90d0827a69ecedf2df7a87cb8c60ed7b6151b7f16adb2267866b1",
+          1671704462
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1uymwgzw7uf5c5p6nc3ukvgzpjzudpn45kc4376nm5j543gs70yusl",
+      "sent": 10378,
+      "over_refunded": 10378,
+      "refund_txs": [
+        [
+          "7371fc1c1a5b8f0b6572aed55a8ab10f045eccb44eb46de2b815cb674c8fc388",
+          1669620394
+        ],
+        [
+          "95aa2b4972187fe60601f1ef318b9228739fb2c47769b5141cd6839b3b1fba88",
+          1669621581
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1uymhj8md9yyrwldh9zyptq2ht2xvcgqznnz4rar60dl7f8qp9272g",
+      "sent": 7975,
+      "over_refunded": 7975,
+      "refund_txs": [
+        [
+          "6ba41b2bb6794ff90c4358a0e5e8c4d7330a3b118d610789cc17b292e853f19a",
+          1668959835
+        ],
+        [
+          "7371fc1c1a5b8f0b6572aed55a8ab10f045eccb44eb46de2b815cb674c8fc388",
+          1669620394
+        ],
+        [
+          "95aa2b4972187fe60601f1ef318b9228739fb2c47769b5141cd6839b3b1fba88",
+          1669621581
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1u9dvf4zj0fr88axvj2w6ust6hddc8h674sgagrr06t0d54qgn8468",
+      "sent": 7767,
+      "over_refunded": 7767,
+      "refund_txs": [
+        [
+          "7371fc1c1a5b8f0b6572aed55a8ab10f045eccb44eb46de2b815cb674c8fc388",
+          1669620394
+        ],
+        [
+          "95aa2b4972187fe60601f1ef318b9228739fb2c47769b5141cd6839b3b1fba88",
+          1669621581
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1uxnnx7nj67xxu5vlxjq29vne56w3gqjx6n0vmw3ucmkxsdqa29yq0",
+      "sent": 3344,
+      "over_refunded": 6688,
+      "refund_txs": [
+        [
+          "e3e19404aff00ef36738ac3d49ceed63defb86cf63424b9326a1bca16a4ad077",
+          1672494397
+        ],
+        [
+          "edf7221eb5f5a77b8eea95ad5629e3919021cf2eb9023303cffb8dae9ed8f21a",
+          1673005112
+        ],
+        [
+          "a9bbaeec31ab3f5a22003db3edaf9092582c6cc1c753865a36b4df9335eb4be1",
+          1673431253
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1u98sa3k0t2nfe0el22rdcqr446f0apj8qq8a4p7syd9fngs0377zy",
+      "sent": 2554,
+      "over_refunded": 5108,
+      "refund_txs": [
+        [
+          "e3e19404aff00ef36738ac3d49ceed63defb86cf63424b9326a1bca16a4ad077",
+          1672494397
+        ],
+        [
+          "edf7221eb5f5a77b8eea95ad5629e3919021cf2eb9023303cffb8dae9ed8f21a",
+          1673005112
+        ],
+        [
+          "a9bbaeec31ab3f5a22003db3edaf9092582c6cc1c753865a36b4df9335eb4be1",
+          1673431253
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1uytfuxlrhsggw2sg9pt74z88znwcywvk6zscvhf2nxglzggma3pxr",
+      "sent": 4944,
+      "over_refunded": 4944,
+      "refund_txs": [
+        [
+          "7371fc1c1a5b8f0b6572aed55a8ab10f045eccb44eb46de2b815cb674c8fc388",
+          1669620394
+        ],
+        [
+          "95aa2b4972187fe60601f1ef318b9228739fb2c47769b5141cd6839b3b1fba88",
+          1669621581
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1u9sew86d0mzfde2895gqc2y9vheau0a64ywmvmsv9r2xptccvm5ds",
+      "sent": 4760,
+      "over_refunded": 4760,
+      "refund_txs": [
+        [
+          "7371fc1c1a5b8f0b6572aed55a8ab10f045eccb44eb46de2b815cb674c8fc388",
+          1669620394
+        ],
+        [
+          "95aa2b4972187fe60601f1ef318b9228739fb2c47769b5141cd6839b3b1fba88",
+          1669621581
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1ux75fh7dzqutaq38k76wygmh7peqmgyy7gnd5wvv42ptqdcf5dq6v",
+      "sent": 4533,
+      "over_refunded": 4533,
+      "refund_txs": [
+        [
+          "7371fc1c1a5b8f0b6572aed55a8ab10f045eccb44eb46de2b815cb674c8fc388",
+          1669620394
+        ],
+        [
+          "95aa2b4972187fe60601f1ef318b9228739fb2c47769b5141cd6839b3b1fba88",
+          1669621581
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1u8gfkkx7f6fatv9a8840pkw34thmjd63q8x6t6px6gv5u7gd9eq2v",
+      "sent": 2188,
+      "over_refunded": 4376,
+      "refund_txs": [
+        [
+          "41fa38e5a7dcc4b7bdec1a56799aae69bb8c0d89386c7aac6f3a0ea768e0c42c",
+          1672446846
+        ],
+        [
+          "e3e19404aff00ef36738ac3d49ceed63defb86cf63424b9326a1bca16a4ad077",
+          1672494397
+        ],
+        [
+          "edf7221eb5f5a77b8eea95ad5629e3919021cf2eb9023303cffb8dae9ed8f21a",
+          1673005112
+        ],
+        [
+          "a9bbaeec31ab3f5a22003db3edaf9092582c6cc1c753865a36b4df9335eb4be1",
+          1673431253
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1u9sy5qxcdndhe0ylt78zj3uzkz7vfc2fk3rye337wqswlzc8rl73x",
+      "sent": 2164,
+      "over_refunded": 4328,
+      "refund_txs": [
+        [
+          "e3e19404aff00ef36738ac3d49ceed63defb86cf63424b9326a1bca16a4ad077",
+          1672494397
+        ],
+        [
+          "edf7221eb5f5a77b8eea95ad5629e3919021cf2eb9023303cffb8dae9ed8f21a",
+          1673005112
+        ],
+        [
+          "a9bbaeec31ab3f5a22003db3edaf9092582c6cc1c753865a36b4df9335eb4be1",
+          1673431253
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1u83cp8lkt6ckpn5xzadxrj7pc0t2eyj9mkd5z64jkqql3asd0r309",
+      "sent": 2092,
+      "over_refunded": 4184,
+      "refund_txs": [
+        [
+          "e3e19404aff00ef36738ac3d49ceed63defb86cf63424b9326a1bca16a4ad077",
+          1672494397
+        ],
+        [
+          "edf7221eb5f5a77b8eea95ad5629e3919021cf2eb9023303cffb8dae9ed8f21a",
+          1673005112
+        ],
+        [
+          "a9bbaeec31ab3f5a22003db3edaf9092582c6cc1c753865a36b4df9335eb4be1",
+          1673431253
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1u8n4344qwg3cn5rp4uqslyf0c6g8yuxtlnyhjwss9mcyjyg6d4ys5",
+      "sent": 3449,
+      "over_refunded": 3449,
+      "refund_txs": [
+        [
+          "23a37adc0456baee004e8fd25bbe0bc4352c234b6d8e60c8936dc837eeef19b4",
+          1670797501
+        ],
+        [
+          "b01b0886ca91b4511f37aab6ee56159f218d4100423f7cd7ab23416b3c4f5a95",
+          1670838181
+        ],
+        [
+          "74976b7b3fc90d0827a69ecedf2df7a87cb8c60ed7b6151b7f16adb2267866b1",
+          1671704462
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1u99504e9lvtxnx8a3m9axz8kkttskkgmwfgud3ljauwq7ggakwvwr",
+      "sent": 2887,
+      "over_refunded": 2887,
+      "refund_txs": [
+        [
+          "b01b0886ca91b4511f37aab6ee56159f218d4100423f7cd7ab23416b3c4f5a95",
+          1670838181
+        ],
+        [
+          "74976b7b3fc90d0827a69ecedf2df7a87cb8c60ed7b6151b7f16adb2267866b1",
+          1671704462
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1ux7cg58jle4ldjvkwsz2c5y27v5594k7hyyvj49rjgzqcsqyveauy",
+      "sent": 2803,
+      "over_refunded": 2803,
+      "refund_txs": [
+        [
+          "7371fc1c1a5b8f0b6572aed55a8ab10f045eccb44eb46de2b815cb674c8fc388",
+          1669620394
+        ],
+        [
+          "95aa2b4972187fe60601f1ef318b9228739fb2c47769b5141cd6839b3b1fba88",
+          1669621581
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1u8dn0xf6llcnsunmrgsh8ccp9jluv0gu2vy8s2xd9232hwga724f0",
+      "sent": 2648,
+      "over_refunded": 2648,
+      "refund_txs": [
+        [
+          "c966e9f2b30fdaf0c5647a1b464063764fe38d943ecc3d72c02c318c87d92fab",
+          1668809372
+        ],
+        [
+          "7371fc1c1a5b8f0b6572aed55a8ab10f045eccb44eb46de2b815cb674c8fc388",
+          1669620394
+        ],
+        [
+          "95aa2b4972187fe60601f1ef318b9228739fb2c47769b5141cd6839b3b1fba88",
+          1669621581
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1u8h4sx6lzf2x3pjxd4htdjrhf8x6eyarq3kz5mj55680jjq6va4ff",
+      "sent": 2488,
+      "over_refunded": 2488,
+      "refund_txs": [
+        [
+          "f73462913238be6bb04adcd1681ddd4d68b9c1956ad6c742cd81d913b8b0c9ea",
+          1668985867
+        ],
+        [
+          "7371fc1c1a5b8f0b6572aed55a8ab10f045eccb44eb46de2b815cb674c8fc388",
+          1669620394
+        ],
+        [
+          "95aa2b4972187fe60601f1ef318b9228739fb2c47769b5141cd6839b3b1fba88",
+          1669621581
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1u8e0zlkvyyvsqlngpparlw3f7w9mu3gq2u5mr68c8tk3c9cwvzm5g",
+      "sent": 2387,
+      "over_refunded": 2387,
+      "refund_txs": [
+        [
+          "b01b0886ca91b4511f37aab6ee56159f218d4100423f7cd7ab23416b3c4f5a95",
+          1670838181
+        ],
+        [
+          "74976b7b3fc90d0827a69ecedf2df7a87cb8c60ed7b6151b7f16adb2267866b1",
+          1671704462
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1uy8eujeatrx2fse2n0qkw9p82uw33x8my67p9ufxcuza7asxyrwfz",
+      "sent": 2337,
+      "over_refunded": 2337,
+      "refund_txs": [
+        [
+          "b43535c18c2bdfa7e50e502a2ea5a9bed5a769c9369963f57e4b3d9541e2ba4b",
+          1668886970
+        ],
+        [
+          "7371fc1c1a5b8f0b6572aed55a8ab10f045eccb44eb46de2b815cb674c8fc388",
+          1669620394
+        ],
+        [
+          "95aa2b4972187fe60601f1ef318b9228739fb2c47769b5141cd6839b3b1fba88",
+          1669621581
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1u80smwm3n5x89eg9hetqldk7y80hqx8r2grnwj3pcpda2rg506ss4",
+      "sent": 2282,
+      "over_refunded": 2282,
+      "refund_txs": [
+        [
+          "b01b0886ca91b4511f37aab6ee56159f218d4100423f7cd7ab23416b3c4f5a95",
+          1670838181
+        ],
+        [
+          "74976b7b3fc90d0827a69ecedf2df7a87cb8c60ed7b6151b7f16adb2267866b1",
+          1671704462
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1u8d3lmz5r7fyvspttxruk8wx74tv82mpxlegwzzuxdkrtcg0t3exv",
+      "sent": 2213,
+      "over_refunded": 2213,
+      "refund_txs": [
+        [
+          "7371fc1c1a5b8f0b6572aed55a8ab10f045eccb44eb46de2b815cb674c8fc388",
+          1669620394
+        ],
+        [
+          "95aa2b4972187fe60601f1ef318b9228739fb2c47769b5141cd6839b3b1fba88",
+          1669621581
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1uy5trt95p0dtymdqssnlw2cjuaudmhs8az95q8tnuad2mageqac6t",
+      "sent": 2178,
+      "over_refunded": 2178,
+      "refund_txs": [
+        [
+          "b01b0886ca91b4511f37aab6ee56159f218d4100423f7cd7ab23416b3c4f5a95",
+          1670838181
+        ],
+        [
+          "74976b7b3fc90d0827a69ecedf2df7a87cb8c60ed7b6151b7f16adb2267866b1",
+          1671704462
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1uxtjp696ve7jf57mnymtaetjtjr5ta20ejfvvlsa4nlq79gtj3f0j",
+      "sent": 2174,
+      "over_refunded": 2174,
+      "refund_txs": [
+        [
+          "7371fc1c1a5b8f0b6572aed55a8ab10f045eccb44eb46de2b815cb674c8fc388",
+          1669620394
+        ],
+        [
+          "95aa2b4972187fe60601f1ef318b9228739fb2c47769b5141cd6839b3b1fba88",
+          1669621581
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1u9d825zwzd4tvpp2z09qtu4audfmpfqjfrkxyhew2vyamtchqlk53",
+      "sent": 2162,
+      "over_refunded": 2162,
+      "refund_txs": [
+        [
+          "7371fc1c1a5b8f0b6572aed55a8ab10f045eccb44eb46de2b815cb674c8fc388",
+          1669620394
+        ],
+        [
+          "95aa2b4972187fe60601f1ef318b9228739fb2c47769b5141cd6839b3b1fba88",
+          1669621581
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1u8py4tg9vj8jpjpg53pk0ytdtpmsa3esrerfcnyz85tkq4qt276tx",
+      "sent": 2106,
+      "over_refunded": 2106,
+      "refund_txs": [
+        [
+          "7371fc1c1a5b8f0b6572aed55a8ab10f045eccb44eb46de2b815cb674c8fc388",
+          1669620394
+        ],
+        [
+          "95aa2b4972187fe60601f1ef318b9228739fb2c47769b5141cd6839b3b1fba88",
+          1669621581
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1u9jw722yth38sd0m335lx8emhufdev7w26deufvd48dvydq2u560f",
+      "sent": 2103,
+      "over_refunded": 2103,
+      "refund_txs": [
+        [
+          "7371fc1c1a5b8f0b6572aed55a8ab10f045eccb44eb46de2b815cb674c8fc388",
+          1669620394
+        ],
+        [
+          "95aa2b4972187fe60601f1ef318b9228739fb2c47769b5141cd6839b3b1fba88",
+          1669621581
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1u8qu7h8rvaqkm8q9s9dk88ljfch2dxtdlrcv5rjugvxqwtg5l7lve",
+      "sent": 2100,
+      "over_refunded": 2100,
+      "refund_txs": [
+        [
+          "7371fc1c1a5b8f0b6572aed55a8ab10f045eccb44eb46de2b815cb674c8fc388",
+          1669620394
+        ],
+        [
+          "95aa2b4972187fe60601f1ef318b9228739fb2c47769b5141cd6839b3b1fba88",
+          1669621581
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1u90cyh08zcxwx2enyyl6fhrs537uxnh5jpdn4lj32j3ulacdm0ptq",
+      "sent": 2099,
+      "over_refunded": 2099,
+      "refund_txs": [
+        [
+          "7371fc1c1a5b8f0b6572aed55a8ab10f045eccb44eb46de2b815cb674c8fc388",
+          1669620394
+        ],
+        [
+          "95aa2b4972187fe60601f1ef318b9228739fb2c47769b5141cd6839b3b1fba88",
+          1669621581
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1uyapfcq9t4gzcxfg20a6zqh0ngluweawes8gzw25rzjts3g8djcfh",
+      "sent": 2098,
+      "over_refunded": 2098,
+      "refund_txs": [
+        [
+          "7371fc1c1a5b8f0b6572aed55a8ab10f045eccb44eb46de2b815cb674c8fc388",
+          1669620394
+        ],
+        [
+          "95aa2b4972187fe60601f1ef318b9228739fb2c47769b5141cd6839b3b1fba88",
+          1669621581
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1uyegmww6rul8wgrx3sgr77raq6ney0wr29e4rw9naujcquq38a7nr",
+      "sent": 2090,
+      "over_refunded": 2090,
+      "refund_txs": [
+        [
+          "b01b0886ca91b4511f37aab6ee56159f218d4100423f7cd7ab23416b3c4f5a95",
+          1670838181
+        ],
+        [
+          "74976b7b3fc90d0827a69ecedf2df7a87cb8c60ed7b6151b7f16adb2267866b1",
+          1671704462
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1u8lz4d6f76w6fu76ve9n66cfkm72lv2u2yfhuj7ppy64jxgfrnja8",
+      "sent": 16222,
+      "over_refunded": 58.524159,
+      "refund_txs": [
+        [
+          "7371fc1c1a5b8f0b6572aed55a8ab10f045eccb44eb46de2b815cb674c8fc388",
+          1669620394
+        ],
+        [
+          "95aa2b4972187fe60601f1ef318b9228739fb2c47769b5141cd6839b3b1fba88",
+          1669621581
+        ]
+      ]
+    },
+    {
+      "stake_address": "stake1uxckcjhu3hegz7vddlssnfpev02hzgrpmdryquxu8mz4fegf557cg",
+      "sent": 2562,
+      "over_refunded": 58.524159,
+      "refund_txs": [
+        [
+          "7371fc1c1a5b8f0b6572aed55a8ab10f045eccb44eb46de2b815cb674c8fc388",
+          1669620394
+        ],
+        [
+          "95aa2b4972187fe60601f1ef318b9228739fb2c47769b5141cd6839b3b1fba88",
+          1669621581
+        ]
+      ]
+    }
+  ]
+}

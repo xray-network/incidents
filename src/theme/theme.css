@@ -1,0 +1,573 @@
+/* The XRAY layout: the palette on Rspress, the top bar and the
+   logo, the full-width rails, the menu with its section titles and current-page bar, the outline, the search box, the
+   scrollbars and the theme switch. Only the layout: the content styles (headings, prose, links, code, tables,
+   details), its home page and its page arrows are left out, so the incidents' pages keep their own. */
+
+@import "./tokens.css";
+
+/* Map the XRAY palette onto the native Rspress navigation and docs components. */
+html:root {
+  --rp-font-family-base: var(--xr-font-sans);
+  --rp-font-family-mono: var(--xr-font-mono);
+  --rp-c-brand: var(--xr-link);
+  --rp-c-brand-light: var(--xr-action-hover);
+  --rp-c-brand-lighter: var(--xr-orange-200);
+  --rp-c-brand-dark: var(--xr-link-hover); /* Rspress draws hover and active text with it */
+  --rp-c-brand-darker: var(--xr-orange-800);
+  --rp-c-brand-tint: var(--xr-wash);
+  --rp-c-bg: var(--xr-canvas);
+  --rp-c-bg-soft: var(--xr-surface);
+  --rp-c-bg-mute: var(--xr-chip);
+  --rp-c-bg-alt: var(--xr-panel);
+  --rp-c-divider: var(--xr-border-strong);
+  --rp-c-divider-light: var(--xr-border);
+  --rp-c-text-0: var(--xr-fg);
+  --rp-c-text-1: var(--xr-fg);
+  --rp-c-text-2: var(--xr-fg-secondary);
+  --rp-c-text-3: var(--xr-fg-muted);
+  --rp-c-text-4: var(--xr-fg-disabled);
+  --rp-c-link: var(--xr-link);
+  --rp-radius: var(--xr-radius-panel);
+  --rp-radius-small: var(--xr-radius);
+  --rp-radius-large: var(--xr-radius-panel);
+  --rp-sidebar-width: 265px;
+  --spectre-content-width: 768px;
+  --spectre-layout-gutter: 24px;
+  --spectre-header-height: 64px;
+  --spectre-tabs-height: 0px;
+  /* Native sidebar, outline, and anchor offsets include both fixed rows. */
+  --rp-nav-height: calc(var(--spectre-header-height) + var(--spectre-tabs-height));
+  --spectre-sidebar-bg: var(--xr-surface);
+  --spectre-sidebar-item: var(--xr-fg-secondary);
+  --spectre-sidebar-header: var(--xr-fg-muted);
+  --spectre-symbol-color: var(--xr-brand);
+  --spectre-external-link-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20fill='none'%20viewBox='0%200%2024%2024'%20stroke='%23000'%20stroke-width='1.6'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='m12%205-7%207%207%207M5%2012h14'/%3E%3C/svg%3E");
+  --rp-content-padding-x: 48px;
+  --rp-content-padding-y: 64px;
+  --rp-outline-width: 200px;
+  --rp-sidebar-margin-left: 0px;
+  --rp-outline-margin-right: 0px;
+  --rp-code-block-bg: var(--xr-surface);
+  --rp-code-block-color: var(--xr-fg);
+  --rp-code-title-bg: var(--xr-chip);
+  --rp-code-block-border: 1px solid var(--xr-border);
+  --rp-code-block-shadow: none;
+  --rp-shadow-1: none;
+  --rp-shadow-2: none;
+  --rp-shadow-3: none;
+  --rp-shadow-4: none;
+  --rp-shadow-5: none;
+}
+
+html:root:is(.rp-dark, .dark) {
+  --spectre-symbol-color: var(--xr-link);
+  --rp-c-brand-light: var(--xr-link-hover);
+}
+
+html,
+body {
+  font-family: var(--xr-font-sans);
+  background: var(--xr-canvas);
+}
+
+/* The visual reference uses surface steps and hairlines instead of shadows. */
+*,
+*::before,
+*::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+/* The top bar spans the window: the logo at the left gutter, the search, switch and GitHub at the right one. */
+html .rp-nav {
+  height: var(--spectre-header-height);
+  padding-inline: var(--spectre-layout-gutter);
+  background: var(--xr-canvas);
+  border-bottom-color: var(--xr-border);
+}
+
+/* Navigation rails follow the viewport edges; prose keeps a readable measure. */
+html .rp-doc-layout__container,
+html .rp-doc-layout__menu {
+  width: calc(100% - 2 * var(--spectre-layout-gutter));
+  max-width: none;
+  margin-inline: auto;
+}
+
+html .rp-doc-layout__doc {
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+}
+
+html .rp-doc-layout__doc-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--spectre-content-width) + 2 * var(--rp-content-padding-x));
+  margin-inline: auto;
+  font-size: 16px;
+}
+
+html .rp-doc-layout__doc-container .rp-doc {
+  font-size: 16px;
+}
+
+@media (min-width: 1280px) {
+  html .rp-doc-layout__outline {
+    flex: 0 0 var(--rp-outline-width);
+  }
+}
+
+/* The logo: the XRAY wordmark, black on light and white on dark, with its orange ray (an image per theme, 146 units
+   tall: the ray starts on the Y's right side and rises from the baseline to a tip 52 above the letters; the letters
+   fill the bottom 94), then the product name as text inside the same logo box (NavTitle.tsx), so they are one unit.
+   The image ends on the ray's edge and the name starts there: there is no space around the ray. The box is a flex row
+   aligned on baselines: the image offers its bottom edge, the wordmark's baseline, and the name sits on it. */
+html .rp-nav__title__link {
+  min-height: 44px;
+  gap: 0;
+  color: var(--xr-fg);
+  line-height: 1;
+}
+
+/* The logo does not dim under the pointer: it is the mark, not a control that needs a hover state. */
+html .rp-nav__title__link:hover {
+  opacity: 1;
+}
+
+html .rp-nav__title__logo {
+  --site-logo-h: 23px;
+  position: relative;
+  top: -3px; /* the bar centers the whole image, ray tip included; this centers the letters on the bar's text */
+  display: flex;
+  align-items: baseline; /* the image (tallest, unmoved) offers its bottom edge as the baseline; the name sits on it */
+  margin-right: 0;
+  line-height: 1;
+}
+
+html .rp-nav__title__logo-image {
+  width: auto;
+  height: var(--site-logo-h);
+}
+
+html .rp-nav__title__suffix {
+  margin-left: 0; /* the name starts on the ray's own edge */
+  color: var(--xr-fg);
+  font: 650 calc(var(--site-logo-h) * 17 / 23)/1 var(--xr-font-sans); /* 17px beside the 23px logo */
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+@media (max-width: 360px) {
+  html .rp-nav__title__suffix {
+    font-size: 13px;
+  }
+}
+
+/* An arrow, rotated to mark external destinations. */
+html .rp-nav-menu a[target="_blank"]::after,
+html .rp-sidebar-item.rp-link[target="_blank"]::after,
+html .rp-nav-screen-menu-item.rp-link[target="_blank"] .rp-nav-screen-menu-item__left::after {
+  content: "";
+  display: inline-block;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin: 0 0 0 6px;
+  background-color: currentColor;
+  transform: rotate(135deg);
+  vertical-align: -2px;
+  -webkit-mask: var(--spectre-external-link-icon) center / contain no-repeat;
+  mask: var(--spectre-external-link-icon) center / contain no-repeat;
+}
+
+html .rp-search-button {
+  border: 1px solid var(--xr-border);
+  border-radius: var(--xr-radius-pill);
+  background: var(--xr-surface);
+}
+
+html .rp-sidebar-section-header {
+  color: var(--spectre-sidebar-header);
+  font: 600 11px/1.5 var(--xr-font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+html .rp-sidebar-section-header__left {
+  color: inherit;
+  font: inherit;
+}
+
+html .rp-doc-layout__sidebar {
+  background: var(--spectre-sidebar-bg);
+}
+
+html .rp-sidebar-item {
+  min-height: 36px;
+  padding: 6px 12px;
+  margin-top: 2px;
+  border-radius: 6px;
+  color: var(--spectre-sidebar-item);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 24px;
+  /* A group's chevron follows its text instead of sitting at the far right; the row stays full width. */
+  justify-content: flex-start;
+  gap: 4px;
+}
+
+/* The sidebar is text only: no item icons, even if one is configured. */
+html .rp-sidebar-item__icon {
+  display: none;
+}
+
+/* Hover: no fill, the text turns a softer blue (the link color mixed toward the canvas, so it reads as less
+   contrast in both themes). The current page keeps the full link blue. */
+html .rp-sidebar-item:hover,
+html .rp-sidebar-item--pending {
+  color: color-mix(in srgb, var(--xr-link) 65%, var(--rp-c-bg));
+  background: transparent;
+}
+
+/* On dark the canvas is near black, so mixing toward it darkens the blue; mix toward the items' own light text
+   instead, for a soft lighter blue. */
+html:root:is(.rp-dark, .dark) .rp-sidebar-item:hover,
+html:root:is(.rp-dark, .dark) .rp-sidebar-item--pending {
+  color: color-mix(in srgb, var(--xr-link) 60%, var(--spectre-sidebar-item));
+}
+
+/* The current page: link color at the items' regular weight, no fill, also on hover. */
+html .rp-sidebar-item--active,
+html .rp-sidebar-item--active:hover {
+  color: var(--xr-link);
+  background: transparent;
+}
+
+html .rp-sidebar-menu,
+html .rp-doc-layout__outline {
+  background: var(--xr-canvas);
+}
+
+html .rp-doc-layout__outline {
+  backdrop-filter: none;
+}
+
+html .rp-outline,
+html .rp-outline__title,
+html .rp-outline__action-row,
+html .rp-outline .rp-toc-item__text {
+  font-size: 14px;
+}
+
+html :where(a, button, input):focus-visible {
+  outline: 2px solid var(--xr-focus);
+  outline-offset: 3px;
+}
+
+/* The search field shows focus on its own rounded box (Rspress colors that border), so the input inside it takes
+   no second ring. */
+html .rp-search-panel__input:focus-visible {
+  outline: none;
+}
+
+@media (min-width: 769px) {
+  html .rp-doc-layout__sidebar {
+    display: flex;
+    flex-direction: column;
+    top: calc(var(--rp-nav-height) + var(--rp-banner-height, 0px));
+    height: calc(100dvh - var(--rp-nav-height) - var(--rp-banner-height, 0px));
+    max-height: calc(100dvh - var(--rp-nav-height) - var(--rp-banner-height, 0px));
+    /* Item and section-header text starts 12px inside; pull it back in line with the nav logo. The negative top
+       margin is Rspress's own: on middle widths it lifts the sidebar over the "Menu / On this page" bar, so it
+       starts right under the main top bar (the bar has no height on wide screens, so nothing moves there). */
+    margin: calc(-1 * var(--rp-sidebar-menu-height, 0px)) 0 0 -12px;
+    left: auto;
+    /* 12px on the right keeps item fills off the content; 40px at the bottom keeps the last item well off the
+       window edge when the list is scrolled to the end. No border: the sidebar and the content share the canvas. */
+    padding: 32px 12px 40px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  html .rp-doc-layout__sidebar > * {
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  html:root {
+    --spectre-layout-gutter: 16px;
+    --rp-content-padding-x: 0px;
+  }
+}
+
+/* Native controls follow the docs appearance switch. */
+html:root {
+  color-scheme: light;
+}
+html:root:is(.rp-dark, .dark) {
+  color-scheme: dark;
+}
+
+/* The active search result uses the same fill as the primary button. */
+html .rp-suggest-item--current .rp-suggest-item__link {
+  background-color: var(--xr-action);
+}
+
+/* Middle widths: the sidebar lies over the second bar, so it needs a solid background. */
+@media (min-width: 769px) and (max-width: 1279px) {
+  html .rp-doc-layout__sidebar {
+    background: var(--rp-c-bg);
+  }
+}
+
+/* Left sidebar rail: a 1px gray line on the logo's left edge, 16px short of the top bar and of the bottom. It is a
+   background line (shadows are off site-wide), fixed to the sidebar's box, so it stays put as the list scrolls and
+   takes no space. Item and section text starts 16px to its right; the current page marks the rail with a 3px bar.
+   --site-rail-x: the rail's position inside the sidebar box. --site-bar-x: the bar's position inside an item. */
+html .rp-doc-layout__sidebar {
+  --site-rail-x: 12px;
+  --site-bar-x: 11px;
+  background-image: linear-gradient(var(--xr-border), var(--xr-border));
+  background-size: 1px calc(100% - 32px);
+  background-position: var(--site-rail-x) 16px;
+  background-repeat: no-repeat;
+}
+
+html .rp-sidebar-item--active {
+  position: relative;
+}
+
+html .rp-sidebar-item--active::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: var(--site-bar-x);
+  width: 3px;
+  background: var(--xr-link);
+}
+
+/* Desktop: the sidebar box starts 12px left of the logo, so text moves to rail + 16px. Rspress writes each item's
+   left padding inline (by depth), hence !important. */
+@media (min-width: 769px) {
+  html .rp-doc-layout__sidebar .rp-sidebar-section-header,
+  html .rp-doc-layout__sidebar .rp-sidebar-item[data-depth="0"] {
+    padding-left: 28px !important;
+  }
+  html .rp-doc-layout__sidebar .rp-sidebar-item[data-depth="1"] {
+    padding-left: 44px !important;
+  }
+  html .rp-doc-layout__sidebar .rp-sidebar-item[data-depth="2"] {
+    padding-left: 60px !important;
+  }
+}
+
+/* Phones: the drawer box starts at the screen edge and its items 20px in; the logo is 16px in, and the text is
+   already 16px past it. */
+@media (max-width: 768px) {
+  html .rp-doc-layout__sidebar {
+    --site-rail-x: 16px;
+    --site-bar-x: -5px;
+  }
+}
+
+/* Section titles stay at the top of the sidebar while their items scroll; the next title covers the previous one.
+   A stuck title needs a solid background, and it redraws its own piece of the rail so the line stays continuous. */
+html .rp-doc-layout__sidebar {
+  --site-sidebar-surface: var(--rp-c-bg);
+  --site-sidebar-pad-top: 32px; /* the sidebar's own top padding; a stuck title sits above it, at the real top */
+  --site-sidebar-pad-bottom: 40px;
+}
+
+html .rp-doc-layout__sidebar .rp-sidebar-section-header {
+  position: sticky;
+  top: calc(-1 * var(--site-sidebar-pad-top));
+  z-index: 2;
+  /* More room around the label, taken back by the margins: same place at rest; when stuck, 12px below the top bar
+     and a little air before the items sliding under it. */
+  margin-top: -8px;
+  margin-bottom: -4px;
+  padding-top: 12px;
+  padding-bottom: 8px;
+  /* Solid from just right of the rail: the rail column stays see-through, so the one fixed rail (the sidebar's
+     background) shows with its gaps, instead of a piece that would glue it to the top. */
+  background: linear-gradient(to right, transparent calc(var(--site-rail-x) + 1px), var(--site-sidebar-surface) 0);
+}
+
+/* Room before each section title after the first, so the sections read as groups. */
+html .rp-doc-layout__sidebar .rp-sidebar-section-header:not(:first-child) {
+  margin-top: 16px;
+}
+
+@media (max-width: 768px) {
+  html .rp-doc-layout__sidebar {
+    --site-sidebar-surface: var(--spectre-sidebar-bg);
+    --site-sidebar-pad-top: 20px;
+    --site-sidebar-pad-bottom: 120px;
+  }
+  /* In the drawer the rail runs left of the titles' boxes, so a title never covers it: no redrawn piece. */
+  html .rp-doc-layout__sidebar .rp-sidebar-section-header {
+    background: var(--site-sidebar-surface);
+  }
+}
+
+/* The "Menu / On this page" bar spans the top bar's width; 5px inside its edges on both sides. */
+html .rp-sidebar-menu {
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+/* Inner fades at the sidebar's top and bottom edges, in the sidebar's surface color (white in light theme, black in
+   dark): two pinned gradient layers over the scrolling items (shadows are off site-wide). Each shows only when there
+   is more to scroll that way: hidden by default, and the scroll timeline (active only while the list overflows)
+   fades it in. So a short list that fits shows none, and browsers without scroll-driven animations show none.
+   Under pinned titles (z-index 2). */
+html .rp-doc-layout__sidebar {
+  scroll-timeline: --site-sidebar block;
+}
+
+html .rp-doc-layout__sidebar::before,
+html .rp-doc-layout__sidebar::after {
+  content: "";
+  position: sticky;
+  z-index: 1;
+  display: block;
+  flex: none;
+  height: 24px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+html .rp-doc-layout__sidebar::before {
+  top: calc(-1 * var(--site-sidebar-pad-top));
+  margin-bottom: -24px;
+  background: linear-gradient(var(--site-sidebar-surface), transparent);
+  animation: site-sidebar-fade-in linear both;
+  animation-timeline: --site-sidebar;
+  animation-range: 0 24px;
+}
+
+html .rp-doc-layout__sidebar::after {
+  bottom: calc(-1 * var(--site-sidebar-pad-bottom));
+  margin-top: -24px;
+  background: linear-gradient(transparent, var(--site-sidebar-surface));
+  animation: site-sidebar-fade-out linear both;
+  animation-timeline: --site-sidebar;
+  animation-range: calc(100% - 24px) 100%;
+}
+
+@keyframes site-sidebar-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes site-sidebar-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Middle widths: the top bar's section links do not fit beside the search box (the bar would scroll sideways); the
+   sidebar and the menu button carry the same links. */
+@media (max-width: 1000px) {
+  html .rp-nav-menu--right {
+    display: none;
+  }
+}
+
+/* Scrollbars: one thin style everywhere (the page, the sidebar and outline, code blocks, the search panel, demos),
+   a thumb in the theme's border tone on a clear track, in both themes (darker on hover where the browser draws
+   ::-webkit-scrollbar). Elements that hide their
+   scrollbar (scrolling tab rows) keep doing so: their own rules are more specific. */
+html,
+html *,
+html .rp-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--xr-scrollbar) transparent;
+}
+
+/* Browsers without scrollbar-color (Safari) draw the same: an 8px gutter, a 4px rounded thumb. */
+html ::-webkit-scrollbar,
+html .rp-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+html ::-webkit-scrollbar-track,
+html ::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+html ::-webkit-scrollbar-thumb,
+html .rp-scrollbar::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: var(--xr-scrollbar) padding-box;
+}
+
+html ::-webkit-scrollbar-thumb:hover,
+html .rp-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--xr-scrollbar-hover) padding-box;
+}
+
+/* The top bar's left side never gives way: the logo and its title keep their width and stay on one line, and
+   the links on the right go first (below 1000px). */
+html .rp-nav__left {
+  flex: none;
+}
+
+html .rp-nav-menu--left .rp-nav-menu__item__container {
+  white-space: nowrap;
+}
+
+/* Theme switch (SwitchAppearance.tsx). The theme changes as one view transition, the ray drawn over it: no cross-fade, and the new theme on top whichever
+   way it goes (Rspress puts the old one on top when switching to dark, for its own shrinking circle). */
+html:root::view-transition-old(root),
+html:root::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html:root::view-transition-old(root) {
+  z-index: 1;
+}
+html:root::view-transition-new(root) {
+  z-index: 9999;
+}
+html.rp-appearance-transition .rspress-doc {
+  view-transition-name: none !important;
+}
+
+/* The switch's icons (from Rspress's own SwitchAppearance, whose stylesheet this switch replaces): the sun on
+   light, the moon on dark. */
+.rp-switch-appearance {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--rp-c-text-2);
+  cursor: pointer;
+}
+.rp-switch-appearance:hover {
+  color: var(--rp-c-text-1);
+}
+.rp-switch-appearance__icon--sun {
+  display: block;
+}
+.rp-switch-appearance__icon--moon,
+.rp-dark .rp-switch-appearance__icon--sun {
+  display: none;
+}
+.rp-dark .rp-switch-appearance__icon--moon {
+  display: block;
+}

@@ -1,0 +1,62 @@
+---
+title: "Half the nodes disconnect"
+project: "Cardano"
+date: "2023-01-22T00:09:00Z"
+draft: true
+summary: "About half of Cardano's relays and block producers disconnected or restarted for about two minutes, between blocks 8300569 and 8300570; the chain kept running."
+figures:
+  Kind: "Network"
+---
+
+import { IncidentHeader, Files, Bounty } from '@theme'
+
+<IncidentHeader>
+
+About half of Cardano's relays and block producers disconnected or restarted for about two minutes, between blocks 8300569 and 8300570; the chain kept running.
+
+</IncidentHeader>
+
+## Files
+
+<Files />
+
+## Summary
+
+- **What happened:** About 50% of nodes disconnected from a peer or restarted at once
+- **When:** 22 January 2023, 00:09 UTC, about two minutes
+- **Loss:** None reported
+- **Damage:** not yet measured
+- **Who was affected:** Stake pool operators; no user funds
+- **How it was resolved:** The nodes recovered without a restart of the network; IOG called it a transient anomaly
+
+## How it happened
+
+A transient anomaly made nodes either restart or drop a peer, as their design allows; the root cause was still under investigation when last reported.
+
+## Who was affected
+
+Stake pool operators; no user funds.
+
+## Damage
+
+Not yet measured. The figures on this page are as first reported and have not been checked on the chain.
+
+## How it was resolved
+
+The nodes recovered without a restart of the network; IOG called it a transient anomaly.
+
+## Bounty
+
+No bounty is known for this incident.
+
+<Bounty />
+
+## Sources
+
+- [Cointelegraph: Cardano recovers from an outage on 50% of nodes](https://cointelegraph.com/news/cardano-recovers-from-an-outage-on-50-relay-and-block-producing-nodes)
+- [CryptoSlate: 50% of nodes hit with disconnection bug](https://cryptoslate.com/50-of-cardano-nodes-hit-with-disconnection-bug-input-output-investigates/)
+
+## Method
+
+**Draft.** Compiled on 2026-12-17 from the public reports under Sources only: nothing on this page has been checked on the
+chain yet, and its figures are as first reported. To research it, see [CONTRIBUTING.md](https://github.com/xray-network/incidents/blob/main/CONTRIBUTING.md).

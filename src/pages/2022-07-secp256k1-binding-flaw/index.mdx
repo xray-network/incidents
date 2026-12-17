@@ -1,0 +1,63 @@
+---
+title: "SECP256k1 binding flaw"
+project: "Cardano"
+date: "2022-07-15"
+draft: true
+summary: "Two planned Plutus functions for ECDSA and Schnorr signatures passed unchecked bytes to libsecp256k1. It was triggered on the legacy testnet, which was replaced by Preview and Pre-Production; it never reached mainnet."
+affected: "Legacy testnet users"
+figures:
+  Kind: "Vulnerability"
+---
+
+import { IncidentHeader, Files, Bounty } from '@theme'
+
+<IncidentHeader>
+
+Two planned Plutus functions for ECDSA and Schnorr signatures passed unchecked bytes to libsecp256k1. It was triggered on the legacy testnet, which was replaced by Preview and Pre-Production; it never reached mainnet.
+
+</IncidentHeader>
+
+## Files
+
+<Files />
+
+## Summary
+
+- **What happened:** A flaw in planned signature-checking built-ins, triggered on the legacy public testnet
+- **When:** 15 July to 19 August 2022
+- **Loss:** None reported
+- **Damage:** not yet measured
+- **Who was affected:** Users of the legacy public testnet; no mainnet users
+- **How it was resolved:** The legacy testnet was deprecated and replaced by Preview and Pre-Production; rewritten, audited bindings reached mainnet in the Valentine hard fork of February 2023
+
+## How it happened
+
+The functions handed raw bytes to the C library where it expected parsed keys. Node 1.35.3 then could not replay history that 1.35.2 had accepted on the testnet. Had the functions been live on mainnet, malformed input could have crashed every node, by the official report.
+
+## Who was affected
+
+Users of the legacy public testnet; no mainnet users.
+
+## Damage
+
+Not yet measured. The figures on this page are as first reported and have not been checked on the chain.
+
+## How it was resolved
+
+The legacy testnet was deprecated and replaced by Preview and Pre-Production; rewritten, audited bindings reached mainnet in the Valentine hard fork of February 2023.
+
+## Bounty
+
+No bounty is known for this incident.
+
+<Bounty />
+
+## Sources
+
+- [Intersect: SECP bindings security issue report](https://updates.cardano.intersectmbo.org/2023-08-17-secp-issue)
+- [Cardano Incident Catalogue: SECP256k1 binding flaw](https://github.com/ptrdsh/cardano-incident-catalogue/blob/main/CID-202203/README.md)
+
+## Method
+
+**Draft.** Compiled on 2026-12-17 from the public reports under Sources only: nothing on this page has been checked on the
+chain yet, and its figures are as first reported. To research it, see [CONTRIBUTING.md](https://github.com/xray-network/incidents/blob/main/CONTRIBUTING.md).

@@ -1,0 +1,67 @@
+---
+title: "Intersect member portal breach"
+project: "Intersect"
+date: "2026-12-06"
+draft: true
+summary: "An attacker used a backend API flaw to take over an admin account in Intersect's members portal, copied members' IDs, tax and contact records, took about 4,400 ADA from its hot wallet and sent phishing as calendar invites."
+loss: 4400
+token: "ADA"
+loss_usd: 600 # 4400 ADA at the time; see Damage
+affected: "Intersect members"
+figures:
+  Kind: "Hack"
+---
+
+import { IncidentHeader, Files, Bounty } from '@theme'
+
+<IncidentHeader>
+
+An attacker used a backend API flaw to take over an admin account in Intersect's members portal, copied members' IDs, tax and contact records, took about 4,400 ADA from its hot wallet and sent phishing as calendar invites.
+
+</IncidentHeader>
+
+## Files
+
+<Files />
+
+## Summary
+
+- **What happened:** The members portal of Cardano's member organisation was breached and members' personal data copied
+- **When:** 6 to 7 December 2026
+- **Loss:** About 4,400 ADA from the portal's operational hot wallet, and members' personal data
+- **Damage:** about $600 at the time
+- **Who was affected:** Intersect members whose identity documents, tax numbers, wallet addresses and card details were in the portal
+- **How it was resolved:** The system was taken offline at 07:04 UTC on 7 December and badge minting halted; the Cardano network, members' wallets and the treasury contracts were not affected
+
+## How it happened
+
+The attacker exploited a vulnerability in the portal's backend API and got in through an administrator password-reset token. They also got a key able to mint membership badges and keys for sending email as Intersect.
+
+## Who was affected
+
+Intersect members whose identity documents, tax numbers, wallet addresses and card details were in the portal.
+
+## Damage
+
+The loss in USD at the time, from the loss as first reported: 4,400 ADA at Binance's ADA/USDT close of $0.1291 on 6 December 2026: about $600. Not yet checked on the chain.
+
+## How it was resolved
+
+The system was taken offline at 07:04 UTC on 7 December and badge minting halted; the Cardano network, members' wallets and the treasury contracts were not affected.
+
+## Bounty
+
+No bounty is known for this incident.
+
+<Bounty />
+
+## Sources
+
+- [Altcoin Buzz: Intersect says hack copied IDs and 4,400 ADA](https://www.altcoinbuzz.io/cardano-s-intersect-says-hack-copied-ids-and-4-400-ada)
+- [TokenPost: Intersect says portal attack exposed user documents](https://www.tokenpost.com/news/technology/72240)
+- [PANews: Intersect member portal attacked](https://panews.io/articles/01a25eb5-2c08-77f7-a53f-785f0a9fd6ac)
+
+## Method
+
+**Draft.** Compiled on 2026-12-17 from the public reports under Sources only: nothing on this page has been checked on the
+chain yet, and its figures are as first reported. To research it, see [CONTRIBUTING.md](https://github.com/xray-network/incidents/blob/main/CONTRIBUTING.md).
