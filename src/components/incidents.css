@@ -639,7 +639,8 @@ small {
   color: var(--mut);
   font-size: 13px;
 }
-.filters-reset {
+.filters-reset,
+.filters-link {
   padding: 0;
   border: 0;
   background: none;
@@ -649,6 +650,21 @@ small {
   text-decoration-color: var(--o);
   text-underline-offset: 3px;
   cursor: pointer;
+}
+/* The "Active with bounty" shortcut beside the tags: a link, in the filters' small type; plain text once its tags are chosen. */
+.filters-link {
+  margin-left: 8px;
+  font-size: 13px;
+}
+.filters-link[aria-pressed="true"] {
+  color: var(--mut);
+  text-decoration: none;
+  cursor: default;
+}
+.filters-link:focus-visible {
+  outline: 2px solid var(--o);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 /* The date column's header sorts: newest first, or oldest. */
 .th-sort {

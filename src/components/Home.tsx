@@ -61,6 +61,8 @@ function CopyPrompt({ text }: { text: string }) {
 
 /** The catalog's tags on first load: none, so every incident shows (All). */
 const DEFAULT_TAGS: string[] = []
+/** The tags the "Active with bounty" link chooses. */
+const ACTIVE_BOUNTY = ["state:active", "bounty:yes"]
 
 type Option = { id: string; label: string; dot?: Record<string, string> }
 
@@ -306,6 +308,15 @@ export function Home() {
             clear={() => setChosen(new Set())}
             multi
           />
+          {/* A shortcut: the tags set to Active and Bounty, the incidents open for investigators with a reward. */}
+          <button
+            type="button"
+            className="filters-link"
+            aria-pressed={chosen.size === ACTIVE_BOUNTY.length && ACTIVE_BOUNTY.every((t) => chosen.has(t))}
+            onClick={() => setChosen(new Set(ACTIVE_BOUNTY))}
+          >
+            Active with bounty
+          </button>
           <p className="filters-count">
             {shown.length} of {incidents.length} {incidents.length === 1 ? "incident" : "incidents"} · {active} active
             {filtered && (
