@@ -285,16 +285,16 @@ small {
 .btn {
   display: inline-flex;
   align-items: center;
-  height: 28px;
-  padding: 0 11px;
+  min-height: var(--control-height);
+  padding: 8px 16px;
   border: 1px solid var(--line-2);
   border-radius: 99px;
   background: none;
   color: var(--fg);
   font-family: inherit;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
-  line-height: 1;
+  line-height: 1.2;
   cursor: pointer;
   transition: border-color 0.2s;
 }
@@ -305,7 +305,6 @@ small {
   border-color: var(--o);
   background: var(--o);
   color: #000;
-  font-weight: 600;
 }
 .ask-text {
   margin: 12px 0 0;
@@ -465,9 +464,6 @@ small {
   margin: 28px 0 0;
 }
 .home-hero .home-cta .btn {
-  height: 38px;
-  padding: 0 18px;
-  font-size: 14px;
   text-decoration: none;
 }
 .home-hero .home-cta .btn-main:hover {
@@ -492,7 +488,7 @@ small {
 .search input {
   box-sizing: border-box;
   width: 260px;
-  height: 38px;
+  height: var(--control-height);
   padding: 0 14px 0 36px;
   border: 0;
   border-radius: 12px;
@@ -517,7 +513,7 @@ small {
   }
 }
 .picker-btn {
-  height: 38px;
+  height: var(--control-height);
   padding: 0 34px 0 14px;
   border: 0;
   border-radius: 12px;

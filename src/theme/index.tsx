@@ -3,7 +3,7 @@
 // incident pages import from "@theme" (src/components), so a page needs no path to them.
 
 import "./theme.css"
-import { createElement } from "react"
+import { createElement, useEffect } from "react"
 import { usePageData } from "@rspress/core/runtime"
 import { Layout as BasicLayout } from "@rspress/core/theme-original"
 import { NavTitle } from "./NavTitle"
@@ -14,6 +14,18 @@ import { Footer } from "../components/Footer"
 function Layout() {
   const { page } = usePageData()
   const doc = page.pageType === "doc"
+
+  useEffect(() => {
+    const root = document.documentElement
+    const update = () => root.toggleAttribute("data-nav-scrolled", window.scrollY > 8)
+    update()
+    window.addEventListener("scroll", update, { passive: true })
+    return () => {
+      window.removeEventListener("scroll", update)
+      root.removeAttribute("data-nav-scrolled")
+    }
+  }, [])
+
   return (
     <BasicLayout
       navTitle={<NavTitle />}

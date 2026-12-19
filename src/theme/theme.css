@@ -34,6 +34,7 @@ html:root {
   --spectre-content-width: 768px;
   --spectre-layout-gutter: 24px;
   --spectre-header-height: 64px;
+  --control-height: 40px;
   --spectre-tabs-height: 0px;
   /* Native sidebar, outline, and anchor offsets include both fixed rows. */
   --rp-nav-height: calc(var(--spectre-header-height) + var(--spectre-tabs-height));
@@ -82,8 +83,43 @@ body {
 html .rp-nav {
   height: var(--spectre-header-height);
   padding-inline: var(--spectre-layout-gutter);
-  background: var(--xr-canvas);
-  border-bottom-color: var(--xr-border);
+  background: transparent;
+  border-bottom-color: transparent;
+  transition: border-color 0.3s;
+}
+
+/* Blur the backdrop separately to keep the search panel fixed to the viewport. */
+html .rp-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--xr-canvas) 78%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(18px);
+  backdrop-filter: saturate(1.4) blur(18px);
+}
+
+html[data-nav-scrolled] .rp-nav,
+html .rp-nav:has(.rp-nav-hamburger--active) {
+  border-bottom-color: light-dark(var(--xr-border), #232222);
+}
+
+html .rp-nav :is(.rp-nav-hamburger, .rp-search-button--mobile, .rp-switch-appearance, .rp-social-links__item) {
+  width: var(--control-height);
+  height: var(--control-height);
+}
+
+html .rp-nav-hamburger {
+  border-radius: var(--xr-radius-pill);
+  padding: 10px;
+}
+
+html .rp-nav__others {
+  gap: 8px;
+}
+
+html .rp-nav-menu__divider {
+  margin-right: 6px;
 }
 
 /* Navigation rails follow the viewport edges; prose keeps a readable measure. */
@@ -182,6 +218,7 @@ html .rp-nav-screen-menu-item.rp-link[target="_blank"] .rp-nav-screen-menu-item_
 }
 
 html .rp-search-button {
+  height: var(--control-height);
   border: 1px solid var(--xr-border);
   border-radius: var(--xr-radius-pill);
   background: var(--xr-surface);
