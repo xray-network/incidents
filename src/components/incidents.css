@@ -167,6 +167,15 @@ small {
   overflow-x: auto;
 }
 
+/* Match the XRAY/Network homepage column and responsive gutters. */
+.home,
+.site-foot:not(.site-foot--doc) {
+  --column-pad: clamp(20px, 4vw, 32px);
+  width: calc(100% - 2 * var(--column-pad));
+  max-width: 1136px;
+  margin-inline: auto;
+}
+
 /* ---------- Footer, under every page ---------- */
 
 .site-foot {
@@ -174,15 +183,13 @@ small {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 16px 32px;
-  max-width: 1440px;
-  margin: 48px auto 0;
-  padding: 32px 24px 40px;
+  margin-top: 48px;
+  padding: 32px 0 40px;
   border-top: 1px solid var(--line);
   color: var(--mut);
   font-size: 14px;
 }
 .site-foot--doc {
-  max-width: none;
   margin: 64px 0 0;
   padding: 28px 0 32px;
 }
@@ -396,11 +403,6 @@ small {
 
 /* ---------- The homepage ---------- */
 
-.home {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 0 clamp(16px, 3.6vw, 48px);
-}
 .home-hero {
   padding: clamp(48px, 8vw, 110px) 0 48px;
 }
@@ -712,30 +714,30 @@ th[aria-sort] .th-sort {
 /* The catalog: one row an incident, the columns well apart. */
 .catalog {
   width: 100%;
-  min-width: 1180px;
+  min-width: 1136px;
   table-layout: fixed;
   border-collapse: collapse;
   font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
-/* Each column's width, its 40px gap included; the incident takes the rest. */
+/* Each column's width, its 28px gap included; the incident takes the rest. */
 .catalog .w-date {
-  width: 140px;
+  width: 128px;
 }
 .catalog .w-project {
-  width: 160px;
+  width: 148px;
 }
 .catalog .w-loss {
-  width: 190px;
+  width: 178px;
 }
 .catalog .w-affected {
-  width: 140px;
+  width: 128px;
 }
 .catalog .w-status {
   width: 210px;
 }
 .catalog th {
-  padding: 10px 40px 10px 0;
+  padding: 10px 28px 10px 0;
   border-bottom: 1px solid var(--line-2);
   color: var(--mut);
   font: 500 11px / 1.4 var(--m);
@@ -745,7 +747,7 @@ th[aria-sort] .th-sort {
   white-space: nowrap;
 }
 .catalog td {
-  padding: 18px 40px 18px 0;
+  padding: 18px 28px 18px 0;
   border-bottom: 1px solid var(--line);
   vertical-align: top;
 }
