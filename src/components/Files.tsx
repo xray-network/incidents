@@ -6,7 +6,7 @@
 //       title: "Fund flow map"
 //       description: "Where the stolen XRAY v1 and its ADA went."
 
-import { useFrontmatter, usePageData } from "@rspress/core/runtime"
+import { useFrontmatter, usePageData, withBase } from "@rspress/core/runtime"
 import { useEditLink } from "@rspress/core/theme-original"
 import { incidentId } from "./format"
 
@@ -67,7 +67,7 @@ export function Files() {
   return (
     <ul className="cards rp-not-doc">
       {files.map(({ file, title, description }) => (
-        <Card key={file} href={`/${id}/${file}`} title={title ?? file} text={description} {...kindOf(file)} />
+        <Card key={file} href={withBase(`/${id}/${file}`)} title={title ?? file} text={description} {...kindOf(file)} />
       ))}
       {edit && (
         <Card

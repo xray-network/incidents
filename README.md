@@ -1,7 +1,7 @@
 # Cardano incidents
 
 An open catalog of incidents in the Cardano ecosystem, at
-[incidents.xraynetwork.io](https://incidents.xraynetwork.io): hacks, exploits, scams, outages and costly mistakes, at
+[wiki.xraynetwork.io/incidents](https://wiki.xraynetwork.io/incidents): hacks, exploits, scams, outages and costly mistakes, at
 any project, from 2017 on. Each incident has a report that says what happened, who was affected, what was lost and
 whether it was made right, with the transactions and sources behind every figure.
 
@@ -11,7 +11,7 @@ from public reports, not yet checked on the chain: a good place to start.
 ## What an incident record holds
 
 Every incident is one folder, `src/pages/<id>/`, named `YYYY-MM-short-name`, which is also its address on the site
-(`/<id>/`). In it:
+(`/incidents/<id>/`). In it:
 
 - `index.mdx`: the report. Its frontmatter is the record the catalog reads (title, project, date, tags, loss); the
   body is the report itself, in Markdown, under the same sections as every other incident.
@@ -163,7 +163,7 @@ code).
 | --------------------- | ------------------------------------------------------------------------------------------- |
 | `src/pages/<id>/`     | The incidents, one folder each (see above).                                                 |
 | `src/pages/index.mdx` | The homepage: the catalog, read from every incident's frontmatter, with search and filters. |
-| `src/pages/public/`   | Files published at the site's root: favicons, the logo, `_headers`, `robots.txt`.           |
+| `src/pages/public/`   | Files published under `/incidents/`, including favicons and the logo.                       |
 | `src/components/`     | The incident pages' components and styles: header, files, popups, tags, bounty, catalog.    |
 | `src/theme/`          | The XRAY theme: palette, top bar, logo, menu, theme switch.                                 |
 | `rspress.config.ts`   | The site's config, with the menu built from the incidents' frontmatter.                     |
@@ -172,13 +172,14 @@ The components a report uses come from `@theme`, with no path.
 
 ```sh
 npm install
-npm run dev        # serve at http://localhost:8802, reloading on changes
+npm run dev        # serve at http://localhost:8802/incidents/, reloading on changes
 npm run build      # build into build/
-npm run preview    # serve build/
+npm run preview    # serve the local build at /incidents/
 npm run typecheck  # tsc
-npm run deploy     # build and deploy to incidents.xraynetwork.io
+npm run deploy     # build and deploy to wiki.xraynetwork.io/incidents
 npm run format     # prettier
 ```
 
-Deploying needs Cloudflare access (`wrangler login`); the custom domain `incidents.xraynetwork.io` is set in
-`wrangler.jsonc`.
+Deploy with Cloudflare access (`wrangler login`). The Worker serves both `/incidents` and `/incidents/*` on
+`wiki.xraynetwork.io`. The previous hostname redirects to the same paths under `/incidents/`.
+`worker.js` removes the wiki prefix for asset lookups and restores it on redirects.

@@ -44,7 +44,7 @@ export const losses = (loss: unknown, token?: unknown): Amount[] =>
       : []
 
 /** The site's address, for links that leave it (the AI prompt). */
-export const SITE = "https://incidents.xraynetwork.io"
+export const SITE = "https://wiki.xraynetwork.io/incidents"
 export const REPO = "https://github.com/xray-network/incidents"
 
 /** An incident's id: its folder's name, from the page's route ("/<id>/"). */

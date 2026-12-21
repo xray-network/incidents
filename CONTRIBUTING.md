@@ -1,6 +1,6 @@
 # Contributing
 
-The Cardano incident catalog at [incidents.xraynetwork.io](https://incidents.xraynetwork.io) is open to everyone:
+The Cardano incident catalog at [wiki.xraynetwork.io/incidents](https://wiki.xraynetwork.io/incidents) is open to everyone:
 report an incident it does not cover yet, correct or extend a report, or research and write one in full. This guide
 covers all three.
 

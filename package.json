@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
-  "description": "Cardano incident catalog by XRAY/Network, built with Rspress: every security incident in the Cardano ecosystem, each an MDX page with its files, on incidents.xraynetwork.io",
-  "homepage": "https://incidents.xraynetwork.io",
+  "description": "Cardano incident catalog by XRAY/Network, built with Rspress: every security incident in the Cardano ecosystem, each an MDX page with its files, on wiki.xraynetwork.io/incidents",
+  "homepage": "https://wiki.xraynetwork.io/incidents",
   "type": "module",
   "engines": {
     "node": ">=22"

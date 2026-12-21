@@ -69,12 +69,13 @@ const githubIcon =
 export default defineConfig({
   root: PAGES,
   outDir: "build",
+  base: "/incidents/",
   themeDir: path.join(__dirname, "src", "theme"),
   title: "Cardano incidents",
   description:
     "Every security incident in the Cardano ecosystem, written down and open to check: what happened, at which project, who was affected and whether it was made right.",
   lang: "en",
-  siteOrigin: "https://incidents.xraynetwork.io",
+  siteOrigin: "https://wiki.xraynetwork.io",
   icon: "/favicon.svg",
   // The XRAY wordmark in each theme's text color with its orange ray, then the product name (src/theme/NavTitle.tsx).
   logo: { light: "/xray-logo-light.svg", dark: "/xray-logo-dark.svg" },
@@ -89,8 +90,8 @@ export default defineConfig({
     outlineTitle: { en: "On this page", zh: "On this page" },
   },
   head: [
-    ["link", { rel: "icon", href: "/favicon.png", type: "image/png" }],
-    ["link", { rel: "apple-touch-icon", href: "/apple-touch-icon.png" }],
+    ["link", { rel: "icon", href: "/incidents/favicon.png", type: "image/png" }],
+    ["link", { rel: "apple-touch-icon", href: "/incidents/apple-touch-icon.png" }],
     ["meta", { name: "theme-color", content: "#000000" }],
   ],
   route: {
@@ -115,7 +116,7 @@ export default defineConfig({
   },
   builderConfig: {
     output: {
-      // Each incident's files, next to its page: /<id>/incident.json, /<id>/<map>.html.
+      // Each incident's files, next to its page: /incidents/<id>/incident.json, /incidents/<id>/<map>.html.
       copy: [
         { from: "*/*", context: PAGES, to: "[path][name][ext]", globOptions: { ignore: ["**/*.mdx", "**/public/**"] } },
       ],

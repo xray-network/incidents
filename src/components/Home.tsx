@@ -3,7 +3,7 @@
 // all in the browser.
 
 import { useEffect, useRef, useState } from "react"
-import { usePages } from "@rspress/core/runtime"
+import { usePages, withBase } from "@rspress/core/runtime"
 import { type Amount, REPO, incidentPrompt, losses, num, when } from "./format"
 import { Status, stateOf, statuses } from "./Status"
 import { type BountyInfo, bountyAmount } from "./Bounty"
@@ -267,7 +267,7 @@ export function Home() {
           behind every figure.
         </p>
         <p className="home-cta">
-          <a className="btn btn-main" href="/contribute">
+          <a className="btn btn-main" href={withBase("/contribute")}>
             Contribute research
           </a>
           <a className="btn" href={`${REPO}/issues/new`} target="_blank" rel="noopener">
@@ -374,7 +374,7 @@ export function Home() {
                 <tr key={i.routePath}>
                   <td className="nowrap">{when(i.date)}</td>
                   <td className="c-title">
-                    <a href={i.routePath}>{i.title}</a>
+                    <a href={withBase(i.routePath)}>{i.title}</a>
                     <p className="c-sum">{i.summary}</p>
                     <CopyPrompt text={incidentPrompt(i.title, i.project, i.date, i.routePath)} />
                   </td>
