@@ -2,10 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "incidents-prod",
   "compatibility_date": "2026-09-18",
-  "main": "worker.js",
   "assets": {
-    "binding": "ASSETS",
-    "run_worker_first": true,
     "directory": "./build",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
@@ -17,11 +14,6 @@
     },
     {
       "pattern": "wiki.xraynetwork.io/incidents/*",
-      "zone_name": "xraynetwork.io"
-    },
-    // Keep existing report and data links working via worker.js.
-    {
-      "pattern": "incidents.xraynetwork.io/*",
       "zone_name": "xraynetwork.io"
     },
   ],

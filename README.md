@@ -173,7 +173,7 @@ The components a report uses come from `@theme`, with no path.
 ```sh
 npm install
 npm run dev        # serve at http://localhost:8802/incidents/, reloading on changes
-npm run build      # build into build/
+npm run build      # build into build/incidents/
 npm run preview    # serve the local build at /incidents/
 npm run typecheck  # tsc
 npm run deploy     # build and deploy to wiki.xraynetwork.io/incidents
@@ -181,5 +181,5 @@ npm run format     # prettier
 ```
 
 Deploy with Cloudflare access (`wrangler login`). The Worker serves both `/incidents` and `/incidents/*` on
-`wiki.xraynetwork.io`. The previous hostname redirects to the same paths under `/incidents/`.
-`worker.js` removes the wiki prefix for asset lookups and restores it on redirects.
+`wiki.xraynetwork.io`. Rspress writes the site to `build/incidents/`. The build copies `cloudflare/_headers`
+to the asset root so the JSON files retain their cross-origin and cache headers.

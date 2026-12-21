@@ -12,6 +12,7 @@
   "scripts": {
     "dev": "rspress dev --port 8802",
     "build": "rspress build",
+    "postbuild": "cp cloudflare/_headers build/",
     "typecheck": "tsc --noEmit",
     "preview": "rspress preview",
     "deploy": "npm run build && wrangler deploy",

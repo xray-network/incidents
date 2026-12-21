@@ -68,7 +68,7 @@ const githubIcon =
 
 export default defineConfig({
   root: PAGES,
-  outDir: "build",
+  outDir: "build/incidents",
   base: "/incidents/",
   themeDir: path.join(__dirname, "src", "theme"),
   title: "Cardano incidents",
