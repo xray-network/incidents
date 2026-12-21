@@ -74,6 +74,7 @@ export { SwitchAppearance } from "./SwitchAppearance"
 
 // What the incident pages use.
 export { IncidentHeader, Ask } from "../components/IncidentHeader"
+export { Arrow } from "../components/Arrow"
 export { Files } from "../components/Files"
 export { Bounty } from "../components/Bounty"
 export { Agreement } from "../components/Agreement"

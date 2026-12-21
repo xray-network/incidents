@@ -9,6 +9,7 @@
 import { useFrontmatter, usePageData, withBase } from "@rspress/core/runtime"
 import { useEditLink } from "@rspress/core/theme-original"
 import { incidentId } from "./format"
+import { Arrow } from "./Arrow"
 
 type File = { file: string; title?: string; description?: string }
 
@@ -37,9 +38,9 @@ const FILE =
 /** How a file shows, by its extension: an HTML file is a map, JSON is data. */
 const kindOf = (file: string) => {
   const ext = file.split(".").pop()?.toLowerCase() ?? ""
-  if (ext === "html") return { kind: "Map", icon: MAP, action: "Open the map ↗" }
-  if (ext === "json") return { kind: "JSON", icon: FILE, action: "Open the data ↗" }
-  return { kind: ext.toUpperCase() || "File", icon: FILE, action: "Open the file ↗" }
+  if (ext === "html") return { kind: "Map", icon: MAP, action: "Open the map" }
+  if (ext === "json") return { kind: "JSON", icon: FILE, action: "Open the data" }
+  return { kind: ext.toUpperCase() || "File", icon: FILE, action: "Open the file" }
 }
 
 type CardProps = { href: string; kind: string; icon: string; title: string; text?: string; action: string }
@@ -52,7 +53,9 @@ function Card({ href, kind, icon, title, text, action }: CardProps) {
         <p className="label">{kind}</p>
         <h3>{title}</h3>
         {text && <p className="card-text">{text}</p>}
-        <p className="card-has">{action}</p>
+        <p className="card-has">
+          {action} <Arrow />
+        </p>
       </a>
     </li>
   )
@@ -76,7 +79,7 @@ export function Files() {
           icon={FILE}
           title="index.mdx"
           text="This page's source."
-          action="View on GitHub ↗"
+          action="View on GitHub"
         />
       )}
     </ul>

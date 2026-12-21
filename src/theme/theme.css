@@ -200,6 +200,16 @@ html .rp-nav__title__suffix {
   }
 }
 
+/* Inline external links keep Rspress's raised baseline and hover motion. */
+html .rp-doc a.rp-link[target="_blank"]:not(:where(.rp-header-anchor, .rp-not-doc, .rp-not-doc *))::after {
+  content: "";
+  width: 0.8em;
+  height: 1em;
+  vertical-align: -0.15em;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 19 14-14M6 5h13v13'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
 /* An arrow, rotated to mark external destinations. */
 html .rp-nav-menu a[target="_blank"]::after,
 html .rp-sidebar-item.rp-link[target="_blank"]::after,

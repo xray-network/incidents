@@ -215,6 +215,16 @@ small {
   justify-content: space-between;
   gap: 10px 20px;
 }
+.inc-arrow {
+  display: inline-block;
+  flex: none;
+  width: 0.9em;
+  height: 1em;
+  vertical-align: -0.15em;
+}
+.btn > .inc-arrow {
+  margin-inline-start: 0.25em;
+}
 .inc-edit {
   color: var(--link);
   font-size: 13px;
@@ -1016,7 +1026,7 @@ th[aria-sort] .th-sort {
 .pop-open:hover {
   background: var(--soft);
 }
-.pop-open svg {
+.pop-open > svg {
   flex: none;
   color: var(--mut);
 }

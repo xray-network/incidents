@@ -7,6 +7,7 @@ import { usePages, withBase } from "@rspress/core/runtime"
 import { type Amount, REPO, incidentPrompt, losses, num, when } from "./format"
 import { Status, stateOf, statuses } from "./Status"
 import { type BountyInfo, bountyAmount } from "./Bounty"
+import { Arrow } from "./Arrow"
 
 type Incident = {
   routePath: string
@@ -271,10 +272,10 @@ export function Home() {
             Contribute research
           </a>
           <a className="btn" href={`${REPO}/issues/new`} target="_blank" rel="noopener">
-            Report an incident ↗
+            Report an incident <Arrow />
           </a>
           <a className="btn" href="https://xraynetwork.io" target="_blank" rel="noopener">
-            Visit XRAY/Network ↗
+            Visit XRAY/Network <Arrow />
           </a>
         </p>
       </section>
@@ -359,7 +360,7 @@ export function Home() {
                       >
                         {label}
                         {key === "loss" && <span className="th-note">USD</span>}
-                        {on && <span aria-hidden="true">{sort.dir === "asc" ? "↑" : "↓"}</span>}
+                        {on && <Arrow dir={sort.dir === "asc" ? "up" : "down"} />}
                         {on && <span className="sr-only">, {SORTED[key][sort.dir]}</span>}
                       </button>
                     </th>

@@ -21,6 +21,7 @@
 import { useFrontmatter } from "@rspress/core/runtime"
 import type { BountyInfo } from "./Bounty"
 import { day, num } from "./format"
+import { Arrow } from "./Arrow"
 
 export type AgreementInfo = {
   return: { amount: number; token: string; what?: string }
@@ -75,7 +76,9 @@ export function Agreement() {
       <p className="agreement-how">
         {toBounty ? (
           <>
-            <a href="#bounty">Info &amp; contacts ↓</a>{" "}
+            <a href="#bounty">
+              Info &amp; contacts <Arrow dir="down" />
+            </a>{" "}
           </>
         ) : (
           c && (

@@ -19,6 +19,7 @@
 
 import { useFrontmatter } from "@rspress/core/runtime"
 import { day, num } from "./format"
+import { Arrow } from "./Arrow"
 
 export type Contact = { name: string; handle?: string; url: string }
 export type BountyInfo = {
@@ -37,7 +38,9 @@ export const bountyAmount = (b?: BountyInfo) => (b?.amount ? `${num(b.amount)} $
 export function Bounty() {
   const { frontmatter } = useFrontmatter()
   const b = (frontmatter.bounty as BountyInfo | undefined) ?? {}
-  const offered = [b.offered_by && `Offered by ${b.offered_by}`, b.date && `on ${day(b.date)}`].filter(Boolean).join(" ")
+  const offered = [b.offered_by && `Offered by ${b.offered_by}`, b.date && `on ${day(b.date)}`]
+    .filter(Boolean)
+    .join(" ")
   return (
     <div className="bounty rp-not-doc">
       <div className="bounty-offer">
@@ -59,7 +62,7 @@ export function Bounty() {
             {offered && b.source && " · "}
             {b.source && (
               <a href={b.source} target="_blank" rel="noopener">
-                Announcement ↗
+                Announcement <Arrow />
               </a>
             )}
           </p>

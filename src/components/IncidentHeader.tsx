@@ -9,6 +9,7 @@ import { incidentPrompt, losses, num, when } from "./format"
 import { Status } from "./Status"
 import { Agreement } from "./Agreement"
 import { type BountyInfo, bountyAmount } from "./Bounty"
+import { Arrow } from "./Arrow"
 
 /** A prompt to paste into an AI assistant, with a button that copies it. */
 export function Ask({ text }: { text: string }) {
@@ -81,7 +82,7 @@ export function IncidentHeader({ children }: { children?: React.ReactNode }) {
         </p>
         {edit && (
           <a className="inc-edit" href={edit.link} target="_blank" rel="noopener">
-            {edit.text} ↗
+            {edit.text} <Arrow />
           </a>
         )}
       </div>

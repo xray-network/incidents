@@ -63,7 +63,7 @@ files:
     description: "The investigation's data, as JSON."
 ---
 
-import { IncidentHeader, Files, Popup, Bounty } from '@theme'
+import { Arrow, IncidentHeader, Files, Popup, Bounty } from '@theme'
 
 <IncidentHeader>
 
@@ -476,7 +476,7 @@ From the victims' addresses to two collection wallets, through Minswap into ADA,
 - **Collection wallet 2:** `addr1q826f7ct02yddvjgkas3rluj7ypx46tq00z3e4fp67p9qx2qlrv0ldu552q3tlrdy9flytth9kmwv3rvf39s8fdzx4xqd05e0z`: received 1,416,915
 - **Exit:** both wallets sent all 5,554,113 to the Minswap order contract `addr1wxn9efv2f6w82hagxqtn62ju4m293tqvw0uhmdl64ch8uwc0h43gt` (CIP-20 message "Minswap: Swap Exact In Order"), October 2022; their other transactions also carry MuesliSwap order messages
 - **Holdings now:** none of either XRAY token on the payment key or the two wallets; 272,905 ADA on wallet 1 and 12,315 ADA on wallet 2, neither stake key registered (not staked)
-- **Official v1 → v2 swap:** not used
+- **Official v1 <Arrow dir="right" /> v2 swap:** not used
 
 The attacker started moving tokens to the collection wallets at 2022-10-02 18:49 UTC, 46 minutes after the first theft.
 
@@ -498,13 +498,13 @@ The attacker sold all 5,554,113 XRAY v1 in five Minswap orders, each filled by t
 
 <Popup title="The attacker's Minswap sales">
 
-| Fill (UTC) | Order | Fill | XRAY v1 sold | ADA received | Avg price | Pool price before → after |
+| Fill (UTC) | Order | Fill | XRAY v1 sold | ADA received | Avg price | Pool price before <Arrow dir="right" /> after |
 |---|---|---|---:|---:|---:|---|
-| 2022-10-02 19:02 | `d89a5f7425c50647738d402f0454c6c4d05abaa5f7a6eca4b3c0d6ba8f8a0c69` | `b228d5f6a47025fbd73a3a4273cf6b340727f839f627ee80f4e870e7fd7e66ab` | 415,940 | 32,169.84 | 77.34 | 78.65 → 76.51 (−2.7%) |
-| 2022-10-03 05:19 | `1c2da51407ce8833b62db87e5d68372db954969a860470e4016040b9bff9eaa6` | `926b330b1d15d6246ac61ed38590c789cee1189cd4d50418f57b0a798e9fd380` | 244,414 | 19,740.16 | 80.43 | 81.65 → 80.35 (−1.6%) |
-| 2022-10-03 06:24 | `fe213d5cd3fa17d3336e7bd952d60f6dca7c05c5cc1f2ec4a1dc202c6bdc96db` | `3d51b86cd216ccf36457782f7b5241929a5ca7457bb557826b16e037b2d48051` | 213,266 | 17,005.99 | 79.74 | 80.53 → 79.42 (−1.4%) |
-| 2022-10-03 08:38 | `a234d696cf18aff6c39ad4164ab3c97f54b5bae3506e3c89d17cf02b4843f387` | `366f3e394bed21a205bca064ea90f496dc913263e79b35fc8d90362c6040536b` | 543,295 | 42,447.89 | 78.13 | 79.75 → 77.00 (−3.5%) |
-| 2022-10-08 06:18 | `7ca09642799711957ce98c153f86a4ed2f18ebd54e6cea91dac4a3b95e6b5676` | `9c0a1e11b2a645baf41543c52b4607ab8d553eca87b004d86c90f66c950bde5c` | 4,137,198 | 285,609.09 | 69.03 | 78.11 → 61.36 (−21.4%) |
+| 2022-10-02 19:02 | `d89a5f7425c50647738d402f0454c6c4d05abaa5f7a6eca4b3c0d6ba8f8a0c69` | `b228d5f6a47025fbd73a3a4273cf6b340727f839f627ee80f4e870e7fd7e66ab` | 415,940 | 32,169.84 | 77.34 | 78.65 <Arrow dir="right" /> 76.51 (−2.7%) |
+| 2022-10-03 05:19 | `1c2da51407ce8833b62db87e5d68372db954969a860470e4016040b9bff9eaa6` | `926b330b1d15d6246ac61ed38590c789cee1189cd4d50418f57b0a798e9fd380` | 244,414 | 19,740.16 | 80.43 | 81.65 <Arrow dir="right" /> 80.35 (−1.6%) |
+| 2022-10-03 06:24 | `fe213d5cd3fa17d3336e7bd952d60f6dca7c05c5cc1f2ec4a1dc202c6bdc96db` | `3d51b86cd216ccf36457782f7b5241929a5ca7457bb557826b16e037b2d48051` | 213,266 | 17,005.99 | 79.74 | 80.53 <Arrow dir="right" /> 79.42 (−1.4%) |
+| 2022-10-03 08:38 | `a234d696cf18aff6c39ad4164ab3c97f54b5bae3506e3c89d17cf02b4843f387` | `366f3e394bed21a205bca064ea90f496dc913263e79b35fc8d90362c6040536b` | 543,295 | 42,447.89 | 78.13 | 79.75 <Arrow dir="right" /> 77.00 (−3.5%) |
+| 2022-10-08 06:18 | `7ca09642799711957ce98c153f86a4ed2f18ebd54e6cea91dac4a3b95e6b5676` | `9c0a1e11b2a645baf41543c52b4607ab8d553eca87b004d86c90f66c950bde5c` | 4,137,198 | 285,609.09 | 69.03 | 78.11 <Arrow dir="right" /> 61.36 (−21.4%) |
 | **Total** | | | **5,554,113** | **396,972.97** | **71.47** | |
 
 </Popup>
@@ -640,12 +640,12 @@ Traced on 2026-12-07 across all 79 addresses and 478 transactions of the stake k
 | When | To | ADA | Txs | What it is |
 |---|---|---:|---:|---|
 | 2025-04-10 | `addr1vxs0q95vpujec8gexv0fwjzcc887hp4gmrnatpr3ncd5peqydad6e`, then `addr1q9frvl4a0wgmk4e28gu4asyqrd6ezd3wn3e2wdq4h3hn73zjxelt67u3hdtj5w3etmqgqxm4jymza8rj5u6pt0r08azq3pf2u9` | 4,490,319.61 | 1 | Custodial wallet; below |
-| 2022-03-30 → 10-04 | `DdzFFzCqrht1Y3k49x2yLjqvUZawq7TByvQZ6M16uKLmnHZfzW5Mcmoxgy5gqna92Ku4VcUChCFZENssip57GM3u1d1AvGhN3FExrq4e` | 680,670 | 10 | Exchange deposit, the funder's: reused 2020–2022, paid only by the funder (10) and the origin wallet `addr1q9zz2ry98rnf…` (1); see above |
-| 2021-09-20 → 11-20 | `addr1q82hezw6u990…` (17), `addr1q862jq32l08z…` (3) | 630,606 | 20 | Busy wallet, 4,601 addresses and 1,000+ transactions, 4.25 ADA now: likely an exchange |
+| 2022-03-30 <Arrow dir="right" /> 10-04 | `DdzFFzCqrht1Y3k49x2yLjqvUZawq7TByvQZ6M16uKLmnHZfzW5Mcmoxgy5gqna92Ku4VcUChCFZENssip57GM3u1d1AvGhN3FExrq4e` | 680,670 | 10 | Exchange deposit, the funder's: reused 2020–2022, paid only by the funder (10) and the origin wallet `addr1q9zz2ry98rnf…` (1); see above |
+| 2021-09-20 <Arrow dir="right" /> 11-20 | `addr1q82hezw6u990…` (17), `addr1q862jq32l08z…` (3) | 630,606 | 20 | Busy wallet, 4,601 addresses and 1,000+ transactions, 4.25 ADA now: likely an exchange |
 | 2022-03-24 | `DdzFFzCqrht7akZhKA23EpxdmFxgrWSWWF7hL6nN4gSkyLSSb7xu3RMDZkbWVcpqEtXU3c5UwWPgfs4uG8fhKf8CcoZEthEuAacGrehQ` | 300,000 | 1 | Exchange deposit, the funder's: used once, paid only by the funder |
-| 2022-10-09 → 2023-05-10 | `DdzFFzCqrhsf8eGgsadnEstZDqEJLvv8LmAFwrX9MyqbawL5Lb2V87DKYLBQAeovKuqWgr5TEX7LDKFt9R1uUfSyBVGqZK51rpczXrnK` | 112,260 | 11 | The circle's own account at exchange A: deposit address since May 2020, paid almost only by the funder, the origin wallet (`addr1q9vc4davq7fx…`) and the source wallet (see below); swept into `addr1vy4nmtfc…`, exchange A |
-| 2024-02-23 → 24 | `addr1z8e0ypq3y0r2…` | 400,000 | 3 | Not a transfer: an order in the public sale of Butane's BTN token (the sale contract, script `f2f2041123c6…`). The sale filled 78,103.55 ADA of it at 0.9 ADA a BTN, for 86,781.72 BTN, and returned the other 321,896.45 ADA on 2024-02-24, to the funder's own key used as both payment and stake key; it gathered both back on 2024-02-25 |
-| 2022-01-17 → 27 | `addr1qyers2t8t4pu…` | 100,007 | 3 | Not traced further |
+| 2022-10-09 <Arrow dir="right" /> 2023-05-10 | `DdzFFzCqrhsf8eGgsadnEstZDqEJLvv8LmAFwrX9MyqbawL5Lb2V87DKYLBQAeovKuqWgr5TEX7LDKFt9R1uUfSyBVGqZK51rpczXrnK` | 112,260 | 11 | The circle's own account at exchange A: deposit address since May 2020, paid almost only by the funder, the origin wallet (`addr1q9vc4davq7fx…`) and the source wallet (see below); swept into `addr1vy4nmtfc…`, exchange A |
+| 2024-02-23 <Arrow dir="right" /> 24 | `addr1z8e0ypq3y0r2…` | 400,000 | 3 | Not a transfer: an order in the public sale of Butane's BTN token (the sale contract, script `f2f2041123c6…`). The sale filled 78,103.55 ADA of it at 0.9 ADA a BTN, for 86,781.72 BTN, and returned the other 321,896.45 ADA on 2024-02-24, to the funder's own key used as both payment and stake key; it gathered both back on 2024-02-25 |
+| 2022-01-17 <Arrow dir="right" /> 27 | `addr1qyers2t8t4pu…` | 100,007 | 3 | Not traced further |
 
 </Popup>
 
@@ -662,18 +662,18 @@ Traced back on 2026-12-07 from the source wallet `addr1q9ywseemgh60rn6epdcstcc2t
 | When | From | To | ADA | What happened |
 |---|---|---|---:|---|
 | 2017-10-20 | `DdzFFzCqrht65VXV…` | `DdzFFzCqrhtBbwr1…` | 15,343,198 | A big 2017 wallet (a reused deposit address with deposits from many senders since launch day, swept in 25–43-input batches: likely an exchange) pays a payout wallet |
-| 2017-10 → 2018-01 | `DdzFFzCqrhtBbwr1…` | many | | The payout wallet makes about 136 payments, one at a time: likely an exchange paying withdrawals |
+| 2017-10 <Arrow dir="right" /> 2018-01 | `DdzFFzCqrhtBbwr1…` | many | | The payout wallet makes about 136 payments, one at a time: likely an exchange paying withdrawals |
 | 2018-01-19 | `DdzFFzCqrhtBbwr1…` chain | `DdzFFzCqrht3SnUT…` | 3,606,529 | Its whole remaining balance goes to the circle's first wallet, a Daedalus wallet |
-| 2018-01 → 06 | six other payers | the Daedalus wallet | 1,621,566 | Six more payments; together 5,228,095 in seven addresses |
+| 2018-01 <Arrow dir="right" /> 06 | six other payers | the Daedalus wallet | 1,621,566 | Six more payments; together 5,228,095 in seven addresses |
 | 2019-05-31 | the Daedalus wallet | `Ae2tdPwUPEZNDFpi…` | 5,228,095 | The whole wallet moves to Yoroi in one transaction (Yoroi's transfer from Daedalus) |
-| 2019-05-31 → 09-21 | `Ae2tdPwUPEZNDFpi…` → `Ae2tdPwUPEZCUUhb…` | `Ae2tdPwUPEZFL6Kb…` | 5,218,289 | Moved between its own addresses, then held |
+| 2019-05-31 <Arrow dir="right" /> 09-21 | `Ae2tdPwUPEZNDFpi…` <Arrow dir="right" /> `Ae2tdPwUPEZCUUhb…` | `Ae2tdPwUPEZFL6Kb…` | 5,218,289 | Moved between its own addresses, then held |
 | 2020-05-31 | `Ae2tdPwUPEZFL6Kb…` | `DdzFFzCqrhsf8eGg…` | 2,000,000 + 1,218,291 | Into the circle's account at exchange A (the second part through `Ae2tdPwUPEYz42nY…` and `Ae2tdPwUPEYvqVS8…`); 2,000,000 more went to a deposit address at another exchange |
 | 2020-06-04 | exchange B | `DdzFFzCqrhsf8eGg…` | 884,223 | A withdrawal from another exchange into the same account |
 | 2020-06-13 | exchange A | `Ae2tdPwUPEZ3oHtp…` | 4,681,262 | Withdrawn from the account to a Yoroi address |
 | 2020-08-02 | `Ae2tdPwUPEZ3oHtp…` | `addr1qyzmge83xxt2…` | 4,681,261 | Into the origin wallet (32 addresses, its first transaction) |
-| 2020-08-07 → 13 | exchange payouts | the origin wallet | 352,911 | In, then 352,911 deposited into the account and 352,910 withdrawn the same day |
+| 2020-08-07 <Arrow dir="right" /> 13 | exchange payouts | the origin wallet | 352,911 | In, then 352,911 deposited into the account and 352,910 withdrawn the same day |
 | 2021-01-07 | the origin wallet | `DdzFFzCqrhsf8eGg…` | 5,136,314 | Its whole balance into the account; 5,136,313 withdrawn back to it two hours later |
-| 2021-01-28 → 31 | the origin wallet | the source wallet | 5,146,370 | Moved to the source, back, and to the source again |
+| 2021-01-28 <Arrow dir="right" /> 31 | the origin wallet | the source wallet | 5,146,370 | Moved to the source, back, and to the source again |
 | 2021-07-29 | the source wallet | the funder | 5,265,582 | After six months of staking (CAPEX pool, like the origin wallet) |
 
 </Popup>
