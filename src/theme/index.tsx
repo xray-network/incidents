@@ -3,11 +3,17 @@
 // incident pages import from "@theme" (src/components), so a page needs no path to them.
 
 import "./theme.css"
-import { createElement, useEffect } from "react"
+import { createElement, forwardRef, useEffect } from "react"
 import { usePageData } from "@rspress/core/runtime"
-import { Layout as BasicLayout } from "@rspress/core/theme-original"
+import { Layout as BasicLayout, Link as DefaultLink, type LinkProps } from "@rspress/core/theme-original"
 import { NavTitle } from "./NavTitle"
 import { Footer } from "../components/Footer"
+
+// The wiki homepage runs its own router. Return to it in the current tab.
+export const Link = forwardRef<HTMLAnchorElement, LinkProps>((props, ref) => (
+  <DefaultLink {...props} ref={ref} {...(props.href === "https://wiki.xraynetwork.io/" ? { target: "_self" } : {})} />
+))
+Link.displayName = "Link"
 
 /** On a page with the menu and the outline, the footer goes under the page's own column: after the whole layout, it
  * would end the layout early and push the sticky menu and outline up under the bar at the bottom of the page. */
