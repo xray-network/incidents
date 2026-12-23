@@ -1,18 +1,17 @@
 /*
- * The XRAY palette (shared with XRAY/Design): black, white and an orange accent, with near-neutral grays
- * between, in both themes.
+ * XRAY/Wiki uses warm neutrals for surfaces and text, with orange for actions and links.
  *
  * Two parts:
  *   1. Primitives  --xr-orange-*, --xr-sand-* …     raw steps; read only by the roles below
  *   2. Roles       --xr-canvas, --xr-fg, --xr-link …  what the theme reads (light here, dark below)
  *
  * The fill orange (orange-500) is a bright, clean orange for buttons, bands and marks. Text in orange uses the
- * deeper orange-700 on light (4.6:1) and the lighter orange-400 on dark (8.5:1).
+ * deeper orange-700 on light (4.6:1) and the lighter orange-400 on dark.
  */
 html:root {
   /* ---- 1. Primitives ---------------------------------------------------- */
   --xr-white: #ffffff;
-  --xr-black: #000000;
+  --xr-ink: #1d1d1d;
 
   --xr-orange-50: #fff4ec;
   --xr-orange-100: #ffe6d6;
@@ -27,8 +26,7 @@ html:root {
   --xr-orange-900: #6b2509;
   --xr-orange-950: #3a1407;
 
-  /* Sand: near-neutral grays, the faintest warm tint (C .002 at most), for surfaces, borders and secondary text.
-     The page and its text are not sand: they are pure white and black. */
+  /* Sand: warm grays for light surfaces, borders and secondary text. */
   --xr-sand-50: #f9f9f9;
   --xr-sand-100: #f3f2f2;
   --xr-sand-200: #e7e6e6;
@@ -38,14 +36,14 @@ html:root {
   --xr-sand-600: #585757;
   --xr-sand-700: #403f3f;
 
-  /* Night: the dark theme's near-neutral steps above a black page, at the kit's dark lightness steps (panel L14, border
-     L24.5, chip L28, strong border L32), so page surfaces and kit previews sit together on black. */
-  --xr-night-panel: #090909;
-  --xr-night-surface: #111010;
-  --xr-night-hover: #181717;
-  --xr-night-border: #212020;
-  --xr-night-chip: #2a2929;
-  --xr-night-border-strong: #343333;
+  /* Night: warm grays for the dark canvas, raised surfaces and dividers. */
+  --xr-night-canvas: #0c0a0a;
+  --xr-night-panel: #141212;
+  --xr-night-surface: #1b1919;
+  --xr-night-hover: #232121;
+  --xr-night-chip: #2a2828;
+  --xr-night-border: #312f2f;
+  --xr-night-border-strong: #424040;
 
   --xr-green-200: #bdf0d6;
   --xr-green-500: #15c47e;
@@ -70,7 +68,7 @@ html:root {
   --xr-border: var(--xr-sand-200);
   --xr-border-strong: var(--xr-sand-300);
   --xr-grid-line: rgb(0 0 0 / 0.09); /* dashed guides */
-  --xr-fg: rgb(29 29 29); /* headings, names, values; off-black, 16.9:1 on white like dark's text on black */
+  --xr-fg: var(--xr-ink); /* headings, names, values; off-black, 16.9:1 on white for the light theme */
   --xr-fg-secondary: var(--xr-sand-600);
   --xr-fg-muted: var(--xr-sand-500);
   --xr-fg-disabled: var(--xr-sand-400);
@@ -96,21 +94,22 @@ html:root {
   --xr-review-fg: var(--xr-orange-800);
 }
 
-/* ---- 2. Roles: dark (a black page, warm night steps above it, off-white text) -------------------------- */
+/* ---- 2. Roles: dark ----------------------------------------------------- */
 html:root:is(.rp-dark, .dark) {
-  --xr-canvas: var(--xr-black);
+  --xr-canvas: var(--xr-night-canvas);
   --xr-panel: var(--xr-night-panel);
   --xr-surface: var(--xr-night-surface);
   --xr-chip: var(--xr-night-chip);
   --xr-hover: var(--xr-night-hover);
   --xr-border: var(--xr-night-border);
   --xr-border-strong: var(--xr-night-border-strong);
-  --xr-grid-line: rgb(255 255 255 / 0.11);
-  --xr-fg: var(--xr-sand-200); /* off-white, 16.9:1 on black: pure white (21:1) glares */
-  --xr-fg-secondary: #c2c1c0;
-  --xr-fg-muted: var(--xr-sand-400);
-  --xr-fg-disabled: var(--xr-sand-600);
+  --xr-grid-line: rgb(255 255 255 / .12);
+  --xr-fg: #faf9f9;
+  --xr-fg-secondary: #cecccc;
+  --xr-fg-muted: #aeacac;
+  --xr-fg-disabled: #797777;
 
+  --xr-on-action: var(--xr-night-canvas);
   --xr-wash: rgb(255 138 82 / 0.1);
   --xr-wash-strong: rgb(255 138 82 / 0.16);
   --xr-link: var(--xr-orange-400);
@@ -122,7 +121,7 @@ html:root:is(.rp-dark, .dark) {
   --xr-success-bg: var(--xr-green-950);
   --xr-success-fg: var(--xr-green-500);
   --xr-planned-bg: var(--xr-night-chip);
-  --xr-planned-fg: var(--xr-sand-300);
+  --xr-planned-fg: var(--xr-fg-secondary);
   --xr-review-bg: rgb(255 138 82 / 0.14);
   --xr-review-fg: var(--xr-orange-300);
 }

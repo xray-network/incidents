@@ -493,6 +493,13 @@ html .rp-suggest-item--current .rp-suggest-item__link {
   background-color: var(--xr-action);
 }
 
+html:root:is(.rp-dark, .dark) .rp-suggest-item--current :is(
+  .rp-suggest-item__link, .rp-suggest-item__icon, .rp-suggest-item__statement,
+  .rp-suggest-item__mark, .rp-suggest-item__title
+) {
+  color: var(--xr-on-action);
+}
+
 /* Middle widths: the sidebar lies over the second bar, so it needs a solid background. */
 @media (min-width: 769px) and (max-width: 1279px) {
   html .rp-doc-layout__sidebar {
@@ -566,8 +573,8 @@ html .rp-sidebar-menu {
   padding-right: 5px;
 }
 
-/* Inner fades at the sidebar's top and bottom edges, in the sidebar's surface color (white in light theme, black in
-   dark): two pinned gradient layers over the scrolling items (shadows are off site-wide). Each shows only when there
+/* Inner fades at the sidebar's top and bottom edges, in the sidebar's surface color.
+   Two pinned gradient layers over the scrolling items (shadows are off site-wide). Each shows only when there
    is more to scroll that way: hidden by default, and the scroll timeline (active only while the list overflows)
    fades it in. So a short list that fits shows none, and browsers without scroll-driven animations show none.
    Under pinned titles (z-index 2). */
