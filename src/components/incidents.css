@@ -17,7 +17,7 @@ html:root {
 }
 ::selection {
   background: var(--o);
-  color: #000;
+  color: var(--xr-on-action);
 }
 /* The scrollbar's room is always kept, so the layout does not shift when a page gets short enough to lose it (the
    catalog's filters can do that). */
@@ -133,11 +133,11 @@ small {
 .tag[data-state="active"] {
   border-color: var(--o);
   background: var(--o);
-  color: #000;
+  color: var(--xr-on-action);
   font-weight: 600;
 }
 .tag[data-state="active"]::before {
-  background: #000;
+  background: currentColor;
 }
 .tag[data-state="closed"] {
   color: var(--mut);
@@ -336,7 +336,7 @@ html .rp-doc-layout__doc-container:has(.home) .site-foot {
 .btn-main {
   border-color: var(--o);
   background: var(--o);
-  color: #000;
+  color: var(--xr-on-action);
 }
 .ask-text {
   margin: 12px 0 0;
@@ -526,6 +526,9 @@ html .rp-doc-layout__doc-container:has(.home) .site-foot {
 .spectre-hero .btn-main:hover {
   background: var(--xr-action-hover);
   border-color: transparent;
+}
+.spectre-hero .btn-main:active {
+  background: var(--xr-action-pressed);
 }
 @container (max-width: 570px) {
   .spectre-hero .btn {
@@ -1030,7 +1033,7 @@ th[aria-sort] .th-sort {
   padding: 24px;
   border-radius: 10px;
   background: var(--o);
-  color: #000;
+  color: var(--xr-on-action);
 }
 .agreement p {
   margin: 0;

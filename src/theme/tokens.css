@@ -78,7 +78,7 @@ html:root {
   --xr-action: var(--xr-orange-500); /* fills */
   --xr-action-hover: var(--xr-orange-450);
   --xr-action-pressed: var(--xr-orange-600);
-  --xr-on-action: var(--xr-white);
+  --xr-on-action: var(--xr-night-canvas);
   --xr-wash: rgb(249 96 31 / 0.07); /* selected, current, tinted panels */
   --xr-wash-strong: rgb(249 96 31 / 0.12);
   --xr-link: var(--xr-orange-700);
@@ -111,7 +111,6 @@ html:root:is(.rp-dark, .dark) {
   --xr-fg-muted: #aeacac;
   --xr-fg-disabled: #797777;
 
-  --xr-on-action: var(--xr-night-canvas);
   --xr-wash: rgb(255 138 82 / 0.1);
   --xr-wash-strong: rgb(255 138 82 / 0.16);
   --xr-link: var(--xr-orange-400);
