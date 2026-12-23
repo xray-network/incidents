@@ -113,7 +113,6 @@ export default defineConfig({
   themeConfig: {
     // Dark by default, with the switch in the bar.
     darkMode: "dark",
-    // Off: the theme switch is the theme's own (src/theme/SwitchAppearance.tsx) and draws the brand's ray instead.
     enableAppearanceAnimation: false,
     socialLinks: [{ icon: { svg: githubIcon }, mode: "link", content: REPO }],
     sidebar: { "/": sidebar },

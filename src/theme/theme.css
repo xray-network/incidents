@@ -643,21 +643,11 @@ html .rp-nav__left {
   flex: none;
 }
 
-/* Theme switch (SwitchAppearance.tsx). The theme changes as one view transition, the ray drawn over it: no cross-fade, and the new theme on top whichever
-   way it goes (Rspress puts the old one on top when switching to dark, for its own shrinking circle). */
-html:root::view-transition-old(root),
-html:root::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-html:root::view-transition-old(root) {
-  z-index: 1;
-}
-html:root::view-transition-new(root) {
-  z-index: 9999;
-}
-html.rp-appearance-transition .rspress-doc {
-  view-transition-name: none !important;
+/* Suppress hover transitions only while Rspress applies the new colors. */
+html.rp-theme-switching *,
+html.rp-theme-switching *::before,
+html.rp-theme-switching *::after {
+  transition: none !important;
 }
 
 /* The switch's icons (from Rspress's own SwitchAppearance, whose stylesheet this switch replaces): the sun on

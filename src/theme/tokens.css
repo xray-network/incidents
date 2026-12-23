@@ -37,7 +37,7 @@ html:root {
   --xr-sand-700: #403f3f;
 
   /* Night: warm grays for the dark canvas, raised surfaces and dividers. */
-  --xr-night-canvas: #0c0a0a;
+  --xr-night-canvas: #151414;
   --xr-night-panel: #141212;
   --xr-night-surface: #1b1919;
   --xr-night-hover: #232121;
@@ -69,6 +69,7 @@ html:root {
   --xr-border-strong: var(--xr-sand-300);
   --xr-grid-line: rgb(0 0 0 / 0.09); /* dashed guides */
   --xr-fg: var(--xr-ink); /* headings, names, values; off-black, 16.9:1 on white for the light theme */
+  --xr-fg-body: var(--xr-ink);
   --xr-fg-secondary: var(--xr-sand-600);
   --xr-fg-muted: var(--xr-sand-500);
   --xr-fg-disabled: var(--xr-sand-400);
@@ -105,6 +106,7 @@ html:root:is(.rp-dark, .dark) {
   --xr-border-strong: var(--xr-night-border-strong);
   --xr-grid-line: rgb(255 255 255 / .12);
   --xr-fg: #faf9f9;
+  --xr-fg-body: var(--xr-fg-secondary);
   --xr-fg-secondary: #cecccc;
   --xr-fg-muted: #aeacac;
   --xr-fg-disabled: #797777;
