@@ -42,6 +42,7 @@ function Layout() {
 }
 
 export { Layout }
+export { Sidebar } from "./Sidebar"
 export * from "@rspress/core/theme-original"
 
 // The theme switch's sun and moon (Rspress's SwitchAppearance takes IconSun and IconMoon from this

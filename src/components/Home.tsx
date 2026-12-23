@@ -8,6 +8,7 @@ import { type Amount, REPO, incidentPrompt, losses, num, when } from "./format"
 import { Status, stateOf, statuses } from "./Status"
 import { type BountyInfo, bountyAmount } from "./Bounty"
 import { Arrow } from "./Arrow"
+import { HeroArtwork } from "../theme/hero/HeroArtwork"
 
 type Incident = {
   routePath: string
@@ -251,33 +252,29 @@ export function Home() {
   }
 
   return (
-    <div className="home">
-      <section className="home-hero">
-        <p className="label">
-          <span className="ray" aria-hidden="true" />
-          XRAY/Network · Cardano incident catalog
-        </p>
-        <h1>
-          Cardano incidents,
-          <br />
-          in the open
-        </h1>
-        <p className="lead">
-          Every security incident in the Cardano ecosystem, written down and open to check: hacks, exploits and costly
-          mistakes, at any project. What happened, who was affected and whether it was made right, with the transactions
-          behind every figure.
-        </p>
-        <p className="home-cta">
-          <a className="btn btn-main" href={withBase("/contribute")}>
-            Contribute research
-          </a>
-          <a className="btn" href={`${REPO}/issues/new`} target="_blank" rel="noopener">
-            Report an incident <Arrow />
-          </a>
-          <a className="btn" href="https://xraynetwork.io" target="_blank" rel="noopener">
-            Visit XRAY/Network <Arrow />
-          </a>
-        </p>
+    <div className="home rp-not-doc">
+      <section className="spectre-hero" aria-labelledby="incidents-title">
+        <HeroArtwork />
+        <div className="spectre-hero-grid">
+          <p className="label">XRAY/Network · Cardano incident catalog</p>
+          <h1 id="incidents-title">Cardano incidents, in the open</h1>
+          <p className="lead">
+            Every security incident in the Cardano ecosystem, written down and open to check: hacks, exploits and costly
+            mistakes, at any project. What happened, who was affected and whether it was made right, with the transactions
+            behind every figure.
+          </p>
+          <p className="home-cta">
+            <a className="btn btn-main" href={withBase("/contribute")}>
+              Contribute research
+            </a>
+            <a className="btn" href={`${REPO}/issues/new`} target="_blank" rel="noopener">
+              Report an incident <Arrow />
+            </a>
+            <a className="btn" href="https://xraynetwork.io" target="_blank" rel="noopener">
+              Visit XRAY/Network <Arrow />
+            </a>
+          </p>
+        </div>
       </section>
       <section id="catalog" aria-label="Catalog">
         <div className="filters" role="group" aria-label="Filters">
@@ -331,8 +328,8 @@ export function Home() {
           <table className="catalog">
             {/* Fixed widths (incidents.css), so the columns do not move when the filters change the rows. */}
             <colgroup>
-              <col className="w-date" />
               <col />
+              <col className="w-date" />
               <col className="w-project" />
               <col className="w-loss" />
               <col className="w-affected" />
@@ -342,8 +339,8 @@ export function Home() {
               <tr>
                 {(
                   [
-                    ["date", "Date"],
                     ["title", "Incident"],
+                    ["date", "Date"],
                     ["project", "Project"],
                     ["loss", "Loss"],
                   ] as const
@@ -373,12 +370,12 @@ export function Home() {
             <tbody>
               {shown.map((i) => (
                 <tr key={i.routePath}>
-                  <td className="nowrap">{when(i.date)}</td>
                   <td className="c-title">
                     <a href={withBase(i.routePath)}>{i.title}</a>
                     <p className="c-sum">{i.summary}</p>
                     <CopyPrompt text={incidentPrompt(i.title, i.project, i.date, i.routePath)} />
                   </td>
+                  <td className="nowrap">{when(i.date)}</td>
                   <td>{i.project}</td>
                   <td className="c-amount">
                     {losses(i.loss, i.token).map((l) => (

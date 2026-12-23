@@ -53,13 +53,23 @@ const day = (iso: string) => {
   return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`
 }
 
-/** The menu: Home and Contribute, then every incident, newest first, each a plain link (a folder of its own would make it a group).
- * Its date goes in `context`, which Rspress writes on the link as data-context; theme/styles.css shows it, small,
- * above the title. */
+// Keep the report date in data-context for the menu and filter.
 const sidebar = [
-  { text: "Home", link: "/" },
-  { text: "Contribute", link: "/contribute" },
-  ...incidents.map(({ text, link, date }) => ({ text, link, context: day(date) })),
+  {
+    text: "Get started",
+    collapsible: true,
+    collapsed: false,
+    items: [
+      { text: "Overview", link: "/" },
+      { text: "Contribute", link: "/contribute" },
+    ],
+  },
+  {
+    text: "Incidents",
+    collapsible: true,
+    collapsed: true,
+    items: incidents.map(({ text, link, date }) => ({ text, link, context: day(date) })),
+  },
 ]
 
 // The GitHub mark (24px grid), drawn at 18px in the text color.
@@ -107,7 +117,7 @@ export default defineConfig({
     enableAppearanceAnimation: false,
     nav: [
       {
-        text: "Back to Wiki",
+        text: "Back to XRAY/Wiki",
         link: "https://wiki.xraynetwork.io/",
         icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg>',
         position: "left",

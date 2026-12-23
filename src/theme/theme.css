@@ -1,9 +1,14 @@
 /* The XRAY layout: the palette on Rspress, the top bar and the
-   logo, the full-width rails, the menu with its section titles and current-page bar, the outline, the search box, the
-   scrollbars and the theme switch. Only the layout: the content styles (headings, prose, links, code, tables,
+   logo, the full-width rails, the menu with its section titles and current-page bar, the outline, the search box
+   and the theme switch. Only the layout: the content styles (headings, prose, links, code, tables,
    details), its home page and its page arrows are left out, so the incidents' pages keep their own. */
 
 @import "./tokens.css";
+
+/* Allow a 320px viewport to accommodate a classic scrollbar. */
+html body {
+  min-width: 0;
+}
 
 /* Map the XRAY palette onto the native Rspress navigation and docs components. */
 html:root {
@@ -39,8 +44,6 @@ html:root {
   /* Native sidebar, outline, and anchor offsets include both fixed rows. */
   --rp-nav-height: calc(var(--spectre-header-height) + var(--spectre-tabs-height));
   --spectre-sidebar-bg: var(--xr-surface);
-  --spectre-sidebar-item: var(--xr-fg-secondary);
-  --spectre-sidebar-header: var(--xr-fg-muted);
   --spectre-symbol-color: var(--xr-brand);
   --spectre-external-link-icon: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20fill='none'%20viewBox='0%200%2024%2024'%20stroke='%23000'%20stroke-width='1.6'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='m12%205-7%207%207%207M5%2012h14'/%3E%3C/svg%3E");
   --rp-content-padding-x: 48px;
@@ -234,61 +237,176 @@ html .rp-search-button {
   background: var(--xr-surface);
 }
 
-html .rp-sidebar-section-header {
-  color: var(--spectre-sidebar-header);
-  font: 600 11px/1.5 var(--xr-font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-html .rp-sidebar-section-header__left {
-  color: inherit;
-  font: inherit;
-}
-
+/* Align the filter over the rail and group links on the same text column. */
 html .rp-doc-layout__sidebar {
+  --wiki-top-x: 28px;
   background: var(--spectre-sidebar-bg);
 }
 
-html .rp-sidebar-item {
-  min-height: 36px;
-  padding: 6px 12px;
-  margin-top: 2px;
-  border-radius: 6px;
-  color: var(--spectre-sidebar-item);
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 24px;
-  /* A group's chevron follows its text instead of sitting at the far right; the row stays full width. */
-  justify-content: flex-start;
-  gap: 4px;
+html .wiki-sidebar-filter {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  margin-left: calc(var(--site-bar-x) - 8.5px);
+  padding-inline: 12px 6px;
+  border: 1px solid var(--xr-border);
+  border-radius: 10px;
+  background: var(--xr-chip);
+  color: var(--xr-fg-muted);
 }
 
-/* The sidebar is text only: no item icons, even if one is configured. */
-html .rp-sidebar-item__icon {
+html:root:is(.rp-dark, .dark) .wiki-sidebar-filter {
+  background: color-mix(in srgb, var(--xr-chip) 50%, var(--site-sidebar-surface));
+}
+
+html .wiki-sidebar-filter:focus-within {
+  border-color: var(--xr-link);
+}
+
+html .wiki-sidebar-filter svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+html .wiki-sidebar-filter input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--xr-fg);
+  font: 400 13px/1 var(--xr-font-sans);
+}
+
+html .wiki-sidebar-filter input:focus-visible {
+  outline: none;
+}
+
+html .wiki-sidebar-filter input::placeholder {
+  color: var(--xr-fg-muted);
+}
+
+html .wiki-sidebar-filter :is(button, kbd) {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  background: none;
+  color: inherit;
+}
+
+html .wiki-sidebar-filter button {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+html .wiki-sidebar-filter button:hover {
+  color: var(--xr-fg);
+}
+
+html .wiki-sidebar-filter kbd {
+  min-width: 20px;
+  height: 20px;
+  margin-inline-end: 4px;
+  padding: 0 5px;
+  border: 1px solid var(--xr-border);
+  border-radius: 5px;
+  font: 500 11px/1 var(--xr-font-mono);
+}
+
+html .wiki-sidebar-filter:focus-within kbd {
   display: none;
 }
 
-/* Hover: no fill, the text turns a softer blue (the link color mixed toward the canvas, so it reads as less
-   contrast in both themes). The current page keeps the full link blue. */
-html .rp-sidebar-item:hover,
-html .rp-sidebar-item--pending {
+@media (hover: none) {
+  html .wiki-sidebar-filter kbd { display: none; }
+}
+
+html .wiki-sidebar-empty {
+  margin: 24px 0 0 var(--wiki-top-x);
+  font-size: 13px;
+  color: var(--xr-fg-muted);
+}
+
+html .rp-doc-layout__sidebar .rp-sidebar-item {
+  --wiki-hover-x: max(0px, calc(var(--site-bar-x) + 2px));
+  min-height: 38px;
+  margin-top: 0;
+  padding: 7px 12px;
+  padding-left: var(--wiki-top-x) !important;
+  border-radius: 0 19px 19px 0;
+  background: none;
+  color: var(--xr-fg-muted);
+  font: 400 14px/24px var(--xr-font-sans);
+  justify-content: flex-start;
+  column-gap: 4px;
+}
+
+/* Rspress indents grouped links inline and draws a second rail. */
+html .rp-doc-layout__sidebar .rp-sidebar-item--group-item {
+  margin-left: 0 !important;
+}
+
+html .rp-sidebar-group__line,
+html .rp-sidebar-item__icon,
+html .rp-sidebar-item--group-item:not(.rp-sidebar-item--active)::before,
+html .rp-sidebar-item--group-item .rp-sidebar-item__left::before {
+  display: none;
+}
+
+html .rp-doc-layout__sidebar .rp-sidebar-item:is(:hover, .rp-sidebar-item--pending) {
   color: color-mix(in srgb, var(--xr-link) 65%, var(--rp-c-bg));
-  background: transparent;
 }
 
-/* On dark the canvas is near black, so mixing toward it darkens the blue; mix toward the items' own light text
-   instead, for a soft lighter blue. */
-html:root:is(.rp-dark, .dark) .rp-sidebar-item:hover,
-html:root:is(.rp-dark, .dark) .rp-sidebar-item--pending {
-  color: color-mix(in srgb, var(--xr-link) 60%, var(--spectre-sidebar-item));
+html:root:is(.rp-dark, .dark) .rp-sidebar-item:is(:hover, .rp-sidebar-item--pending) {
+  color: color-mix(in srgb, var(--xr-link) 60%, var(--xr-fg-muted));
 }
 
-/* The current page: link color at the items' regular weight, no fill, also on hover. */
-html .rp-sidebar-item--active,
-html .rp-sidebar-item--active:hover {
+html .rp-doc-layout__sidebar .rp-sidebar-item:not(.rp-sidebar-group):hover {
+  background: linear-gradient(var(--xr-hover), var(--xr-hover)) var(--wiki-hover-x) 0 / calc(100% - var(--wiki-hover-x)) 100% no-repeat;
+}
+
+html .rp-doc-layout__sidebar .rp-sidebar-item--active {
   color: var(--xr-link);
-  background: transparent;
+}
+
+html .rp-doc-layout__sidebar .rp-sidebar-item.rp-sidebar-group[data-depth="0"] {
+  min-height: 0;
+  margin-top: 16px;
+  padding-block: 8px 4px;
+  justify-content: space-between;
+  color: var(--rp-c-text-1);
+  font: 400 14px/24px var(--xr-font-mono);
+  text-transform: uppercase;
+}
+
+html .rp-doc-layout__sidebar .wiki-sidebar-filter + .rp-sidebar-group[data-depth="0"] {
+  margin-top: 24px;
+}
+
+html .rp-sidebar-group .rp-sidebar-item__right {
+  opacity: 0;
+  transition: opacity .15s;
+}
+
+html .rp-sidebar-group:is(:hover, :focus-visible) .rp-sidebar-item__right {
+  opacity: 1;
+}
+
+html .rp-sidebar-group .rp-sidebar-item__right svg {
+  width: 16px;
+  height: 16px;
 }
 
 html .rp-sidebar-menu,
@@ -390,26 +508,11 @@ html .rp-sidebar-item--active {
 html .rp-sidebar-item--active::before {
   content: "";
   position: absolute;
-  top: 6px;
-  bottom: 6px;
+  top: 0;
+  bottom: 0;
   left: var(--site-bar-x);
   width: 3px;
   background: var(--xr-link);
-}
-
-/* Desktop: the sidebar box starts 12px left of the logo, so text moves to rail + 16px. Rspress writes each item's
-   left padding inline (by depth), hence !important. */
-@media (min-width: 769px) {
-  html .rp-doc-layout__sidebar .rp-sidebar-section-header,
-  html .rp-doc-layout__sidebar .rp-sidebar-item[data-depth="0"] {
-    padding-left: 28px !important;
-  }
-  html .rp-doc-layout__sidebar .rp-sidebar-item[data-depth="1"] {
-    padding-left: 44px !important;
-  }
-  html .rp-doc-layout__sidebar .rp-sidebar-item[data-depth="2"] {
-    padding-left: 60px !important;
-  }
 }
 
 /* Phones: the drawer box starts at the screen edge and its items 20px in; the logo is 16px in, and the text is
@@ -418,35 +521,23 @@ html .rp-sidebar-item--active::before {
   html .rp-doc-layout__sidebar {
     --site-rail-x: 16px;
     --site-bar-x: -5px;
+    --wiki-top-x: 12px;
+    padding-right: 6px;
+    scrollbar-gutter: auto;
+  }
+
+  /* Leave room for the active bar inside the collapsing group's clipping box. */
+  html .rp-sidebar-group + div > div {
+    margin-left: -5px;
+    padding-left: 5px;
   }
 }
 
-/* Section titles stay at the top of the sidebar while their items scroll; the next title covers the previous one.
-   A stuck title needs a solid background, and it redraws its own piece of the rail so the line stays continuous. */
+/* The filter and scroll fades use the sidebar's surface. */
 html .rp-doc-layout__sidebar {
   --site-sidebar-surface: var(--rp-c-bg);
-  --site-sidebar-pad-top: 32px; /* the sidebar's own top padding; a stuck title sits above it, at the real top */
+  --site-sidebar-pad-top: 32px;
   --site-sidebar-pad-bottom: 40px;
-}
-
-html .rp-doc-layout__sidebar .rp-sidebar-section-header {
-  position: sticky;
-  top: calc(-1 * var(--site-sidebar-pad-top));
-  z-index: 2;
-  /* More room around the label, taken back by the margins: same place at rest; when stuck, 12px below the top bar
-     and a little air before the items sliding under it. */
-  margin-top: -8px;
-  margin-bottom: -4px;
-  padding-top: 12px;
-  padding-bottom: 8px;
-  /* Solid from just right of the rail: the rail column stays see-through, so the one fixed rail (the sidebar's
-     background) shows with its gaps, instead of a piece that would glue it to the top. */
-  background: linear-gradient(to right, transparent calc(var(--site-rail-x) + 1px), var(--site-sidebar-surface) 0);
-}
-
-/* Room before each section title after the first, so the sections read as groups. */
-html .rp-doc-layout__sidebar .rp-sidebar-section-header:not(:first-child) {
-  margin-top: 16px;
 }
 
 @media (max-width: 768px) {
@@ -454,10 +545,6 @@ html .rp-doc-layout__sidebar .rp-sidebar-section-header:not(:first-child) {
     --site-sidebar-surface: var(--spectre-sidebar-bg);
     --site-sidebar-pad-top: 20px;
     --site-sidebar-pad-bottom: 120px;
-  }
-  /* In the drawer the rail runs left of the titles' boxes, so a title never covers it: no redrawn piece. */
-  html .rp-doc-layout__sidebar .rp-sidebar-section-header {
-    background: var(--site-sidebar-surface);
   }
 }
 
@@ -529,41 +616,6 @@ html .rp-doc-layout__sidebar::after {
   html .rp-nav-menu--right {
     display: none;
   }
-}
-
-/* Scrollbars: one thin style everywhere (the page, the sidebar and outline, code blocks, the search panel, demos),
-   a thumb in the theme's border tone on a clear track, in both themes (darker on hover where the browser draws
-   ::-webkit-scrollbar). Elements that hide their
-   scrollbar (scrolling tab rows) keep doing so: their own rules are more specific. */
-html,
-html *,
-html .rp-scrollbar {
-  scrollbar-width: thin;
-  scrollbar-color: var(--xr-scrollbar) transparent;
-}
-
-/* Browsers without scrollbar-color (Safari) draw the same: an 8px gutter, a 4px rounded thumb. */
-html ::-webkit-scrollbar,
-html .rp-scrollbar::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-html ::-webkit-scrollbar-track,
-html ::-webkit-scrollbar-corner {
-  background: transparent;
-}
-
-html ::-webkit-scrollbar-thumb,
-html .rp-scrollbar::-webkit-scrollbar-thumb {
-  border: 2px solid transparent;
-  border-radius: 8px;
-  background: var(--xr-scrollbar) padding-box;
-}
-
-html ::-webkit-scrollbar-thumb:hover,
-html .rp-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: var(--xr-scrollbar-hover) padding-box;
 }
 
 /* The top bar's left side never gives way: the logo and its title keep their width and stay on one line, and
