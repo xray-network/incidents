@@ -57,6 +57,15 @@ export function Sidebar() {
 
   return (
     <>
+      <a className="wiki-sidebar-back" href="https://wiki.xraynetwork.io/">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3.75" y="3.75" width="6.75" height="6.75" rx="2.25" />
+          <rect x="13.5" y="3.75" width="6.75" height="6.75" rx="2.25" />
+          <rect x="3.75" y="13.5" width="6.75" height="6.75" rx="2.25" />
+          <rect x="13.5" y="13.5" width="6.75" height="6.75" rx="2.25" />
+        </svg>
+        Go to XRAY/Wiki
+      </a>
       <div className="wiki-sidebar-filter" role="search" aria-label="Wiki menu">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="10.5" cy="10.5" r="7.5" />

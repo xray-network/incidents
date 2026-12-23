@@ -243,7 +243,7 @@ html .rp-doc-layout__sidebar {
   background: var(--spectre-sidebar-bg);
 }
 
-html .wiki-sidebar-filter {
+html :is(.wiki-sidebar-back, .wiki-sidebar-filter) {
   display: flex;
   flex: none;
   align-items: center;
@@ -257,15 +257,27 @@ html .wiki-sidebar-filter {
   color: var(--xr-fg-muted);
 }
 
-html:root:is(.rp-dark, .dark) .wiki-sidebar-filter {
+html:root:is(.rp-dark, .dark) :is(.wiki-sidebar-back, .wiki-sidebar-filter) {
   background: color-mix(in srgb, var(--xr-chip) 50%, var(--site-sidebar-surface));
+}
+
+html .wiki-sidebar-back {
+  margin-bottom: 8px;
+  color: var(--xr-fg);
+  font: 600 13px/1 var(--xr-font-sans);
+  text-decoration: none;
+}
+
+html .wiki-sidebar-back:is(:hover, :focus-visible) {
+  color: var(--xr-link);
+  border-color: var(--xr-link);
 }
 
 html .wiki-sidebar-filter:focus-within {
   border-color: var(--xr-link);
 }
 
-html .wiki-sidebar-filter svg {
+html :is(.wiki-sidebar-back, .wiki-sidebar-filter) svg {
   flex: none;
   width: 16px;
   height: 16px;
@@ -622,10 +634,6 @@ html .rp-doc-layout__sidebar::after {
    the links on the right go first (below 1000px). */
 html .rp-nav__left {
   flex: none;
-}
-
-html .rp-nav-menu--left .rp-nav-menu__item__container {
-  white-space: nowrap;
 }
 
 /* Theme switch (SwitchAppearance.tsx). The theme changes as one view transition, the ray drawn over it: no cross-fade, and the new theme on top whichever
